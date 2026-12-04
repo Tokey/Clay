@@ -1,0 +1,8 @@
+### Sample 1 (introduction)
+In a multiplayer FPS, differences in latency between players can lead to unfair advantages. Figure 2 illustrates two players connected to a server, with Client A positioned farther from the server than Client B The server sends each client the other’s position, but Client A receives the information later than Client B due to higher latency. Both players attempt to shoot each other upon seeing their opponent’s avatar, but Client B’s shot is a confirmed hit first because of its lower latency, causing Client A to get an eliminated message. This latency discrepancy impacts fairness by favoring players with lower latency.
+
+### Sample 2 (methodology)
+Zombiefield has weak, strong and ultimate zombies. The weak is a standard (local) zombie and the other two are networked. All 3 have different speed and health. The Player has to avoid, survive and eliminate as many zombies as possible. The player has 100 health and zombies quickly drain their health if it gets close. When the health reaches zero, player respawns to its original location and the zombies reset as well.
+
+### Sample 3 (results)
+Player Performance: Figure 2 depicts the number of enemies a player destroyed per round (on the y-axis) versus the spike magnitude/duration (on the x-axis). Each data point is the mean value for all users, shown with a 95% confidence interval. Only spikes during targeting caused a visible drop in target eliminations. Spikes during reload and mouse movement did not impact performance much, as indicated by the relatively flat data trends. In contrast, spikes during targeting caused a degradation in performance correlating with spike size. However, even for targeting, small 75 ms spikes did not degrade performance much.

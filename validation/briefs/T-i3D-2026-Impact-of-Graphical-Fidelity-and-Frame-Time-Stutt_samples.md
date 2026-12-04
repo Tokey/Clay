@@ -1,0 +1,8 @@
+### Sample 1 (introduction)
+Latency, is the time it takes for a packet of data to travel from a player's client to the server and back. Physical distance impacts latency, as the further the distance, the longer it takes for a packet to travel. As a result, players who are further away from the server may experience higher latencies compared to players who are closer. However, latency is also effected by factors such as network capacity, congestion, and routing efficiency, which can further contribute to delays.
+
+### Sample 2 (methodology)
+(3) Simulate network latency. Network latency was simulated in each game in order to evaluate the effects of latency on the players with and without different compensation techniques. Figure 4 shows the latency simulation method. Player inputs were intercepted and put into queues before being acted upon along with an execution time equal to the current system time plus added player latency. The queue was checked each tick of the game loop and when the execution time for any action was reached or surpassed, the input was taken from the queue and processed normally.
+
+### Sample 3 (results)
+Player Performance: Figure 2 depicts the number of enemies a player destroyed per round (on the y-axis) versus the spike magnitude/duration (on the x-axis). Each data point is the mean value for all users, shown with a 95% confidence interval. Only spikes during targeting caused a visible drop in target eliminations. Spikes during reload and mouse movement did not impact performance much, as indicated by the relatively flat data trends. In contrast, spikes during targeting caused a degradation in performance correlating with spike size. However, even for targeting, small 75 ms spikes did not degrade performance much.

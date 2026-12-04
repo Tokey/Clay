@@ -1,0 +1,87 @@
+pattern,category,suggestion,tokey_per_1k,tokey_doc_share,claypool_per_1k,claypool_doc_share,impostor_per_1k,impostor_doc_share,ratio_imp_to_author,verdict
+\bdelv(e|es|ed|ing)\b,lexical,look at / study / examine,0.0,0.0,0.0056,0.024,0.0119,0.035,1.59,ban
+\btapestr(y|ies)\b,lexical,(drop the metaphor),0.0,0.0,0.0,0.0,0.0,0.0,1.0,ban
+\bintricac(y|ies)\b,lexical,details,0.0,0.0,0.0,0.0,0.0054,0.024,2.08,ban
+\bintricate(ly)?\b,lexical,complex / detailed,0.0,0.0,0.0014,0.006,0.0107,0.042,2.45,ban
+\bmeticulous(ly)?\b,lexical,careful(ly),0.0,0.0,0.0,0.0,0.0054,0.031,2.08,ban
+\bcommendabl(e|y)\b,lexical,(drop),0.0,0.0,0.0,0.0,0.0,0.0,1.0,ban
+\bpivotal\b,lexical,important / key,0.0,0.0,0.0,0.0,0.0125,0.045,3.5,ban
+\bparamount\b,lexical,important,0.0,0.0,0.0014,0.006,0.0078,0.035,2.0,ban
+\bmultifaceted\b,lexical,(name the facets),0.0,0.0,0.0,0.0,0.003,0.017,1.6,ban
+\bnuanced?\b,lexical,(be specific),0.0,0.0,0.0028,0.012,0.0155,0.045,2.63,ban
+\blandscape\b,lexical,field / area (or drop),0.0,0.0,0.0,0.0,0.0322,0.08,7.44,ban
+\brealm\b,lexical,area / field,0.0,0.0,0.0014,0.006,0.006,0.021,1.72,ban
+\bunderscor(e|es|ed|ing)\b,lexical,show,0.0,0.0,0.0042,0.018,0.034,0.084,4.24,ban
+\bshowcas(e|es|ed|ing)\b,lexical,show,0.0,0.0,0.0,0.0,0.0292,0.115,6.84,ban
+\bleverag(e|es|ed|ing)\b,lexical,use,0.0144,0.053,0.0376,0.127,0.2631,0.43,6.29,avoid
+\bharness(es|ed|ing)?\b,lexical,use,0.3319,0.737,0.0362,0.048,0.0215,0.049,0.08,allowed
+\bfoster(s|ed|ing)?\b,lexical,help / support,0.0,0.0,0.007,0.018,0.0334,0.066,3.2,ban
+\bgarner(s|ed|ing)?\b,lexical,get / receive,0.0,0.0,0.0,0.0,0.0036,0.021,1.72,ban
+\bbolster(s|ed|ing)?\b,lexical,support / strengthen,0.0,0.0,0.0014,0.006,0.0006,0.003,0.88,ban
+\bembark(s|ed|ing)?\b,lexical,start,0.0,0.0,0.0,0.0,0.0018,0.01,1.36,ban
+\bunveil(s|ed|ing)?\b,lexical,show / present,0.0,0.0,0.0,0.0,0.0036,0.003,1.72,ban
+\bunravel(s|ed|ing|led|ling)?\b,lexical,explain / understand,0.0,0.0,0.0,0.0,0.0036,0.01,1.72,ban
+\bunlock(s|ed|ing)?\b,lexical,enable,0.0,0.0,0.0014,0.006,0.0072,0.024,1.91,ban
+\bempower(s|ed|ing)?\b,lexical,let / allow,0.0,0.0,0.0014,0.006,0.0185,0.063,3.67,ban
+\bstreamlin(e|es|ed|ing)\b,lexical,simplify,0.0,0.0,0.0028,0.012,0.006,0.031,1.41,ban
+\bseamless(ly)?\b,lexical,(drop or be specific),0.0144,0.053,0.0111,0.042,0.0579,0.192,3.24,ban
+\bholistic(ally)?\b,lexical,(be specific),0.0,0.0,0.0014,0.006,0.0263,0.063,4.89,ban
+\bsynerg(y|ies|istic)\b,lexical,(be specific),0.0,0.0,0.0028,0.012,0.0054,0.017,1.33,ban
+\bparadigm(s)?\b,lexical,approach / model,0.0289,0.105,0.0139,0.048,0.0776,0.189,2.44,limit
+\bcutting[- ]edge\b,lexical,recent / current,0.0,0.0,0.0,0.0,0.003,0.017,1.6,ban
+\bgroundbreaking\b,lexical,new,0.0,0.0,0.0,0.0,0.0018,0.01,1.36,ban
+\btransformative\b,lexical,(drop),0.0,0.0,0.0,0.0,0.0036,0.021,1.72,ban
+\brevolutioni[sz](e|es|ed|ing)\b,lexical,change,0.0,0.0,0.0,0.0,0.0078,0.038,2.56,ban
+\bgame[- ]changer\b,lexical,(drop),0.0,0.0,0.0,0.0,0.0,0.0,1.0,ban
+\binvaluable\b,lexical,useful,0.0,0.0,0.0014,0.006,0.0018,0.01,1.06,ban
+\bnoteworthy\b,lexical,(drop or say why),0.0,0.0,0.0056,0.024,0.0084,0.038,1.26,ban
+\bnotabl(e|y)\b,lexical,(drop) / in particular,0.0866,0.158,0.0376,0.139,0.1062,0.294,1.21,allowed
+\bremarkabl(e|y)\b,lexical,(drop),0.0,0.0,0.0111,0.042,0.0292,0.108,2.12,ban
+\bprofound(ly)?\b,lexical,large / strong,0.0,0.0,0.0014,0.006,0.0036,0.017,1.34,ban
+\btestament\b,lexical,(drop),0.0,0.0,0.0,0.0,0.0006,0.003,1.12,ban
+\bintriguing(ly)?\b,lexical,interesting / (drop),0.0,0.0,0.0,0.0,0.0054,0.028,2.08,ban
+\bever[- ]evolving\b,lexical,(drop),0.0,0.0,0.0,0.0,0.0,0.0,1.0,ban
+\brapidly evolving\b,lexical,(drop),0.0,0.0,0.0,0.0,0.0012,0.007,1.24,ban
+\bvibrant\b,lexical,(drop),0.0,0.0,0.0,0.0,0.0012,0.007,1.24,ban
+\bmyriad\b,lexical,many,0.0,0.0,0.007,0.03,0.003,0.017,0.67,ban
+\bplethora\b,lexical,many,0.0,0.0,0.0028,0.012,0.0078,0.038,1.64,ban
+\binterplay\b,lexical,interaction / relationship,0.0289,0.053,0.0279,0.091,0.0131,0.045,0.53,allowed
+\bfacets?\b,lexical,aspect / part,0.0,0.0,0.0,0.0,0.0066,0.021,2.32,ban
+\bshed(s|ding)? light\b,lexical,show / explain,0.0,0.0,0.0028,0.012,0.0131,0.07,2.32,ban
+\bpav(e|es|ed|ing) the way\b,lexical,enable,0.0,0.0,0.0,0.0,0.0066,0.038,2.32,ban
+\ba deeper understanding\b,lexical,understanding,0.0,0.0,0.0014,0.006,0.0084,0.024,2.09,ban
+\bvaluable insights?\b,lexical,(say what was learned),0.0,0.0,0.0125,0.055,0.0203,0.07,1.45,ban
+\bkey insights?\b,lexical,(say what was learned),0.0,0.0,0.0,0.0,0.0054,0.028,2.08,ban
+\bendeavou?rs?\b,lexical,work / effort,0.0,0.0,0.0028,0.012,0.0089,0.045,1.78,ban
+\butiliz(e|es|ed|ing|ation)\b,lexical,use,0.0722,0.211,0.1728,0.303,0.528,0.563,3.0,avoid
+\bfacilitat(e|es|ed|ing)\b,lexical,help / allow,0.0289,0.105,0.0557,0.176,0.1271,0.357,2.18,limit
+\bencompass(es|ed|ing)?\b,lexical,include,0.0289,0.105,0.0181,0.073,0.0459,0.143,1.5,limit
+\bcommenc(e|es|ed|ing)\b,lexical,start / begin,0.0289,0.105,0.0432,0.139,0.0012,0.007,0.13,allowed
+\baforementioned\b,lexical,this / these,0.0,0.0,0.0084,0.03,0.0442,0.157,3.67,ban
+\bplays? an? (crucial|pivotal|vital|key|critical|essential|significant) role\b,phrase,matters for / affects,0.0,0.0,0.0084,0.03,0.0239,0.115,2.16,ban
+\bserves? as an?\b,phrase,is a,0.0,0.0,0.0139,0.055,0.0447,0.196,2.63,ban
+\bstands? as an?\b,phrase,is a,0.0,0.0,0.0,0.0,0.0018,0.007,1.36,ban
+\bit is (important|worth|crucial|essential) (to note|noting)\b,phrase,(drop; just say it),0.0,0.0,0.0014,0.006,0.0447,0.164,7.77,ban
+\bit should be noted\b,phrase,(drop; just say it),0.0,0.0,0.0056,0.018,0.0107,0.056,1.48,ban
+\bin today'?s\b,phrase,(drop),0.0,0.0,0.0,0.0,0.0,0.0,1.0,ban
+\bin the (ever|fast)[- ]\w+\b,phrase,(drop),0.0,0.0,0.0,0.0,0.0066,0.014,2.32,ban
+\bin the realm of\b,phrase,in,0.0,0.0,0.0,0.0,0.0018,0.007,1.36,ban
+"\bnot only\b[^.]{1,80}\bbut also\b",structure,split into two plain statements,0.0289,0.105,0.046,0.17,0.0984,0.329,2.03,limit
+\ba (wide|broad|diverse) (range|array|variety) of\b,phrase,many / several (or list them),0.0433,0.158,0.1017,0.321,0.0656,0.245,0.66,allowed
+\bcrucial(ly)?\b,lexical,important,0.0144,0.053,0.0293,0.097,0.1062,0.346,3.24,avoid
+\bvital\b,lexical,important,0.0,0.0,0.0056,0.012,0.0173,0.084,2.1,ban
+\bcomprehensive\b,lexical,complete / full (or drop),0.0144,0.053,0.0321,0.085,0.1199,0.297,3.37,avoid
+\brobust(ly|ness)?\b,lexical,(technical sense only) / reliable,0.0289,0.105,0.0669,0.188,0.1593,0.35,2.29,limit
+\bnovel\b,lexical,new,0.0,0.0,0.0989,0.224,0.1683,0.371,1.67,limit
+\bdiverse\b,lexical,different / varied,0.0577,0.211,0.0418,0.121,0.1748,0.371,2.87,limit
+\bensur(e|es|ed|ing)\b,lexical,make sure,0.101,0.263,0.1324,0.309,0.469,0.661,3.45,avoid
+\benhanc(e|es|ed|ing|ement|ements)\b,lexical,improve / improvement,0.3175,0.263,0.1714,0.37,0.6002,0.584,1.88,limit
+\bfurthermore\b,transition,also / in addition,0.0144,0.053,0.0599,0.182,0.2327,0.549,3.66,avoid
+\bmoreover\b,transition,also / in addition,0.1587,0.421,0.2634,0.57,0.2542,0.559,0.97,allowed
+\badditionally\b,transition,also,0.1154,0.316,0.0613,0.2,0.2756,0.493,2.33,limit
+\bultimately\b,transition,(drop),0.0,0.0,0.007,0.024,0.0406,0.161,3.8,ban
+\bessentially\b,transition,(drop),0.0,0.0,0.0139,0.048,0.0292,0.119,1.81,ban
+\barguably\b,transition,(drop),0.0,0.0,0.007,0.024,0.0048,0.024,0.82,ban
+\bin conclusion\b,transition,(drop) / In summary,0.0,0.0,0.0,0.0,0.0107,0.052,3.14,ban
+\bthis (highlights|underscores|emphasizes|demonstrates|showcases|illustrates)\b,structure,say what the result means directly,0.0289,0.105,0.0167,0.073,0.0239,0.108,0.85,allowed
+",\s+(highlighting|underscoring|emphasizing|showcasing|reflecting|underlining|illustrating|paving|fostering|ensuring|contributing|demonstrating)\b",structure,end the sentence; start a new one if needed,0.1732,0.526,0.0474,0.158,0.1856,0.374,1.07,allowed

@@ -1,0 +1,230 @@
+# Clay
+
+Clay is a toolkit for writing research papers the way two specific authors write them:
+
+- **Tokey**: a games and quality-of-experience (QoE) PhD student at WPI (Interactive Media and Game Development). Their first-author papers define the main voice.
+- **Mark Claypool**: their advisor, plus the papers of his lab, which he edits.
+
+It has two parts.
+
+1. **`clay-paper-writer`**, a skill for LLM agents. It covers the whole paper: how the study is designed and reasoned about, how the analysis is run and reported, which figures go where and how they look, the section structure, the voice, and a final revision loop.
+2. **`stylecheck`**, an evaluator. It scores how close a text is to the two authors and says where to change what. It favors the student's style (weights 0.6 student, 0.4 advisor), and it was validated on the authors' own papers.
+
+The goal is a paper that reads like the authors wrote it, as judged by the authors and by a sealed version of the evaluator. The target is a calibrated similarity of at least 95%.
+
+> **Status: work in progress, about 48% done.** The [project log](docs/PROJECT_LOG.md) records every step, number and decision in order.
+
+| Part | Weight | Done | State |
+|---|---|---|---|
+| Corpus | 10% | 100% | 546 documents, 482 distinct works |
+| Research | 5% | 85% | 4 reports. R2-R4 still need their decision and reference sections. |
+| Corpus deep-read | 10% | 95% | 27 of 28 papers dissected (see below) |
+| Evaluator | 20% | 72% | Dev model trained and validated; advice calibrated; 118 rules built and validated. Still missing: more LLM negatives and a sealed model. |
+| Skill | 25% | 28% | Phrasebank, exemplars, plotting helper and rules are done. Partial drafts of modules 03-05. The router and modules 01, 06 and 08-11 are still to write. |
+| Module tests | 8% | 0% | Per-module tests plus one end-to-end test, after the modules |
+| End-to-end test paper | 15% | 8% | Fact sheet only. Kept private until the study is published. |
+| Docs and GitHub | 7% | 50% | This README and the project log |
+
+## Contents
+
+| Path | What it holds |
+|---|---|
+| `skill/clay-paper-writer/` | The paper-writer skill (see [Skill](#the-paper-writer-skill)) |
+| `evaluator/stylecheck/` | The evaluator package (`python -m stylecheck ...`), 3,749 lines of Python |
+| `evaluator/models/` | Trained models. `stylecheck_dev.joblib` is the dev model. The JSON files hold the profile statistics, lexical lists and advice calibration. `copyguard.npz` is a hashed index of 7-word sequences. |
+| `analysis/anatomy/` | One file per deep-read paper (study type, move map, phrasing, figures, numbers, absences, imitator rules). Also compilations by section (`by_section/`), 2,017 categorized quotes (`phrases.json`) and a table of 330 figures and tables (`figures_table.csv`). |
+| `analysis/digests/` | Move maps of every paper (`moves_*.md`), structure statistics, figure summary |
+| `analysis/features/` | About 230 interpretable style features per document, per 500-word chunk and per section, for every document |
+| `analysis/llm_tells_validated.csv` | 86 candidate LLM "tells", each measured in the authors' papers and in other researchers' papers, with a verdict (ban / avoid / limit / allow) |
+| `research/` | Four research reports written before any building: R1 evaluator methods, R2 LLM tells and feedback, R3 paper-writer architecture, R4 figures and Claypool's own rules plus the venue template |
+| `scripts/` | Corpus download and build, parsing, digests, briefs for LLM negatives, rule building, embedding |
+| `validation/` | Results (metrics, per-document and per-chunk scores, calibration, rule validation, self-tests) and the plan for LLM negatives, with the briefs |
+| `workflows/` | The multi-agent workflow scripts used to research, dissect papers, generate negatives and write modules (see [`workflows/README.md`](workflows/README.md)) |
+| `docs/PROJECT_LOG.md` | Chronological log of everything done, with numbers and decisions |
+
+## What has been done
+
+### 1. Corpus
+
+Built with `scripts/download_claypool.py`, `build_corpus.py`, `download_impostors.py` and `parse_corpus.py`. Each document belongs to one group:
+
+| Group | Documents | Usable | Notes |
+|---|---|---|---|
+| Student, first author (`tokey_first`) | 19 | 19 | About 10 distinct works (conference, journal and thesis versions) |
+| Student, co-author (`tokey_coauthor`) | 5 | 4 | Scored but not part of the student profile |
+| Claypool, first author (`claypool_first`) | 64 | 46 | Downloaded from his publication page |
+| Claypool's lab (`claypool_lab`) | 172 | 151 | Student-first papers that he co-wrote and edited |
+| Other researchers (`impostor`) | 286 | 286 | 260 topic-matched arXiv papers and 26 related-work papers. These are the human negatives. |
+
+- **Work linking:** versions of one work (tech report, conference, journal) are linked into one work ID by text overlap. 7-word containment of at least 0.12, merged with union-find.
+- **Text extraction:** PDF text is extracted per section with de-hyphenation, heading detection and caption separation. Advisor papers before 2005 are excluded from the profiles.
+
+### 2. Research before building (`research/`)
+
+- **R1 Evaluator methods** (449 lines, decisions D1-D15). Covers:
+  - Burrows/Cosine Delta, General Imposters and topic-masking text distortion (DV-MA);
+  - frozen neural style embeddings and leakage-safe cross-validation by work family;
+  - calibration, and reporting "% similarity" as a calibrated probability with an interval and a percentile among genuine papers;
+  - a dev/sealed split, so the writing loop never sees the final judge.
+- **R2 LLM tells and feedback:** what makes text read as machine-written, and how to turn findings into edits.
+- **R3 Paper-writer architecture:** a survey of LLM paper-writing pipelines. Decisions D1-D5:
+  - one skill with modules 01-11;
+  - the process: intake, plan, `results.json`, figures, section-by-section drafting with exemplars, deterministic checks, the evaluator loop;
+  - module tests T01-T10 plus an end-to-end test.
+- **R4 Figures:** Claypool's own one-pagers on graphs, tables and wording, measurements of the figures in the corpus, error-bar and chart-type practice, palettes, and the ACM journal template rules.
+
+### 3. Deep reading of 27 papers (`analysis/anatomy/`)
+
+- **Coverage:** every student first-author paper and a sample of advisor and lab papers.
+- **Seven parts per paper:**
+  1. study type and thinking process;
+  2. paragraph-by-paragraph move map;
+  3. signature phrasing;
+  4. figures and tables;
+  5. numbers and statistics conventions;
+  6. what the paper never does;
+  7. 12 rules for an imitator.
+- **Compilations** (`scripts/compile_anatomy.py`, `build_digests.py`): per-section files for each author, 2,017 quotes in categories, a 330-row figure table, move maps and structure statistics.
+- **Typical student paper:**
+  - about 4,460 words, 13 figures and 4 tables;
+  - abstract of one paragraph, about 147 words;
+  - an introduction of about 9 paragraphs ending with a roadmap paragraph;
+  - the method section is the longest part.
+
+### 4. Evaluator (`evaluator/stylecheck/`)
+
+**Components.** A 500-word chunk of text is scored by 12 components. A stacked logistic regression combines them into P(author):
+
+| Component | What it uses |
+|---|---|
+| Delta | Cosine Delta, 500 most frequent words |
+| Function words | Function-word profile |
+| Character n-grams | Character 2-4-grams |
+| DV-MA | Topic-masked character n-grams: words outside the 300 most common English words are masked |
+| POS n-grams | Part-of-speech 1-3-grams |
+| Typicality | About 150 interpretable features |
+| General Imposters | 100 iterations |
+| Two classifiers | Logistic regressions on raw and on topic-masked text |
+| Two style embeddings | `StyleDistance/styledistance` and `AnnaWegmann/Style-Embedding`, frozen; no remote code |
+| Embedding classifier | Logistic regression on the embeddings |
+
+- **Profiles:** student (`tokey`), advisor and lab (`claypool`), and advisor first-author only. The blend is 0.6 × student + 0.4 × advisor.
+- **Validation:** 5-fold cross-validation grouped by **work family**. Works that share text across versions or series are held out together, so no paper is judged by a model that saw its sibling.
+- **Copy guard:** a hashed index of 7-word sequences over the authors' papers. Copied sentences are ignored for scoring and flagged as reuse or copying, so a text cannot score high by pasting the authors' sentences.
+- **Report (`python -m stylecheck score`):**
+  - scores with 90% intervals and the percentile among genuine papers;
+  - a target check;
+  - scores per section and per passage;
+  - prioritized actions: copied text, rule errors, low-scoring passages with the features that pulled them down, statistical deviations, vocabulary;
+  - a terminal, Markdown or HTML view. In the HTML view, highlighted sentences link to rule messages, and with LaTeX input findings point to `file:line`.
+- **Advice calibration** (`stylecheck/calibrate.py`):
+  - **Bands:** each feature's band is the 5th to 95th percentile of the authors' own documents and sections, built leave-one-family-out.
+  - **Threshold:** set so a genuine paper gets about two statistical actions or fewer. The result is T = 4.45: genuine papers get 1.4-2.0 actions on average, papers by other researchers get 4.6.
+  - **Before calibration**, one of the student's own papers got 33 actions; after it, 6.
+  - **Lexical advice** uses only general-English words, never topic words.
+- **Rules** (`skill/clay-paper-writer/rules/rules.yaml`, built by `scripts/build_rules.py`): 118 machine-checkable rules.
+  - **Sources:** the validated tells table (ban → error, avoid → warning, limit → a per-1,000-word cap) and measured conventions.
+  - **Measured conventions:** "f/s" for frame rate, "ms" after numbers, "Figure N", "p < 0.05" with the leading zero, no contractions, no second person, no em dashes.
+  - **Structure checks:** roadmap, abstract length, sections, heading case, figure references.
+  - **Validation:** every rule is measured on the authors' papers and on LLM drafts. An error-level rule that fires on more than 15% of genuine papers is demoted to a warning.
+
+### 5. Results so far (dev model, held-out by work family)
+
+| Measure | Student profile | Advisor profile | Blend |
+|---|---|---|---|
+| Document AUC, all negatives | 0.996 | 0.988 | 0.997 |
+| AUC vs. other researchers | 1.000 | 0.991 | 1.000 |
+| AUC vs. LLM generic drafts (n = 2) | 0.868 | 0.963 | 1.000 |
+| AUC vs. LLM drafts imitating the authors (n = 3) | 0.684 | 0.698 | 0.667 |
+| Genuine student papers: median score (10th percentile) | 0.996 (0.838) | 0.984 (0.852) | 0.985 (0.847) |
+
+What these numbers mean:
+
+- **Human writing:** the evaluator separates the authors from other researchers almost perfectly.
+- **LLM imitation:** it **cannot yet** separate LLM drafts that imitate the authors. Three such drafts scored a median blend of 0.97, and only five LLM drafts were in training. A 95% score therefore does not yet prove much, and 48 more LLM drafts are planned. The final judge is a sealed model trained without the sealed drafts.
+- **Topic:** a probe on content words alone reaches a chunk AUC of 0.976. Topic carries much of the signal, which is another reason for topic-matched LLM negatives.
+- **Rules check:** classic tell words (delve, tapestry, ...) almost never appear in current LLM drafts. What separates the drafts is the shape of the writing:
+  - sentences that open with a label and a colon;
+  - "p < .05" written without the leading zero;
+  - density of the word "we" (about 2 per 1,000 words for both authors, about 10 for the drafts).
+- **Rules to fix:** the roadmap and section checks misfire on short, demo and journal papers.
+
+### 6. Skill content so far (`skill/clay-paper-writer/`)
+
+- **`modules/07-phrasebank.md`** (3,590 lines, generated): verbatim phrases by move category and author, plus slot templates by section.
+- **`exemplars/`**: real paragraphs from both authors for every section type (abstract, introduction, related work, method, results, discussion, limitations, conclusion, future work), labelled with their moves.
+- **`scripts/clayplot.py`**: a matplotlib helper that reproduces each author's figures. The student style uses DejaVu Sans, a full box, no grid, blue for performance and green for QoE, and capped 95% CI error bars. The advisor style has the gnuplot look. Functions: `line_ci`, `small_multiples`, `grouped_bars`, `threshold_line`, `likert_bars`, `cdf`, `fit_line` and `save`.
+- **`rules/rules.yaml`**: the 118 rules above.
+- **Partial drafts** of `modules/03-analysis-stats.md`, `04-figures-tables.md` and `05-structure.md`, from a run cut short by the usage limit. These will be completed or rewritten.
+- **Planned (R3 D1):**
+  - `SKILL.md` router;
+  - 01 study types and design;
+  - 06 voice;
+  - 08 related work;
+  - 09 LaTeX and venues;
+  - 10 avoid tells;
+  - 11 revise loop;
+  - templates and check scripts (numbers traced to `results.json`, citations present in the `.bib`, figure references, LaTeX build).
+
+### 7. LLM-written negatives (`validation/`)
+
+- **Design:** topic- and content-matched drafts of about 2,500 words, generated from briefs of the authors' own studies, under two conditions:
+  - "generic": write it as you normally would;
+  - "imitation": with writing samples of the target author.
+- **Models:** three (Opus, Sonnet, Haiku), split into dev and sealed sets. Drafts inherit their source work's family, so they are cross-validated with it.
+- **Plan:** 55 drafts (`validation/briefs/plan.json`); 7 are written so far.
+- **Not committed:** the drafts themselves (see below).
+
+### 8. Cost control for agents (2026-12-04)
+
+A run of five module-writing agents used about 1.24M tokens and hit the 5-hour usage limit before saving anything. All 91 agents so far had been built-in workflow subagents. 81 of them ran on the session model (Opus) at the session effort (xhigh), because the scripts named no model. Changes approved by the user:
+
+1. Every `agent()` call names its model and effort:
+   - Haiku, low effort: mechanical tasks;
+   - Sonnet, medium effort: drafting, negatives, module tests;
+   - Opus: only the end-to-end test and the final rules review.
+2. Each agent reads one input bundle of at most 90 KB, trimmed by Python. Writers save in parts. At most 5 agents run at a time, after a 1-agent pilot.
+3. **Generic negatives move from Opus to Sonnet or Haiku.**
+   - Imitation drafts keep their models, because they are closest to the skill's own output.
+   - Sealed generic drafts stay on Opus: the same brief is written by Sonnet in the dev set, and the sealed set must use a different model.
+   - Two dev drafts moved to Haiku so that no brief and model pair appears in both sets.
+4. User settings: `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` and `CLAUDE_CODE_SUBAGENT_EFFORT=medium` are the defaults for any subagent that does not name its own.
+
+## Using the evaluator
+
+```bash
+python -m venv .venv && .venv/Scripts/pip install -r evaluator/requirements.txt   # or: uv pip install -r ...
+python -m spacy download en_core_web_sm
+cd evaluator
+python -m stylecheck score path/to/paper.tex --md report.md --html report.html     # also .pdf, .md, .txt
+```
+
+`--exclude <doc_id>` leaves a corpus paper out of the copy guard and the percentiles, for scoring the authors' own papers. Training and profile commands need the local corpus (see below):
+
+```bash
+python -m stylecheck.train --root .. --extra validation/generated/dev --tag dev
+python -m stylecheck.profiles --root .. --extra validation/generated/dev validation/generated/sealed
+python -m stylecheck.lexical --root .. --extra validation/generated/dev
+python -m stylecheck.calibrate --root .. --extra validation/generated/dev validation/generated/sealed
+python ../scripts/build_rules.py ..
+```
+
+## Not in this repository
+
+| Left out | Why | How to rebuild |
+|---|---|---|
+| Paper PDFs and extracted full texts (`corpus/*`, `analysis/papers_txt/`), 1.7 GB | Size; publisher copyright | Claypool's papers: `scripts/download_claypool.py` (from his public publication page). Other researchers' papers: `scripts/download_impostors.py`. Your own PDFs go in `corpus/tokey/`. Then run `build_corpus.py` and `parse_corpus.py`. |
+| Figures cropped from the papers (`analysis/figures/`) | Copyright | `scripts/extract_figures.py` |
+| Text embeddings (`corpus/emb/`) | Derived and large | `scripts/embed_corpus.py` |
+| LLM-written negative drafts (`validation/generated/`) | Machine-written texts about real studies; not meant to circulate | Regenerate with `workflows/llm-negatives.js` from `validation/briefs/` |
+| The end-to-end test paper and its study material | Unpublished study | Added after publication |
+
+The quoted excerpts in `skill/` and `analysis/` come from the authors' published papers, and their copyright stays with the authors and publishers.
+
+## Next steps
+
+1. Re-run the module writers under the new cost rules, starting with a 1-agent pilot. Then write `SKILL.md`, modules 06, 09, 10 and 11, the templates and the check scripts.
+2. Fix the roadmap and section checks for short, demo and journal papers.
+3. Generate the 48 remaining LLM drafts. Retrain the dev model, then train the sealed model.
+4. Run the module tests (T01-T10) and the end-to-end test.
+5. Revise the skill until its output reaches the target on the sealed model. Then add validation plots: ROC by negative class, score distributions by group, reliability, and score against text length.

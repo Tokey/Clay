@@ -1,0 +1,8 @@
+### Sample 1 (introduction)
+The current distribution strategy at OnLive manually assigns a weight to each game based on the expected popularity. Games are then distributed to servers in an attempt to respect those weights using a worst-fit binpacking algorithm. In addition to the worst-fit algorithm, the distribution to servers must respect hardware requirements for the different games (e.g., some games have specific operating system requirements and so cannot run on every game server).
+
+### Sample 2 (methodology)
+Since gameplay visuals (i.e., what is streamed to the client and the player sees) depend upon the player’s actions, we developed innovative scripts to play the game automatically, thus providing identical, repeatable gameplay conditions across runs and across platforms. Our scripts automatically open the game (with input appropriate for each system), load the same game map, and then play the game automatically as might a human player. The script executes player actions, including jump, run, attack, cast abilities and camera rotation, at a frequency and pattern that a human player does (although not necessarily in response to what is happening on the screen). This means the same actions can be repeated exactly across all runs.
+
+### Sample 3 (results)
+There are two primary metrics for user performance: a) selection time – the elapsed time from the start of the round until the mouse button is clicked; and b) accuracy – the distance from the mouse cursor to the target when the mouse button is clicked. Note, there are also rounds where the user fails to click the mouse before the target reached the edge of the screen (less than 5% of the time). These rounds are removed from analysis in this section, but are analyzed in Section 5.

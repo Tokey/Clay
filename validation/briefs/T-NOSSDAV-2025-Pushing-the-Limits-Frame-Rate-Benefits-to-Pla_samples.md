@@ -1,0 +1,8 @@
+### Sample 1 (introduction)
+In a multiplayer FPS, differences in latency between players can lead to unfair advantages. Figure 2 illustrates two players connected to a server, with Client A positioned farther from the server than Client B The server sends each client the other’s position, but Client A receives the information later than Client B due to higher latency. Both players attempt to shoot each other upon seeing their opponent’s avatar, but Client B’s shot is a confirmed hit first because of its lower latency, causing Client A to get an eliminated message. This latency discrepancy impacts fairness by favoring players with lower latency.
+
+### Sample 2 (methodology)
+We exposed three different on/off settings: VFX, Textures, and Lighting. These combine for a total of eight combinations, as shown in Figure 2 ordered from lowest to highest visual fidelity as reported by the players during the study. Each setting changes the level of visual detail while keeping gameplay and game mechanics identical. Hit markers appear on successful hits (yellow) and destruction (red) of an enemy, although these are not shown in the figure.
+
+### Sample 3 (results)
+Score: Figure 2 shows the average player scores for all users averaged across all rounds for different conditions. The y-axis is the score and the x-axis is the frametime spike magnitude, with data colored by action. In the graph, player performance appears unaffected by 75 ms frametime spikes for any action. However, for frametime spikes during targeting, performance declines at both 225 ms and even more at 675 ms, while frametime spikes during the other actions do not have a similar effect.

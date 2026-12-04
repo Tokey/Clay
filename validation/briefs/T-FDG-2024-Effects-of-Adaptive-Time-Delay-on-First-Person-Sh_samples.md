@@ -1,0 +1,8 @@
+### Sample 1 (introduction)
+To study the effects of high frame rates on FPS game players, we designed and implemented a bespoke FPS game (Lead Rush) that focused on core FPS game elements while controlling frame rates to be consistent up to 500 f/s. Participants played Lead Rush for about 2 dozen short game rounds at different frame rates, while recording performance metrics (e.g., shots fired, shots hit) and users’ perceptions of game smoothness. This approach allows analysis of the impact of frame rates on both player performance and player quality of experience (QoE).
+
+### Sample 2 (methodology)
+2) Enemy Behavior: The enemy avatar is a pink floating orb that moves straight towards the player, going around any obstacles that it encounters. If the orb comes in contact with the player, it explodes, eliminating both the player avatar and the orb. The player’s avatar is reset to the starting point on the map, and the orb respawns in a random location within a fixedranged distance from the player avatar. If the player manages to shoot and destroy the orb, another orb respawns after 100 milliseconds in a random, fixed-range distance location.
+
+### Sample 3 (results)
+A total of 23 users participated in the Last Stand user study. There were a total of 14 sessions, in each 2 players played against each other and 5 sessions where there was only 1 participant and they played against the proctor. Table 4 summarizes the participants demographics. Numeric values are means with standard deviation in parentheses. The average age of the participants was about 24 years (M=24.6, SD=4.9), with a range of 19 to 38 years and 16 of them were male, 6 were female with 1 non-binary. General and FPS gaming skills were self-reported answers (1 low to 5 high)

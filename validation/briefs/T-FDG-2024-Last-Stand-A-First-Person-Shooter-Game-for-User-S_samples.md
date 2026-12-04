@@ -1,0 +1,8 @@
+### Sample 1 (introduction)
+To study the effects of high frame rates on FPS game players, we designed and implemented a bespoke FPS game (Lead Rush) that focused on core FPS game elements while controlling frame rates to be consistent up to 500 f/s. Participants played Lead Rush for about 2 dozen short game rounds at different frame rates, while recording performance metrics (e.g., shots fired, shots hit) and users’ perceptions of game smoothness. This approach allows analysis of the impact of frame rates on both player performance and player quality of experience (QoE).
+
+### Sample 2 (methodology)
+We exposed three different on/off settings: VFX, Textures, and Lighting. These combine for a total of eight combinations, as shown in Figure 2 ordered from lowest to highest visual fidelity as reported by the players during the study. Each setting changes the level of visual detail while keeping gameplay and game mechanics identical. Hit markers appear on successful hits (yellow) and destruction (red) of an enemy, although these are not shown in the figure.
+
+### Sample 3 (results)
+A total of 23 users participated in the Last Stand user study. There were a total of 14 sessions, in each 2 players played against each other and 5 sessions where there was only 1 participant and they played against the proctor. Table 4 summarizes the participants demographics. Numeric values are means with standard deviation in parentheses. The average age of the participants was about 24 years (M=24.6, SD=4.9), with a range of 19 to 38 years and 16 of them were male, 6 were female with 1 non-binary. General and FPS gaming skills were self-reported answers (1 low to 5 high)

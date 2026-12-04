@@ -1,0 +1,442 @@
+[
+ {
+  "key": "T-FDG-2024-Effects-of-Adaptive-Time-Delay-on-First-Person-Sh",
+  "work_id": "T-FDG-2024-Effects-of-Adaptive-Time-Delay-on-First-Person-Sho",
+  "author": "tokey",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "T-FDG-2024-Effects-of-Adaptive-Time-Delay-on-First-Person-Sh",
+  "work_id": "T-FDG-2024-Effects-of-Adaptive-Time-Delay-on-First-Person-Sho",
+  "author": "tokey",
+  "set": "dev",
+  "condition": "imitation",
+  "model": "sonnet"
+ },
+ {
+  "key": "T-FDG-2024-Effects-of-Network-Latency-on-the-Peekers-Advanta",
+  "work_id": "T-FDG-2024-Effects-of-Network-Latency-on-the-Peekers-Advantag",
+  "author": "tokey",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "T-FDG-2024-Effects-of-Network-Latency-on-the-Peekers-Advanta",
+  "work_id": "T-FDG-2024-Effects-of-Network-Latency-on-the-Peekers-Advantag",
+  "author": "tokey",
+  "set": "sealed",
+  "condition": "generic",
+  "model": "opus"
+ },
+ {
+  "key": "T-FDG-2024-Last-Stand-A-First-Person-Shooter-Game-for-User-S",
+  "work_id": "T-FDG-2024-Last-Stand-A-First-Person-Shooter-Game-for-User-St",
+  "author": "tokey",
+  "set": "dev",
+  "condition": "generic",
+  "model": "haiku"
+ },
+ {
+  "key": "T-FDG-2024-Last-Stand-A-First-Person-Shooter-Game-for-User-S",
+  "work_id": "T-FDG-2024-Last-Stand-A-First-Person-Shooter-Game-for-User-St",
+  "author": "tokey",
+  "set": "sealed",
+  "condition": "imitation",
+  "model": "opus"
+ },
+ {
+  "key": "T-FDG-2026-Adaptive-Time-Delay-for-Improving-Player-Experien",
+  "work_id": "T-FDG-2026-Adaptive-Time-Delay-for-Improving-Player-Experienc",
+  "author": "tokey",
+  "set": "dev",
+  "condition": "generic",
+  "model": "opus"
+ },
+ {
+  "key": "T-FDG-2026-Impact-of-Frametime-Spikes-on-Performance-and-Qua",
+  "work_id": "T-FDG-2026-Impact-of-Frametime-Spikes-on-Performance-and-Qual",
+  "author": "tokey",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "T-FDG-2026-Impact-of-Frametime-Spikes-on-Performance-and-Qua",
+  "work_id": "T-FDG-2026-Impact-of-Frametime-Spikes-on-Performance-and-Qual",
+  "author": "tokey",
+  "set": "dev",
+  "condition": "imitation",
+  "model": "haiku"
+ },
+ {
+  "key": "T-FDG-2026-Impact-of-Frametime-Spikes-on-Performance-and-Qua",
+  "work_id": "T-FDG-2026-Impact-of-Frametime-Spikes-on-Performance-and-Qual",
+  "author": "tokey",
+  "set": "sealed",
+  "condition": "generic",
+  "model": "opus"
+ },
+ {
+  "key": "T-MS-Thesis-Improving-Player-Experience-and-Fairness-Using-a",
+  "work_id": "T-MS-Thesis-Improving-Player-Experience-and-Fairness-Using-ada",
+  "author": "tokey",
+  "set": "dev",
+  "condition": "generic",
+  "model": "haiku"
+ },
+ {
+  "key": "T-NOSSDAV-2025-Pushing-the-Limits-Frame-Rate-Benefits-to-Pla",
+  "work_id": "T-NOSSDAV-2025-Pushing-the-Limits-Frame-Rate-Benefits-to-Players-",
+  "author": "tokey",
+  "set": "dev",
+  "condition": "generic",
+  "model": "haiku"
+ },
+ {
+  "key": "T-NOSSDAV-2025-Pushing-the-Limits-Frame-Rate-Benefits-to-Pla",
+  "work_id": "T-NOSSDAV-2025-Pushing-the-Limits-Frame-Rate-Benefits-to-Players-",
+  "author": "tokey",
+  "set": "sealed",
+  "condition": "imitation",
+  "model": "sonnet"
+ },
+ {
+  "key": "T-QoMEX-2025-Lead-Rush-A-First-Person-Shooter-for-User-Studi",
+  "work_id": "T-QoMEX-2025-Lead-Rush-A-First-Person-Shooter-for-User-Studies-",
+  "author": "tokey",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "T-QoMEX-2025-Lead-Rush-A-First-Person-Shooter-for-User-Studi",
+  "work_id": "T-QoMEX-2025-Lead-Rush-A-First-Person-Shooter-for-User-Studies-",
+  "author": "tokey",
+  "set": "sealed",
+  "condition": "generic",
+  "model": "opus"
+ },
+ {
+  "key": "T-QoMEX-2025-Timing-Matters-The-Impact-of-Event-Specific-Fra",
+  "work_id": "T-QoMEX-2025-Timing-Matters-The-Impact-of-Event-Specific-Framet",
+  "author": "tokey",
+  "set": "dev",
+  "condition": "generic",
+  "model": "haiku"
+ },
+ {
+  "key": "T-QoMEX-2025-Timing-Matters-The-Impact-of-Event-Specific-Fra",
+  "work_id": "T-QoMEX-2025-Timing-Matters-The-Impact-of-Event-Specific-Framet",
+  "author": "tokey",
+  "set": "dev",
+  "condition": "imitation",
+  "model": "opus"
+ },
+ {
+  "key": "T-i3D-2026-Impact-of-Graphical-Fidelity-and-Frame-Time-Stutt",
+  "work_id": "T-i3D-2026-Impact-of-Graphical-Fidelity-and-Frame-Time-Stutte",
+  "author": "tokey",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2020-buff-int",
+  "work_id": "C-Conf-2020_buff-int",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2020-buff-int",
+  "work_id": "C-Conf-2020_buff-int",
+  "author": "claypool",
+  "set": "sealed",
+  "condition": "imitation",
+  "model": "haiku"
+ },
+ {
+  "key": "C-Conf-2020-buff-int",
+  "work_id": "C-Conf-2020_buff-int",
+  "author": "claypool",
+  "set": "sealed",
+  "condition": "generic",
+  "model": "opus"
+ },
+ {
+  "key": "C-Jour-2020-delay-motion-tomm",
+  "work_id": "C-Conf-2019_delay-motion",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "haiku"
+ },
+ {
+  "key": "C-Conf-2023-cypress-23",
+  "work_id": "C-Conf-2023_cypress-23",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2023-cypress-23",
+  "work_id": "C-Conf-2023_cypress-23",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "imitation",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2021-tcp-hystart-netdev-21",
+  "work_id": "C-Conf-2021_tcp-hystart-netdev-21",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2021-tcp-hystart-netdev-21",
+  "work_id": "C-Conf-2021_tcp-hystart-netdev-21",
+  "author": "claypool",
+  "set": "sealed",
+  "condition": "generic",
+  "model": "opus"
+ },
+ {
+  "key": "C-Conf-2020-world-alter",
+  "work_id": "C-Conf-2020_world-alter",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "haiku"
+ },
+ {
+  "key": "C-Conf-2020-world-alter",
+  "work_id": "C-Conf-2020_world-alter",
+  "author": "claypool",
+  "set": "sealed",
+  "condition": "imitation",
+  "model": "opus"
+ },
+ {
+  "key": "C-Jour-2017-lol-crawler-journal",
+  "work_id": "C-Conf-2016_lol-crawler",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2023-3d-selection-23",
+  "work_id": "C-Conf-2023_3d-selection-23",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2023-3d-selection-23",
+  "work_id": "C-Conf-2023_3d-selection-23",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "imitation",
+  "model": "haiku"
+ },
+ {
+  "key": "C-Conf-2023-3d-selection-23",
+  "work_id": "C-Conf-2023_3d-selection-23",
+  "author": "claypool",
+  "set": "sealed",
+  "condition": "generic",
+  "model": "opus"
+ },
+ {
+  "key": "C-Conf-2021-csgo-net-local-21",
+  "work_id": "C-Conf-2021_csgo-net-local-21",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "haiku"
+ },
+ {
+  "key": "C-TR-2020-20-03-git-gud-evaluation-of-self-rated-player",
+  "work_id": "C-TR-2020_20-03-git-gud-evaluation-of-self-rated-player",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "haiku"
+ },
+ {
+  "key": "C-TR-2020-20-03-git-gud-evaluation-of-self-rated-player",
+  "work_id": "C-TR-2020_20-03-git-gud-evaluation-of-self-rated-player",
+  "author": "claypool",
+  "set": "sealed",
+  "condition": "imitation",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2014-onlive-servers",
+  "work_id": "C-Conf-2014_onlive-servers",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2014-onlive-servers",
+  "work_id": "C-Conf-2014_onlive-servers",
+  "author": "claypool",
+  "set": "sealed",
+  "condition": "generic",
+  "model": "opus"
+ },
+ {
+  "key": "C-Jour-2022-spaz-22",
+  "work_id": "C-Jour-2022_spaz-22",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "haiku"
+ },
+ {
+  "key": "C-Jour-2022-spaz-22",
+  "work_id": "C-Jour-2022_spaz-22",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "imitation",
+  "model": "opus"
+ },
+ {
+  "key": "C-Conf-2016-exerwall",
+  "work_id": "C-Conf-2016_exerwall",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "opus"
+ },
+ {
+  "key": "C-Conf-2014-cloud-games",
+  "work_id": "C-Conf-2014_cloud-games",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2014-cloud-games",
+  "work_id": "C-Conf-2014_cloud-games",
+  "author": "claypool",
+  "set": "sealed",
+  "condition": "imitation",
+  "model": "haiku"
+ },
+ {
+  "key": "C-Conf-2014-cloud-games",
+  "work_id": "C-Conf-2014_cloud-games",
+  "author": "claypool",
+  "set": "sealed",
+  "condition": "generic",
+  "model": "opus"
+ },
+ {
+  "key": "C-Conf-2026-search-wifi-icnc-26",
+  "work_id": "C-Conf-2026_search-wifi-icnc-26",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "haiku"
+ },
+ {
+  "key": "C-Conf-2021-csgo-skill-21",
+  "work_id": "C-Conf-2021_csgo-net-21",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2021-csgo-skill-21",
+  "work_id": "C-Conf-2021_csgo-net-21",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "imitation",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2018-lte-king",
+  "work_id": "C-Conf-2018_lte-king",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2018-lte-king",
+  "work_id": "C-Conf-2018_lte-king",
+  "author": "claypool",
+  "set": "sealed",
+  "condition": "generic",
+  "model": "opus"
+ },
+ {
+  "key": "C-Conf-2020-eeq",
+  "work_id": "C-Conf-2020_eeq",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "haiku"
+ },
+ {
+  "key": "C-Conf-2020-eeq",
+  "work_id": "C-Conf-2020_eeq",
+  "author": "claypool",
+  "set": "sealed",
+  "condition": "imitation",
+  "model": "opus"
+ },
+ {
+  "key": "C-Conf-2022-game-stream-imc-22",
+  "work_id": "C-TR-2022_22-01-measurement-of-network-congestion-caused",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2016-cypress-recsys",
+  "work_id": "C-Conf-2016_cypress-recsys",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "sonnet"
+ },
+ {
+  "key": "C-Conf-2016-cypress-recsys",
+  "work_id": "C-Conf-2016_cypress-recsys",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "imitation",
+  "model": "haiku"
+ },
+ {
+  "key": "C-Conf-2016-cypress-recsys",
+  "work_id": "C-Conf-2016_cypress-recsys",
+  "author": "claypool",
+  "set": "sealed",
+  "condition": "generic",
+  "model": "opus"
+ },
+ {
+  "key": "C-Jour-2015-dragonfly-networking",
+  "work_id": "C-Jour-2015_dragonfly-networking",
+  "author": "claypool",
+  "set": "dev",
+  "condition": "generic",
+  "model": "haiku"
+ }
+]

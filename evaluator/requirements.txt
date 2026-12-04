@@ -1,0 +1,20 @@
+# Python 3.12. Versions are the ones the models in evaluator/models/ were built with.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+spacy==3.8.18          # then: python -m spacy download en_core_web_sm
+wordfreq==3.1.1
+pyyaml==6.0.4
+pymupdf==2.2
+openpyxl==3.1.5
+matplotlib==3.11.2
+textstat==0.7.13
+regex==2026.12.2
+requests==2.34.2
+tqdm==4.70.1
+# neural style embeddings (StyleDistance/styledistance, AnnaWegmann/Style-Embedding); a CUDA build of torch is optional
+torch==2.14.1
+transformers==5.25.1
+sentence-transformers==6.3.0

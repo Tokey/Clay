@@ -1,0 +1,34 @@
+{
+ "tokey": [
+  "T-FDG-2024-Demonstration-of-Network-Latency-and-the-Peeker-s-",
+  "T-FDG-2024-Effects-of-Adaptive-Time-Delay-on-First-Person-Sho",
+  "T-FDG-2024-Effects-of-Network-Latency-on-the-Peekers-Advantag",
+  "T-FDG-2024-Last-Stand-A-First-Person-Shooter-Game-for-User-St",
+  "T-MS-Thesis-Improving-Player-Experience-and-Fairness-Using-ada",
+  "T-NOSSDAV-2025-Pushing-the-Limits-Frame-Rate-Benefits-to-Players-",
+  "T-QoMEX-2025-Lead-Rush-A-First-Person-Shooter-for-User-Studies-",
+  "T-QoMEX-2025-Timing-Matters-The-Impact-of-Event-Specific-Framet",
+  "C-Jour-2026_fps-500-tomm-26",
+  "T-FDG-2026-Adaptive-Time-Delay-for-Improving-Player-Experienc",
+  "T-FDG-2026-Impact-of-Frametime-Spikes-on-Performance-and-Qual",
+  "T-i3D-2026-Impact-of-Graphical-Fidelity-and-Frame-Time-Stutte"
+ ],
+ "claypool": [
+  "C-Conf-2009_perspective",
+  "C-Conf-2010_precision-deadline-mmsys",
+  "C-Conf-2014_cloud-games",
+  "C-Conf-2015_twitch-tv",
+  "C-Jour-2020_delay-motion-tomm",
+  "C-Conf-2018_bbr-prime",
+  "C-Jour-2013_dragonfly-projects",
+  "C-Conf-2016_delay-action-ism",
+  "C-Conf-2023_frame-variation-chi-23",
+  "C-Conf-2022_nav-chi-22",
+  "C-Conf-2024_frame-variation-mmsys-24",
+  "C-Conf-2021_csgo-lag-21",
+  "C-Conf-2024_game-load-fdg-24",
+  "C-Conf-2022_game-stream-imc-22",
+  "C-Conf-2025_reflex-qomex-25",
+  "C-Conf-2024_search-wowmom-24"
+ ]
+}

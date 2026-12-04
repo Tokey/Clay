@@ -1,0 +1,27 @@
+# Python and local tooling
+.venv/
+__pycache__/
+*.pyc
+logs/
+style-skill/
+
+# Paper PDFs and full texts (rebuild with scripts/download_claypool.py, scripts/download_impostors.py,
+# your own PDFs in corpus/tokey/, then scripts/build_corpus.py and scripts/parse_corpus.py)
+corpus/claypool/
+corpus/tokey/
+corpus/impostors/
+corpus/related_literature/
+corpus/text/
+corpus/parsed/
+corpus/emb/
+analysis/papers_txt/
+analysis/figures/
+
+# LLM-written negative drafts (regenerate from validation/briefs/ with the plan in validation/briefs/plan.json)
+validation/generated/
+
+# Unpublished study material (kept private until publication)
+paper/
+
+# Superseded model (incompatible with the current stylecheck code)
+evaluator/models/stylecheck.joblib
