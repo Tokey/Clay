@@ -12,18 +12,18 @@ It has two parts.
 
 The goal is a paper that reads like the authors wrote it, as judged by the authors and by a sealed version of the evaluator. The target is a calibrated similarity of at least 95%.
 
-> **Status: work in progress, about 64% done.** The [project log](docs/PROJECT_LOG.md) records every step, number and decision in order.
+> **Status: work in progress, about 66% done.** The [project log](docs/PROJECT_LOG.md) records every step, number and decision in order.
 
 | Part | Weight | Done | State |
 |---|---|---|---|
 | Corpus | 10% | 100% | 546 documents, 482 distinct works |
 | Research | 5% | 85% | 4 reports. R2-R4 still need their decision and reference sections. |
 | Corpus deep-read | 10% | 95% | 27 of 28 papers dissected (see below) |
-| Evaluator (ClayValuator) | 20% | 74% | Dev model trained and validated; advice calibrated; 118 rules built and validated, roadmap and section checks fixed. Still missing: more LLM negatives and a sealed model. |
+| Evaluator (ClayValuator) | 20% | 80% | Dev and sealed models trained on 55 LLM drafts and validated; advice calibrated; 118 rules built and validated. Still missing: validation plots. |
 | Skill (LexiClay) | 25% | 80% | All ten modules, the router, exemplars, phrasebank, plotting helper, rules, templates (plan, results schema, CHI PLAY) and the check and build scripts are done. Still missing: contrastive example pairs, and revisions after the module tests. |
 | Module tests | 8% | 0% | Per-module tests plus one end-to-end test, after the modules |
 | End-to-end test paper | 15% | 8% | Fact sheet only. Kept private until the study is published. |
-| Docs and GitHub | 7% | 62% | This README and the project log |
+| Docs and GitHub | 7% | 66% | This README and the project log |
 
 ## Contents
 
@@ -31,7 +31,7 @@ The goal is a paper that reads like the authors wrote it, as judged by the autho
 |---|---|
 | `skill/lexiclay/` | LexiClay, the paper-writer skill (see [Skill](#the-paper-writer-skill)) |
 | `evaluator/clayvaluator/` | ClayValuator, the evaluator package (`python -m clayvaluator ...`), 3,749 lines of Python |
-| `evaluator/models/` | Trained models. `clayvaluator_dev.joblib` is the dev model. The JSON files hold the profile statistics, lexical lists and advice calibration. `copyguard.npz` is a hashed index of 7-word sequences. |
+| `evaluator/models/` | Trained models. `clayvaluator_dev.joblib` is the dev model used while writing; `clayvaluator_sealed.joblib` is the sealed final judge. The JSON files hold the profile statistics, lexical lists and advice calibration. `copyguard.npz` is a hashed index of 7-word sequences. |
 | `analysis/anatomy/` | One file per deep-read paper (study type, move map, phrasing, figures, numbers, absences, imitator rules). Also compilations by section (`by_section/`), 2,017 categorized quotes (`phrases.json`) and a table of 330 figures and tables (`figures_table.csv`). |
 | `analysis/digests/` | Move maps of every paper (`moves_*.md`), structure statistics, figure summary |
 | `analysis/features/` | About 230 interpretable style features per document, per 500-word chunk and per section, for every document |
@@ -128,20 +128,30 @@ Built with `scripts/download_claypool.py`, `build_corpus.py`, `download_impostor
   - **Structure checks:** roadmap, abstract length, sections, heading case, figure references.
   - **Validation:** every rule is measured on the authors' papers and on LLM drafts. An error-level rule that fires on more than 15% of genuine papers is demoted to a warning.
 
-### 5. Results so far (dev model, held-out by work family)
+### 5. Results so far (held-out by work family)
+
+Two models, both trained on the corpus plus LLM negatives:
+
+- **dev:** sees only the 38 dev drafts. The writing loop uses it.
+- **sealed:** sees all 55 drafts. It is the final judge, and the writing loop never sees it.
+
+Document AUC (dev / sealed):
 
 | Measure | Student profile | Advisor profile | Blend |
 |---|---|---|---|
-| Document AUC, all negatives | 0.996 | 0.988 | 0.997 |
-| AUC vs. other researchers | 1.000 | 0.991 | 1.000 |
-| AUC vs. LLM generic drafts (n = 2) | 0.868 | 0.963 | 1.000 |
-| AUC vs. LLM drafts imitating the authors (n = 3) | 0.684 | 0.698 | 0.667 |
-| Genuine student papers: median score (10th percentile) | 0.996 (0.838) | 0.984 (0.852) | 0.985 (0.847) |
+| All negatives | 0.992 / 0.990 | 0.979 / 0.979 | 0.993 / 0.993 |
+| vs. other researchers | 1.000 / 0.999 | 0.987 / 0.987 | 1.000 / 1.000 |
+| vs. LLM generic drafts (n = 30 / 40) | 0.968 / 0.967 | 0.967 / 0.964 | 0.995 / 0.988 |
+| vs. LLM drafts imitating the authors (n = 8 / 15) | 0.809 / 0.881 | 0.769 / 0.862 | 0.737 / 0.870 |
+| Genuine student papers: median (10th percentile), dev | 0.992 (0.738) | 0.895 (0.747) | 0.931 (0.784) |
+
+Median blend by group: genuine student papers 0.931 (dev) and 0.919 (sealed); imitation drafts 0.567 and 0.302; generic drafts 0.025 and 0.020.
 
 What these numbers mean:
 
 - **Human writing:** the evaluator separates the authors from other researchers almost perfectly.
-- **LLM imitation:** it **cannot yet** separate LLM drafts that imitate the authors. Three such drafts scored a median blend of 0.97, and only five LLM drafts were in training. A 95% score therefore does not yet prove much, and 48 more LLM drafts are planned. The final judge is a sealed model trained without the sealed drafts.
+- **LLM imitation:** this got better (the blend AUC rose from 0.667 to 0.737 on dev and to 0.870 on sealed) but it is not solved. Haiku imitations score 0.12-0.32. Some Opus and Sonnet imitations still score 0.95-0.98 on the dev model. A score of 95% means the text matches the authors' measured habits, not that a reader could never tell. The sealed model is the stricter judge.
+- **Regression check:** the student's FDG 2026 paper, held out, scores 84.3% blend on the new dev model (student 99.7%, advisor 61.3%); the old model gave 87.7%. The student profile is unchanged. The advisor profile is now stricter.
 - **Topic:** a probe on content words alone reaches a chunk AUC of 0.976. Topic carries much of the signal, which is another reason for topic-matched LLM negatives.
 - **Rules check:** classic tell words (delve, tapestry, ...) almost never appear in current LLM drafts. What separates the drafts is the shape of the writing:
   - sentences that open with a label and a colon;
@@ -233,10 +243,11 @@ python -m clayvaluator score path/to/paper.tex --md report.md --html report.html
 `--exclude <doc_id>` leaves a corpus paper out of the copy guard and the percentiles, for scoring the authors' own papers. Training and profile commands need the local corpus (see below):
 
 ```bash
-python -m clayvaluator.train --root .. --extra validation/generated/dev --tag dev
-python -m clayvaluator.profiles --root .. --extra validation/generated/dev validation/generated/sealed
+python -m clayvaluator.train --root .. --extra validation/generated/dev --tag dev                                   # dev model: the writing loop
+python -m clayvaluator.train --root .. --extra validation/generated/dev validation/generated/sealed --tag sealed     # sealed model: final judge only
+python -m clayvaluator.profiles --root .. --extra validation/generated/dev       # advice uses dev drafts only
 python -m clayvaluator.lexical --root .. --extra validation/generated/dev
-python -m clayvaluator.calibrate --root .. --extra validation/generated/dev validation/generated/sealed
+python -m clayvaluator.calibrate --root .. --extra validation/generated/dev
 python ../scripts/build_rules.py ..
 ```
 

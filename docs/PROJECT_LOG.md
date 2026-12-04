@@ -395,3 +395,66 @@ Checks: no em dashes, no detector talk, and 9 of 10 quotes found.
 - Every module the router names now exists.
 - LexiClay totals 15,649 lines across modules, rules, templates and scripts.
 - **Next:** the module tests T01-T10 (Sonnet), the remaining LLM negatives, then the end-to-end test (Opus).
+
+### LLM negatives: all 55 drafts
+
+**Runs:** four runs of `workflows/llm-negatives.js`, each with at most 5 agents, medium effort, 3 jobs per agent:
+
+| Run | Jobs | Model | Tokens | Draft length (words) |
+|---|---|---|---|---|
+| 1 | 15 | Sonnet | about 260k | 1,988-3,151 |
+| 2 | 15 | Haiku | about 252k | 1,789-2,151 |
+| 3 | 14 | Opus | about 280k | 2,139-2,889 |
+| 4 | 4 | 2 Sonnet, 2 Haiku | about 95k | |
+
+**Totals:**
+
+| Set | Generic | Imitation |
+|---|---|---|
+| Dev | 30 | 8 |
+| Sealed | 10 | 7 |
+
+- No brief and model pair appears in both sets.
+- **Ingest** (`scripts/ingest_generated.py`, about 16 s): the copy guard removed 53 sentences from the dev drafts and 31 from the sealed drafts. Most come from imitation drafts that reused the authors' sentences from the writing samples.
+
+### Retrain: dev and sealed models (2026-12-04)
+
+**What changed:**
+
+- The profile statistics, lexical lists and advice calibration were rebuilt from the dev drafts only. They had used the sealed drafts too, which leaked into the writing loop.
+- **dev model** (`clayvaluator_dev.joblib`): corpus plus the 38 dev drafts. The writing loop uses it.
+- **sealed model** (`clayvaluator_sealed.joblib`): corpus plus all 55 drafts. It is the final judge only.
+- Advice temperature after recalibration: T = 4.45.
+
+**Held-out document AUC, blend** (work-family grouped 5-fold CV):
+
+| Against | Before (5 drafts) | dev (38) | sealed (55) |
+|---|---|---|---|
+| All negatives | 0.997 | 0.993 | 0.993 |
+| LLM generic drafts | 1.000 | 0.995 | 0.988 |
+| LLM imitation drafts | 0.667 | 0.737 | 0.870 |
+
+- Imitation AUC per profile, dev / sealed: student 0.809 / 0.881, advisor 0.769 / 0.862.
+- **Median blend:**
+
+  | Group | dev | sealed |
+  |---|---|---|
+  | Genuine student papers | 0.931 | 0.919 |
+  | Imitation drafts | 0.567 | 0.302 |
+  | Generic drafts | 0.025 | 0.020 |
+
+- The genuine student median fell from 0.985 to 0.931 because the model is stricter now. The target of 0.95 therefore sits above the median genuine paper on dev. It stays as the user set it.
+- **Not solved:** Haiku imitations score 0.12-0.32. Some Opus and Sonnet imitations still reach 0.95-0.98 on the dev model (three drafts). The sealed model is stricter, and it is the number reported for the final paper.
+
+**Regression check:** the FDG 2026 paper, held out of training:
+
+| Model | Blend | Student | Advisor |
+|---|---|---|---|
+| Old | 87.7% | 99.7% | 69.8% |
+| New dev | 84.3% | 99.7% | 61.3% |
+
+- The student profile is unchanged. The lowest passage is the game overview (boosters, modals and parentheses above the student's norm).
+
+**Progress:** Evaluator 80%; overall about 66%.
+
+**Next:** the module tests T01-T10 on Sonnet (pilot first), then the end-to-end test on Opus.
