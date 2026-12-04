@@ -1,4 +1,4 @@
-"""python -m stylecheck <command> ...
+"""python -m clayvaluator <command> ...
 
 Commands:
   score PAPER [--md F] [--html F] [--json F] [--model dev|sealed]   score a paper and say what to change
@@ -15,7 +15,7 @@ def main():
         print(__doc__)
         return
     cmd, rest = sys.argv[1], sys.argv[2:]
-    sys.argv = [f"stylecheck {cmd}"] + rest
+    sys.argv = [f"clayvaluator {cmd}"] + rest
     if cmd == "score":
         from .score import main as m
         m(rest)
@@ -24,7 +24,7 @@ def main():
         m(rest)
     elif cmd in ("profiles", "lexical", "copyguard"):
         import runpy
-        runpy.run_module(f"stylecheck.{cmd}", run_name="__main__")
+        runpy.run_module(f"clayvaluator.{cmd}", run_name="__main__")
     else:
         print(f"unknown command {cmd}\n{__doc__}")
 

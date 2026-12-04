@@ -100,7 +100,7 @@ This log records what was done, in order, with the numbers and the decisions beh
 - **Result:** student 99.7%, advisor 69.8%, blend 87.7%. Its held-out score from training was similar (0.94 / 0.62 / 0.81). This paper is one of the student's least advisor-like, so the result is not a bug.
 - **Problem found:** the paper got 33 actions. The section-level robust z-scores fired on any single em dash or "clearly" whenever the authors' median was 0.
 
-### Advice calibration (`stylecheck/calibrate.py`)
+### Advice calibration (`clayvaluator/calibrate.py`)
 
 - **Bands:** each feature's band is the 5th to 95th percentile of the authors' own documents and sections (sections of at least 300 words), built leave-one-family-out.
 - **Severity:** 1 + the distance beyond the band, divided by the band's half-width.
@@ -121,7 +121,7 @@ This log records what was done, in order, with the numbers and the decisions beh
 - **Lexical advice:** now only general-English words (wordfreq top 1,000) with at least 3 occurrences, so topic words such as "tasks", "QoE" or "server" are never advice.
 - **Self-test result:** the student's paper went from 33 actions to 6.
 
-### Rules (`scripts/build_rules.py` → `skill/clay-paper-writer/rules/rules.yaml`)
+### Rules (`scripts/build_rules.py` → `skill/lexiclay/rules/rules.yaml`)
 
 **118 rules from three sources:**
 
@@ -200,3 +200,93 @@ The rules also cover contractions, second person, exclamation marks, em dashes, 
   - a sentence in R1;
   - two notes in R4;
   - the literature-folder path and label in the corpus builder and the corpus index, now `$CLAY_LIT_DIR` and `related_literature`.
+
+### Names (user's decision)
+
+- The evaluator is now **ClayValuator** and the writer skill is **LexiClay**. They were called `stylecheck` and `clay-paper-writer`.
+- Code and paths follow suit:
+  - `evaluator/stylecheck/` became `evaluator/clayvaluator/`, run as `python -m clayvaluator ...`;
+  - `skill/clay-paper-writer/` became `skill/lexiclay/`, skill name `lexiclay`.
+- **Saved models:** the dev model pickles classes from the package, so it was loaded once under an alias of the old package name and saved again as `clayvaluator_dev.joblib`. It loads in a clean process with no alias.
+- **Check:** after the rename, the student's FDG 2026 paper scores exactly as before (student 99.7%, advisor 69.8%, blend 87.7%).
+- The superseded first model is now `legacy_v1.joblib` and stays out of git.
+
+### Input bundles for the module writers (`scripts/make_module_inputs.py`)
+
+**What it builds:** one file per writer, `analysis/module_inputs/<module>.md`, each at most 90 KB (budget for the third approved change).
+
+**How it fills a bundle:**
+
+- **Whole blocks only:** one paper, one heading or one quoted line, taken in priority order (recent full papers first) until each source's byte budget is spent.
+- **Every paper type early:** for study design the order puts the testbed game, the demo and the thesis near the front.
+- **Left-out papers:** they still appear as one short line each (their study type, or their caption conventions and defects). The bundle ends with a list of what was left out.
+- **Move maps:** templates are kept for the two most recent full student papers. As many other papers as fit keep only their move labels, one line per section; for the advisor, only the abstract, introduction and conclusion.
+- **Partial modules:** for 03, 04 and 05 the bundle starts with the module's contents, the sections the writer must stay consistent with (paper key, aliases), its last lines, and the sections still to write.
+
+| Bundle | Size | Kept in full |
+|---|---|---|
+| 01 study design | 83 KB | 5 of 12 student and 4 of 15 advisor papers; the study-type line of the other 18 |
+| 03 analysis and statistics | 87 KB | 9 of 12 student and 8 of 15 advisor papers; the analysis order of all 27 |
+| 04 figures and tables | 83 KB | 5 of 12 student and 3 of 15 advisor papers; Claypool's rules; the clayplot API |
+| 05 structure | 89 KB | Templates of 2 student papers; move labels of 3 more student and 11 advisor papers; absences of 5 student papers |
+| 08 related work | 85 KB | Every student related-work paragraph; related-work move maps of 12 papers; exemplars of 4 advisor papers |
+
+The bundles are derived files and are not committed; the script rebuilds them.
+
+### Module writers, version 2 (`workflows/skill-modules-wave1.js`)
+
+- **Setup:** Sonnet at medium effort, one bundle per writer, and no other input files.
+- **Partial modules:** for 03, 04 and 05 the writer appends only the missing sections of the existing contents, one section per append, and does not reread or rewrite the finished parts.
+- **Order:** `args.modules` picks which modules run. The pilot is 05 structure alone; then the other four run two at a time.
+- **Negatives workflow:** `workflows/llm-negatives.js` now sets `effort: 'medium'` on every job (approved change 2).
+
+### Rules fix: roadmap and required sections
+
+**Measured on documents of at least 1,000 words:**
+
+- The roadmap check failed on 3 of 4 student papers under 3,000 words.
+- It also failed on long papers outside the user-study genre: the thesis, two education and design papers, and advisor systems, survey and report papers whose sections are named by topic.
+
+**Changes:**
+
+- A rule can now carry `min_doc_words`. The rule engine skips the rule for shorter documents.
+- STRUCT-001 (roadmap) and STRUCT-003 (required sections) apply from 3,000 words and are warnings instead of errors.
+- A roadmap that exists but is not the last paragraph of the Introduction is reported as info.
+
+| Rule | Student papers | Advisor papers | LLM drafts |
+|---|---|---|---|
+| STRUCT-001 roadmap (before) | 54% | n/a | n/a |
+| STRUCT-001 roadmap (after) | 31% | 20% | 0% |
+| STRUCT-003 sections (after) | 23% | 37% | 14% |
+
+### Module writers: pilot (05 structure)
+
+**Run:** one Sonnet agent at medium effort, with the 89 KB bundle.
+
+- It appended sections 4-17 (954 lines; the module is now 1,423 lines) in 6.4 minutes, with 25 tool calls and about 131k tokens. The previous five Opus writers used 1.24M tokens without finishing a file.
+- It kept sections 1-3. Its one edit there was to correct a cross-reference ("Section 8.4" became "8.6", the new procedure subsection).
+- **Checks on the result:**
+  - every Contents entry has a heading;
+  - no em dashes;
+  - no mention of any study outside the bundle;
+  - the outline in Section 16 parses as YAML and is now `templates/plan.yaml`.
+- **Quote check** (`scripts/verify_quotes.py`):
+  - Each quote of at least 5 words is searched for in the papers' extracted text. 27 of 48 were found.
+  - None of the other 21 is an invented paper quote. They are section titles, analyst notes from the anatomy files written in quotes, or quote-pairing fragments.
+  - **Fix:** writers now quote only the papers' own words and paraphrase analyst notes without quote marks.
+- **Next:** 03 and 04 run together, then 01 and 08.
+
+### LexiClay router, templates and checks
+
+- **`skill/lexiclay/SKILL.md`** (the router):
+  - seven hard rules: invent nothing, numbers only from code, voice from the first draft, student first, units and references, plain prose, shape of the paper;
+  - the eight stages, each with the module to read and the file it produces;
+  - drafting order (methodology first, introduction and abstract last), defaults and a final checklist.
+- **`templates/results.schema.json`:** the contract every number in the text must come from.
+  - Fields: kind, value, unit, n, sd, ci, test, df, p, effect, fit parameters, compared entries and formula, conditions, source script.
+  - Module 03's writer is told to document exactly this schema.
+- **`templates/plan.yaml`:** the paragraph-level outline from module 05.
+- **`scripts/check_paper.py`:** checks numbers (against `results.json` and `facts.md`, at the precision written), citations against the `.bib`, figure and table references and their order, placeholders, empty or duplicate sections, and the review copy's anonymity.
+  - **Fixture test:** a test paper with one planted error per check. All of them were caught.
+  - Three false alarms were fixed: reference order, a section spanning two files, and an author name reported twice.
+- **`scripts/build_pdf.py`:** Tectonic build (from PATH, `$TECTONIC` or `tools/`) and an Overleaf zip of the files the build uses. Tectonic is not installed yet.

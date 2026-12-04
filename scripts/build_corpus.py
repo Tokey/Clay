@@ -31,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
 sys.path.insert(0, str(ROOT / "evaluator"))
-from stylecheck.ingest import Dehyphenator, extract_pdf  # noqa: E402
+from clayvaluator.ingest import Dehyphenator, extract_pdf  # noqa: E402
 
 LIT_DIR = Path(os.environ.get("CLAY_LIT_DIR", "corpus/related_literature"))
 USER = "Samin Shahriar Tokey"

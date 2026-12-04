@@ -7,37 +7,37 @@ Clay is a toolkit for writing research papers the way two specific authors write
 
 It has two parts.
 
-1. **`clay-paper-writer`**, a skill for LLM agents. It covers the whole paper: how the study is designed and reasoned about, how the analysis is run and reported, which figures go where and how they look, the section structure, the voice, and a final revision loop.
-2. **`stylecheck`**, an evaluator. It scores how close a text is to the two authors and says where to change what. It favors the student's style (weights 0.6 student, 0.4 advisor), and it was validated on the authors' own papers.
+1. **LexiClay** (`skill/lexiclay/`), a skill for LLM agents. It covers the whole paper: how the study is designed and reasoned about, how the analysis is run and reported, which figures go where and how they look, the section structure, the voice, and a final revision loop.
+2. **ClayValuator** (`evaluator/clayvaluator/`), an evaluator. It scores how close a text is to the two authors and says where to change what. It favors the student's style (weights 0.6 student, 0.4 advisor), and it was validated on the authors' own papers.
 
 The goal is a paper that reads like the authors wrote it, as judged by the authors and by a sealed version of the evaluator. The target is a calibrated similarity of at least 95%.
 
-> **Status: work in progress, about 48% done.** The [project log](docs/PROJECT_LOG.md) records every step, number and decision in order.
+> **Status: work in progress, about 55% done.** The [project log](docs/PROJECT_LOG.md) records every step, number and decision in order.
 
 | Part | Weight | Done | State |
 |---|---|---|---|
 | Corpus | 10% | 100% | 546 documents, 482 distinct works |
 | Research | 5% | 85% | 4 reports. R2-R4 still need their decision and reference sections. |
 | Corpus deep-read | 10% | 95% | 27 of 28 papers dissected (see below) |
-| Evaluator | 20% | 72% | Dev model trained and validated; advice calibrated; 118 rules built and validated. Still missing: more LLM negatives and a sealed model. |
-| Skill | 25% | 28% | Phrasebank, exemplars, plotting helper and rules are done. Partial drafts of modules 03-05. The router and modules 01, 06 and 08-11 are still to write. |
+| Evaluator (ClayValuator) | 20% | 74% | Dev model trained and validated; advice calibrated; 118 rules built and validated, roadmap and section checks fixed. Still missing: more LLM negatives and a sealed model. |
+| Skill (LexiClay) | 25% | 45% | Router (`SKILL.md`), module 05, phrasebank, exemplars, plotting helper, rules, the plan and results templates, and the paper check and build scripts are done. Modules 03 and 04 are being finished; 01, 06 and 08-11 are still to write. |
 | Module tests | 8% | 0% | Per-module tests plus one end-to-end test, after the modules |
 | End-to-end test paper | 15% | 8% | Fact sheet only. Kept private until the study is published. |
-| Docs and GitHub | 7% | 50% | This README and the project log |
+| Docs and GitHub | 7% | 55% | This README and the project log |
 
 ## Contents
 
 | Path | What it holds |
 |---|---|
-| `skill/clay-paper-writer/` | The paper-writer skill (see [Skill](#the-paper-writer-skill)) |
-| `evaluator/stylecheck/` | The evaluator package (`python -m stylecheck ...`), 3,749 lines of Python |
-| `evaluator/models/` | Trained models. `stylecheck_dev.joblib` is the dev model. The JSON files hold the profile statistics, lexical lists and advice calibration. `copyguard.npz` is a hashed index of 7-word sequences. |
+| `skill/lexiclay/` | LexiClay, the paper-writer skill (see [Skill](#the-paper-writer-skill)) |
+| `evaluator/clayvaluator/` | ClayValuator, the evaluator package (`python -m clayvaluator ...`), 3,749 lines of Python |
+| `evaluator/models/` | Trained models. `clayvaluator_dev.joblib` is the dev model. The JSON files hold the profile statistics, lexical lists and advice calibration. `copyguard.npz` is a hashed index of 7-word sequences. |
 | `analysis/anatomy/` | One file per deep-read paper (study type, move map, phrasing, figures, numbers, absences, imitator rules). Also compilations by section (`by_section/`), 2,017 categorized quotes (`phrases.json`) and a table of 330 figures and tables (`figures_table.csv`). |
 | `analysis/digests/` | Move maps of every paper (`moves_*.md`), structure statistics, figure summary |
 | `analysis/features/` | About 230 interpretable style features per document, per 500-word chunk and per section, for every document |
 | `analysis/llm_tells_validated.csv` | 86 candidate LLM "tells", each measured in the authors' papers and in other researchers' papers, with a verdict (ban / avoid / limit / allow) |
 | `research/` | Four research reports written before any building: R1 evaluator methods, R2 LLM tells and feedback, R3 paper-writer architecture, R4 figures and Claypool's own rules plus the venue template |
-| `scripts/` | Corpus download and build, parsing, digests, briefs for LLM negatives, rule building, embedding |
+| `scripts/` | Corpus download and build, parsing, digests, briefs for LLM negatives, rule building, embedding, input bundles for the module writers (`make_module_inputs.py`), quote verification (`verify_quotes.py`) |
 | `validation/` | Results (metrics, per-document and per-chunk scores, calibration, rule validation, self-tests) and the plan for LLM negatives, with the briefs |
 | `workflows/` | The multi-agent workflow scripts used to research, dissect papers, generate negatives and write modules (see [`workflows/README.md`](workflows/README.md)) |
 | `docs/PROJECT_LOG.md` | Chronological log of everything done, with numbers and decisions |
@@ -91,7 +91,7 @@ Built with `scripts/download_claypool.py`, `build_corpus.py`, `download_impostor
   - an introduction of about 9 paragraphs ending with a roadmap paragraph;
   - the method section is the longest part.
 
-### 4. Evaluator (`evaluator/stylecheck/`)
+### 4. Evaluator: ClayValuator (`evaluator/clayvaluator/`)
 
 **Components.** A 500-word chunk of text is scored by 12 components. A stacked logistic regression combines them into P(author):
 
@@ -111,18 +111,18 @@ Built with `scripts/download_claypool.py`, `build_corpus.py`, `download_impostor
 - **Profiles:** student (`tokey`), advisor and lab (`claypool`), and advisor first-author only. The blend is 0.6 × student + 0.4 × advisor.
 - **Validation:** 5-fold cross-validation grouped by **work family**. Works that share text across versions or series are held out together, so no paper is judged by a model that saw its sibling.
 - **Copy guard:** a hashed index of 7-word sequences over the authors' papers. Copied sentences are ignored for scoring and flagged as reuse or copying, so a text cannot score high by pasting the authors' sentences.
-- **Report (`python -m stylecheck score`):**
+- **Report (`python -m clayvaluator score`):**
   - scores with 90% intervals and the percentile among genuine papers;
   - a target check;
   - scores per section and per passage;
   - prioritized actions: copied text, rule errors, low-scoring passages with the features that pulled them down, statistical deviations, vocabulary;
   - a terminal, Markdown or HTML view. In the HTML view, highlighted sentences link to rule messages, and with LaTeX input findings point to `file:line`.
-- **Advice calibration** (`stylecheck/calibrate.py`):
+- **Advice calibration** (`clayvaluator/calibrate.py`):
   - **Bands:** each feature's band is the 5th to 95th percentile of the authors' own documents and sections, built leave-one-family-out.
   - **Threshold:** set so a genuine paper gets about two statistical actions or fewer. The result is T = 4.45: genuine papers get 1.4-2.0 actions on average, papers by other researchers get 4.6.
   - **Before calibration**, one of the student's own papers got 33 actions; after it, 6.
   - **Lexical advice** uses only general-English words, never topic words.
-- **Rules** (`skill/clay-paper-writer/rules/rules.yaml`, built by `scripts/build_rules.py`): 118 machine-checkable rules.
+- **Rules** (`skill/lexiclay/rules/rules.yaml`, built by `scripts/build_rules.py`): 118 machine-checkable rules.
   - **Sources:** the validated tells table (ban → error, avoid → warning, limit → a per-1,000-word cap) and measured conventions.
   - **Measured conventions:** "f/s" for frame rate, "ms" after numbers, "Figure N", "p < 0.05" with the leading zero, no contractions, no second person, no em dashes.
   - **Structure checks:** roadmap, abstract length, sections, heading case, figure references.
@@ -147,24 +147,39 @@ What these numbers mean:
   - sentences that open with a label and a colon;
   - "p < .05" written without the leading zero;
   - density of the word "we" (about 2 per 1,000 words for both authors, about 10 for the drafts).
-- **Rules to fix:** the roadmap and section checks misfire on short, demo and journal papers.
+- **Rules fixed:** the roadmap and section checks misfired on short papers, demos, theses and non-games papers. They now skip documents under 3,000 words and are warnings. The roadmap check fires on 31% of student papers (was 54%).
 
-### 6. Skill content so far (`skill/clay-paper-writer/`)
+### 6. LexiClay skill content so far (`skill/lexiclay/`)
 
 - **`modules/07-phrasebank.md`** (3,590 lines, generated): verbatim phrases by move category and author, plus slot templates by section.
 - **`exemplars/`**: real paragraphs from both authors for every section type (abstract, introduction, related work, method, results, discussion, limitations, conclusion, future work), labelled with their moves.
 - **`scripts/clayplot.py`**: a matplotlib helper that reproduces each author's figures. The student style uses DejaVu Sans, a full box, no grid, blue for performance and green for QoE, and capped 95% CI error bars. The advisor style has the gnuplot look. Functions: `line_ci`, `small_multiples`, `grouped_bars`, `threshold_line`, `likert_bars`, `cdf`, `fit_line` and `save`.
 - **`rules/rules.yaml`**: the 118 rules above.
-- **Partial drafts** of `modules/03-analysis-stats.md`, `04-figures-tables.md` and `05-structure.md`, from a run cut short by the usage limit. These will be completed or rewritten.
-- **Planned (R3 D1):**
-  - `SKILL.md` router;
+- **`SKILL.md`**: the router.
+  - Seven hard rules that are always active.
+  - The eight stages (intake, frame, analyze, figures, draft, build, check, revise), with the module to read at each stage.
+  - Defaults: CHI PLAY, student voice, a concise full paper.
+- **`modules/05-structure.md`** (1,423 lines):
+  - the section sequence per paper type, with corpus budgets (median and 10th-90th band);
+  - a move map with templates for every section, and the exact roadmap paragraph;
+  - heading patterns, what never appears, and a `plan.yaml` outline for a CHI PLAY-length paper;
+  - written by one Sonnet agent from a 89 KB bundle, using about 131k tokens.
+- **`templates/`**: `plan.yaml` (paragraph-level outline with move labels and word budgets) and `results.schema.json`. The schema is the contract that every number in the text must come from.
+- **`scripts/check_paper.py`**: checks a draft before any style scoring:
+  - every number against `results.json` and `facts.md`, at the precision written;
+  - every citation against the `.bib`;
+  - figure and table references, placeholders, and empty or duplicate sections;
+  - anonymity of the review copy.
+- **`scripts/build_pdf.py`**: Tectonic build and an Overleaf zip.
+- **In progress:** modules 03 (analysis and statistics) and 04 (figures and tables), finished by appending their missing sections.
+- **Still to write:**
   - 01 study types and design;
   - 06 voice;
   - 08 related work;
   - 09 LaTeX and venues;
   - 10 avoid tells;
   - 11 revise loop;
-  - templates and check scripts (numbers traced to `results.json`, citations present in the `.bib`, figure references, LaTeX build).
+  - the CHI PLAY `acmart` template.
 
 ### 7. LLM-written negatives (`validation/`)
 
@@ -190,22 +205,24 @@ A run of five module-writing agents used about 1.24M tokens and hit the 5-hour u
    - Two dev drafts moved to Haiku so that no brief and model pair appears in both sets.
 4. User settings: `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` and `CLAUDE_CODE_SUBAGENT_EFFORT=medium` are the defaults for any subagent that does not name its own.
 
+**Result:** the first writer under these rules, the module 05 pilot, finished all 14 missing sections in 6.4 minutes with about 131k tokens. The earlier run spent 1.24M tokens and finished nothing. The bundles are built by `scripts/make_module_inputs.py`.
+
 ## Using the evaluator
 
 ```bash
 python -m venv .venv && .venv/Scripts/pip install -r evaluator/requirements.txt   # or: uv pip install -r ...
 python -m spacy download en_core_web_sm
 cd evaluator
-python -m stylecheck score path/to/paper.tex --md report.md --html report.html     # also .pdf, .md, .txt
+python -m clayvaluator score path/to/paper.tex --md report.md --html report.html     # also .pdf, .md, .txt
 ```
 
 `--exclude <doc_id>` leaves a corpus paper out of the copy guard and the percentiles, for scoring the authors' own papers. Training and profile commands need the local corpus (see below):
 
 ```bash
-python -m stylecheck.train --root .. --extra validation/generated/dev --tag dev
-python -m stylecheck.profiles --root .. --extra validation/generated/dev validation/generated/sealed
-python -m stylecheck.lexical --root .. --extra validation/generated/dev
-python -m stylecheck.calibrate --root .. --extra validation/generated/dev validation/generated/sealed
+python -m clayvaluator.train --root .. --extra validation/generated/dev --tag dev
+python -m clayvaluator.profiles --root .. --extra validation/generated/dev validation/generated/sealed
+python -m clayvaluator.lexical --root .. --extra validation/generated/dev
+python -m clayvaluator.calibrate --root .. --extra validation/generated/dev validation/generated/sealed
 python ../scripts/build_rules.py ..
 ```
 
@@ -223,8 +240,7 @@ The quoted excerpts in `skill/` and `analysis/` come from the authors' published
 
 ## Next steps
 
-1. Re-run the module writers under the new cost rules, starting with a 1-agent pilot. Then write `SKILL.md`, modules 06, 09, 10 and 11, the templates and the check scripts.
-2. Fix the roadmap and section checks for short, demo and journal papers.
-3. Generate the 48 remaining LLM drafts. Retrain the dev model, then train the sealed model.
-4. Run the module tests (T01-T10) and the end-to-end test.
-5. Revise the skill until its output reaches the target on the sealed model. Then add validation plots: ROC by negative class, score distributions by group, reliability, and score against text length.
+1. Finish modules 03 and 04, then write 01 and 08 (two writers at a time). Then modules 06, 09, 10 and 11 and the CHI PLAY template.
+2. Generate the 48 remaining LLM drafts. Retrain the dev model, then train the sealed model.
+3. Run the module tests (T01-T10) and the end-to-end test.
+4. Revise the skill until its output reaches the target on the sealed model. Then add validation plots: ROC by negative class, score distributions by group, reliability, and score against text length.

@@ -5,7 +5,7 @@ profile's word and phrase rates with the negatives (topic-matched human impostor
 style words and drop one-paper topic words, a signature term must occur in at least 40% of the profile's
 work families; an anti-signature term must occur in at least 10% of negative documents.
 
-    python -m stylecheck.lexical --root "H:/Project Clay" [--extra validation/generated/dev]
+    python -m clayvaluator.lexical --root "H:/Project Clay" [--extra validation/generated/dev]
 
 Writes evaluator/models/lexical.json:
   {profile: {"signature": [{term, z, rate_author, rate_neg, family_share}], "anti": [...]}}

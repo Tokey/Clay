@@ -1,6 +1,6 @@
 # R1 - Evaluator methods: authorship verification, style similarity, calibration and validation for Project Clay
 
-Status: research report for the Project Clay evaluator (`evaluator/stylecheck`). Written 2026-12-03.
+Status: research report for the Project Clay evaluator, ClayValuator (`evaluator/clayvaluator`). Written 2026-12-03.
 Scope: Delta family, General Imposters, character/POS n-grams with topic masking, grammar-model likelihood ratios,
 PAN verification metrics, topic leakage, neural style embeddings that fit a 10 GB GPU, authorial language models,
 calibration into an honest "% similarity", and leave-one-work-out validation with near-duplicate versions.
@@ -278,8 +278,8 @@ Sources marked [disk] were read in full or in part from the PDFs/text already do
 
 ## Existing tools and code
 
-- Clay already has: `evaluator/stylecheck/ingest.py` (PDF/LaTeX/Markdown/text -> structured doc; `normalize_chars`,
-  `Dehyphenator`, `body_paragraphs`, `plain_text`), `evaluator/stylecheck/lexicons.py` (function words, hedges,
+- Clay already has: `evaluator/clayvaluator/ingest.py` (PDF/LaTeX/Markdown/text -> structured doc; `normalize_chars`,
+  `Dehyphenator`, `body_paragraphs`, `plain_text`), `evaluator/clayvaluator/lexicons.py` (function words, hedges,
   boosters, attitude, self-mention, transitions, frame markers, reporting verbs, `LLM_TELL_CANDIDATES`),
   `scripts/build_corpus.py` (7-gram containment links, union-find `work_id`), `scripts/download_impostors.py`
   (topic-matched arXiv impostors, one per first author).

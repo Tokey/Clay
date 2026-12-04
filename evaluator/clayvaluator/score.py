@@ -1,6 +1,6 @@
 """Score any paper against the student's and the advisor's styles and say where to change what.
 
-    python -m stylecheck score PAPER [--md out.md] [--html out.html] [--json out.json]
+    python -m clayvaluator score PAPER [--md out.md] [--html out.html] [--json out.json]
                               [--model dev|sealed|""] [--rules rules.yaml] [--exclude DOC_ID ...]
 
 PAPER: .tex (main file; \\input followed; findings carry file:line), .pdf, .md or .txt.
@@ -33,7 +33,7 @@ from .ingest import load_document
 from .rules import SEV_ORDER, apply_rules, load_rules
 
 WEIGHTS = (("tokey", 0.6), ("claypool", 0.4))
-DEFAULT_RULES = ("skill/clay-paper-writer/rules/rules.yaml",)
+DEFAULT_RULES = ("skill/lexiclay/rules/rules.yaml",)
 
 
 def _root_default():
@@ -46,10 +46,10 @@ class Evaluator:
         self.root = Path(root) if root else _root_default()
         mdir = self.root / "evaluator" / "models"
         if model == "auto":
-            model = "dev" if (mdir / "stylecheck_dev.joblib").exists() else ""
+            model = "dev" if (mdir / "clayvaluator_dev.joblib").exists() else ""
         self.tag = model
         sfx = f"_{model}" if model else ""
-        self.M = joblib.load(mdir / f"stylecheck{sfx}.joblib")
+        self.M = joblib.load(mdir / f"clayvaluator{sfx}.joblib")
         self.stats = json.loads((mdir / "profile_stats.json").read_text(encoding="utf-8"))
         cp_ = mdir / "advice_calib.json"
         self.calib = json.loads(cp_.read_text(encoding="utf-8")) if cp_.exists() else None
@@ -311,7 +311,7 @@ class Evaluator:
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="stylecheck score")
+    ap = argparse.ArgumentParser(prog="clayvaluator score")
     ap.add_argument("paper")
     ap.add_argument("--root", default=None)
     ap.add_argument("--model", default="auto")

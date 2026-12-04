@@ -1,0 +1,111 @@
+# LexiClay plan.yaml template: CHI PLAY-length full user-study paper.
+# Source: modules/05-structure.md, Section 16 (rules for filling it in 16.1). Copy to the paper folder, delete the
+# optional (opt: true) paragraphs the study does not need, fill every {slot} from facts.md and results.json.
+paper:
+  type: full_user_study            # Section 3.1
+  venue: CHI_PLAY                  # module 09 sets page limit, case, numbering
+  first_author_voice: student      # default; advisor variants only if asked
+  target_body_words: 4740
+  figures: 12                      # student median 13 [3-23]
+  tables: 4                        # student median 4 [1-6]
+  title: "Impact of {IV} on {DV1} and {DV2} in {genre} Games"   # Section 4
+abstract:                          # 1 paragraph, 150 words, 6 sentences, no cites, no numbers except N
+  - {id: AB1, move: context,   words: 25, sent: 1, t: "5.3 AB1"}
+  - {id: AB3, move: gap,       words: 25, sent: 1, t: "5.3 AB3"}
+  - {id: AB4, move: aim,       words: 20, sent: 1, t: "5.3 AB4"}
+  - {id: AB5, move: method,    words: 35, sent: 1, t: "5.3 AB5", note: "passive; N in digits"}
+  - {id: AB6, move: finding_1, words: 25, sent: 1, t: "5.3 AB6", note: "directional only"}
+  - {id: AB7, move: finding_2, words: 20, sent: 1, t: "5.3 AB7", opt: true}
+introduction:                      # 1 heading, no subsections, 7 paragraphs, 605 words
+  - {id: IN1, move: context_hook,        words: 90,  sent: 3, t: "6.3 IN1", cites: 2}
+  - {id: IN2, move: mechanism_example,   words: 110, sent: 4, t: "6.3 IN2", figure: "fig1 (opt)"}
+  - {id: IN3, move: second_context,      words: 70,  sent: 3, t: "6.3 IN3", opt: true}
+  - {id: IN4, move: gap_stakeholders,    words: 90,  sent: 3, t: "6.3 IN4", note: "1) ... 2) ... inline"}
+  - {id: IN5, move: this_paper,          words: 110, sent: 4, t: "6.3 IN5", note: "game name, rounds, logs"}
+  - {id: IN6, move: design_preview,      words: 80,  sent: 3, t: "6.3 IN6", note: "levels in parentheses; no results"}
+  - {id: IN8, move: roadmap,             words: 55,  sent: 1, t: "6.4", sections_named: [2,3,4,5,6,7]}
+related_work:                      # 1 signpost + 3 subsections, 12 paragraphs, 790 words
+  - {id: RW0, move: signpost,   words: 35, sent: 1, t: "7.3 RW0"}
+  - subsection: "2.1 {Area 1: broadest}"           # 4 paragraphs, 255 words
+    paras:
+      - {id: RW1a, move: topic_two_studies, words: 90, sent: 4, t: "7.3 RW1"}
+      - {id: RW2a, move: single_study,      words: 55, sent: 2, t: "7.3 RW2"}
+      - {id: RW2b, move: single_study,      words: 50, sent: 2, t: "7.3 RW2"}
+      - {id: RW5a, move: model_study,       words: 60, sent: 2, t: "7.3 RW5", note: "percent of variance"}
+  - subsection: "2.2 {Area 2}"                     # 5 paragraphs, 320 words
+    paras:
+      - {id: RW1b, move: topic_two_studies, words: 90, sent: 4, t: "7.3 RW1"}
+      - {id: RW2c, move: single_study,      words: 55, sent: 2, t: "7.3 RW2"}
+      - {id: RW3,  move: own_prior_work,    words: 55, sent: 2, t: "7.4", note: "third person or passive"}
+      - {id: RW4,  move: bridge_technology, words: 70, sent: 3, t: "7.3 RW4"}
+      - {id: RW2d, move: single_study,      words: 50, sent: 2, t: "7.3 RW2"}
+  - subsection: "2.3 {Area 3: closest prior work}"  # 2 paragraphs, 180 words
+    paras:
+      - {id: RW6,  move: closest_prior,     words: 90, sent: 3, t: "7.3 RW6"}
+      - {id: RW7,  move: positioning,       words: 90, sent: 3, t: "7.3 RW7", note: "last paragraph of the section"}
+methodology:                       # 19 prose paragraphs + 2 list items, 1,350 words
+  - {id: ME0, move: opener, words: 45, sent: 2, t: "8.2", footnote: game_url}
+  - subsection: "3.1 Game Description"              # 6 paragraphs, 385 words
+    paras:
+      - {id: ME1, move: identity_engine,   words: 70, sent: 2, t: "8.3 ME1", cites: 1}
+      - {id: ME2, move: core_loop_rules,   words: 90, sent: 4, t: "8.3 ME2"}
+      - {id: ME3, move: spatial_speed,     words: 80, sent: 3, t: "8.3 ME3", note: "every parameter a number with a unit"}
+      - {id: ME4, move: cues_ui_audio,     words: 55, sent: 3, t: "8.3 ME4"}
+      - {id: ME5, move: weapon,            words: 55, sent: 3, t: "8.3 ME5"}
+      - {id: ME6, move: scoring,           words: 35, sent: 2, t: "8.3 ME6"}
+  - subsection: "3.2 Modifications for Experiments"  # 3 paragraphs, 255 words (drop if the game is unmodified)
+    paras:
+      - {id: ME7,  move: injected_manipulation, words: 110, sent: 4, t: "8.4 ME7"}
+      - {id: ME7b, move: level_choice,          words: 55,  sent: 3, t: "8.4 ME7b", note: "pilot justification"}
+      - {id: ME8,  move: architecture_latency,  words: 90,  sent: 4, t: "8.4 ME8", opt: true}
+  - subsection: "3.3 Experimental Configuration"     # 5 prose paragraphs + 2 list items, 290 words
+    paras:
+      - {id: ME9,  move: summary_design,    words: 80, sent: 3, t: "8.5 ME9"}
+      - {id: ME9b, move: conditions_order,  words: 75, sent: 3, t: "8.5 ME9", note: "levels, repetitions, practice, Latin square"}
+      - {id: ME10, move: counterbalancing,  words: 45, sent: 2, t: "8.5 ME10"}
+      - {id: ME11, move: questionnaire,     words: 25, sent: 1, t: "8.5 ME11", items: 2, item_words: 40}
+      - {id: ME12, move: logs,              words: 25, sent: 1, t: "8.5 ME12"}
+  - subsection: "3.4 User Study Procedure"          # 1 paragraph, 200 words
+    paras:
+      - {id: ME13, move: procedure_chronological, words: 200, sent: 8, t: "8.6", note: "IRB, recruitment, consent, survey, reaction test, practice, rounds, duration, compensation"}
+  - subsection: "3.5 Hardware"                      # 3 paragraphs, 175 words
+    paras:
+      - {id: ME14, move: spec_list,          words: 55, sent: 2, t: "8.7 ME14"}
+      - {id: ME15, move: latency_measure,    words: 60, sent: 3, t: "8.7 ME15", note: "mean, range, SD"}
+      - {id: ME16, move: adequacy_verdict,   words: 60, sent: 2, t: "8.7 ME16"}
+analysis:                          # 1 roadmap + 3-4 subsections, 11-12 paragraphs, 810-910 words
+  - {id: AN0, move: roadmap, words: 25, sent: 1, t: "9.2"}
+  - subsection: "4.1 Demographics"                  # 1 paragraph, 120 words, table 1
+    paras:
+      - {id: AN1, move: demographics, words: 120, sent: 5, t: "9.3", table: tab1}
+  - subsection: "4.2 Player Experience"             # 5 paragraphs, 380 words, 2 figures
+    paras:
+      - {id: AN2a, move: measure_definition, words: 70, sent: 3, t: "9.4 AN2"}
+      - {id: AN3a, move: figure_decoding,    words: 70, sent: 3, t: "9.4 AN3", figure: [fig5, fig6]}
+      - {id: AN4a, move: trend_and_test,     words: 90, sent: 3, t: "9.4 AN4"}
+      - {id: AN5a, move: second_view,        words: 70, sent: 3, t: "9.4 AN5"}
+      - {id: AN8,  move: threshold_limit,    words: 80, sent: 3, t: "9.4 AN8", note: "acceptability threshold, if collected"}
+  - subsection: "4.3 Player Performance"            # 4 paragraphs, 285 words, 2 figures
+    paras:
+      - {id: AN2b, move: measure_definition, words: 70, sent: 3, t: "9.4 AN2"}
+      - {id: AN6,  move: reuse_layout,       words: 55, sent: 3, t: "9.4 AN6", figure: [fig7, fig8]}
+      - {id: AN4b, move: trend_and_test,     words: 90, sent: 3, t: "9.4 AN4"}
+      - {id: AN5b, move: second_view,        words: 70, sent: 3, t: "9.4 AN5"}
+  - subsection: "4.4 Player Behavior"               # 1 paragraph here, opt; 5-7 in the fps500-J pattern
+    opt: true
+    paras:
+      - {id: AN9, move: behavior_account, words: 100, sent: 4, t: "9.6"}
+discussion:                        # 3 paragraphs, 330 words, no subsections, no citations
+  - {id: DI12, move: finding_and_mechanism,  words: 120, sent: 4, t: "10.3 DI1+DI2"}
+  - {id: DI34, move: contrast_qualification, words: 110, sent: 4, t: "10.3 DI3"}
+  - {id: DI5,  move: recommendation,         words: 100, sent: 3, t: "10.3 DI5"}
+limitations:                       # 4 paragraphs, 280 words, no citations
+  - {id: LI1, move: fixed_vs_real,       words: 70, sent: 3, t: "11.3 LI1"}
+  - {id: LI2, move: core_gameplay_only,  words: 70, sent: 3, t: "11.3 LI1+LI2"}
+  - {id: LI3, move: short_exposure,      words: 70, sent: 3, t: "11.3 LI3"}
+  - {id: LI4, move: generalization,      words: 70, sent: 3, t: "11.3 LI4"}
+conclusion:                        # 4 paragraphs, 325 words, last = future work
+  - {id: CO1, move: context,      words: 70,  sent: 3, t: "12.3 CO1"}
+  - {id: CO2, move: study_recap,  words: 75,  sent: 3, t: "12.3 CO2"}
+  - {id: CO3, move: findings,     words: 100, sent: 4, t: "12.3 CO3", note: "CO5 implications inside"}
+  - {id: CO6, move: future_work,  words: 80,  sent: 3, t: "12.3 CO6"}

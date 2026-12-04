@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "evaluator"))
 
 def work(args):
     doc_id, meta = args
-    from stylecheck.features import chunk_features, doc_features, make_chunks, parse_document
+    from clayvaluator.features import chunk_features, doc_features, make_chunks, parse_document
     out = ROOT / "corpus" / "parsed" / f"{doc_id}.pkl"
     if out.exists() and not FORCE:
         parsed = pickle.loads(out.read_bytes())

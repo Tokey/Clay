@@ -23,5 +23,8 @@ validation/generated/
 # Unpublished study material (kept private until publication)
 paper/
 
-# Superseded model (incompatible with the current stylecheck code)
-evaluator/models/stylecheck.joblib
+# Superseded first model (incompatible with the current ClayValuator code)
+evaluator/models/legacy_v1.joblib
+
+# Input bundles for the module writers (derived; rebuild with scripts/make_module_inputs.py)
+analysis/module_inputs/

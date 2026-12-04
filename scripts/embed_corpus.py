@@ -16,8 +16,8 @@ sys.path.insert(0, str(ROOT / "evaluator"))
 
 import numpy as np  # noqa: E402
 
-from stylecheck.embed import MODELS, embed_chunks  # noqa: E402
-from stylecheck.features import make_chunks  # noqa: E402
+from clayvaluator.embed import MODELS, embed_chunks  # noqa: E402
+from clayvaluator.features import make_chunks  # noqa: E402
 
 FORCE = "--force" in sys.argv
 EXTRA = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--extra" and i + 1 < len(sys.argv)]

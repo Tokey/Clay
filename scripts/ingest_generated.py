@@ -16,9 +16,9 @@ from pathlib import Path
 ROOT = Path(sys.argv[1])
 sys.path.insert(0, str(ROOT / "evaluator"))
 
-from stylecheck.copyguard import CopyIndex, guard  # noqa: E402
-from stylecheck.features import parse_document  # noqa: E402
-from stylecheck.ingest import load_document  # noqa: E402
+from clayvaluator.copyguard import CopyIndex, guard  # noqa: E402
+from clayvaluator.features import parse_document  # noqa: E402
+from clayvaluator.ingest import load_document  # noqa: E402
 
 
 def main():

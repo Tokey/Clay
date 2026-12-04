@@ -20,7 +20,7 @@ def _bar(x, width=20):
 
 
 def to_terminal(rep: dict, n_actions: int = 14) -> str:
-    L = [f"stylecheck  {rep['source']}  ({rep['n_words']} words, model {rep['model']})", ""]
+    L = [f"ClayValuator  {rep['source']}  ({rep['n_words']} words, model {rep['model']})", ""]
     for p in ("blend", "tokey", "claypool", "claypool_first"):
         s = rep["scores"].get(p)
         if not s:

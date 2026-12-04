@@ -1,6 +1,6 @@
 """Reference statistics per author profile (document, chunk and section level).
 
-    python -m stylecheck.profiles --root "H:/Project Clay"
+    python -m clayvaluator.profiles --root "H:/Project Clay"
 
 Reads analysis/features/{doc,chunk,section}_features.csv and writes
 evaluator/models/profile_stats.json:

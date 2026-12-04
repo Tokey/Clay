@@ -1,12 +1,12 @@
 """Train, validate and save the style models.
 
-    python -m stylecheck.train --root "H:/Project Clay" [--k 5] [--extra validation/generated/dev] [--tag dev]
+    python -m clayvaluator.train --root "H:/Project Clay" [--k 5] [--extra validation/generated/dev] [--tag dev]
 
 Validation is leave-families-out: documents are grouped into work families (union-find over 7-gram
 containment >= 0.05, so conference/journal/thesis versions of one study stay together), chunks are
 split into k folds by family, every featurizer/model/stacker is fitted without the held-out families,
 and the held-out chunks are scored. Writes (suffix _<tag> when --tag is given):
-    evaluator/models/stylecheck.joblib      final models fitted on everything
+    evaluator/models/clayvaluator.joblib      final models fitted on everything
     validation/results/chunk_scores.csv     out-of-fold component + stacked scores per chunk
     validation/results/doc_scores.csv       out-of-fold document scores (mean chunk probability)
     validation/results/metrics.json         AUC / EER / TPR@5%FPR / Brier per profile and negative class,
@@ -259,7 +259,7 @@ def main(argv=None):
         metrics[p]["stacker_weights"] = st.weights()
     final["feature_names"] = fz.names
     (root / "evaluator" / "models").mkdir(parents=True, exist_ok=True)
-    joblib.dump(final, root / "evaluator" / "models" / f"stylecheck{sfx}.joblib", compress=3)
+    joblib.dump(final, root / "evaluator" / "models" / f"clayvaluator{sfx}.joblib", compress=3)
     (out / f"metrics{sfx}.json").write_text(json.dumps(metrics, indent=1), encoding="utf-8")
     print(json.dumps({p: {k: (round(v, 3) if isinstance(v, float) else v) for k, v in metrics[p].items()
                           if k in ("chunk_auc", "doc_auc", "doc_eer", "doc_tpr_at_5fpr", "doc_auc_vs")}

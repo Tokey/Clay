@@ -37,5 +37,5 @@ const res = await parallel(batches.map((b, bi) => () => agent(
 Treat each one independently: do not reuse sentences across papers.\n\n` +
   b.jobs.map(([j, i], n) => `=== Paper ${n + 1} ===\n${jobText(j, i)}`).join('\n\n') +
   `\n\nReturn the list of files you saved and their approximate word counts.`,
-  { label: `gen:${b.model}:${bi}`, phase: 'Generate', model: b.model, schema: SCHEMA })))
+  { label: `gen:${b.model}:${bi}`, phase: 'Generate', model: b.model, effort: 'medium', schema: SCHEMA })))
 return res.map((r, i) => ({ batch: i, model: batches[i].model, ok: !!r, files: r ? r.files.length : 0 }))

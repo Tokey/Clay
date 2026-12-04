@@ -6,9 +6,9 @@ Writes
   analysis/digests/moves_<author>.md            per paper and section: purpose + "[P#] move label | template"
   analysis/digests/structure_stats.md           section order, paragraphs/words per section, figures per paper (corpus)
   analysis/digests/figures_summary.md           chart types per author and section, caption conventions
-  skill/clay-paper-writer/exemplars/<sec>.md     authentic paragraphs of the student's papers in order, with move labels
-  skill/clay-paper-writer/exemplars/advisor_<sec>.md   the same for the advisor/lab papers
-  skill/clay-paper-writer/modules/07-phrasebank.md      verbatim phrasing by move and author + slot templates
+  skill/lexiclay/exemplars/<sec>.md     authentic paragraphs of the student's papers in order, with move labels
+  skill/lexiclay/exemplars/advisor_<sec>.md   the same for the advisor/lab papers
+  skill/lexiclay/modules/07-phrasebank.md      verbatim phrasing by move and author + slot templates
 """
 import collections
 import csv
@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
 AN = ROOT / "analysis" / "anatomy"
 DG = ROOT / "analysis" / "digests"
-SK = ROOT / "skill" / "clay-paper-writer"
+SK = ROOT / "skill" / "lexiclay"
 CFIRST = re.compile(r"2009_perspective|2010_precision|2014_cloud|2015_twitch|2020_delay-motion|2018_bbr-prime|2013_dragonfly|2016_delay-action-ism")
 SEC_ORDER = ["abstract", "introduction", "related_work", "methodology", "results", "discussion", "limitations",
              "future_work", "conclusion"]

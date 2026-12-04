@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lexiclay/results.schema.json",
+  "title": "LexiClay results.json",
+  "description": "Every number the paper's text may cite. Written by the analysis script, never by hand. The text cites entries; scripts/check_paper.py matches each number in the text against these values (at the precision shown in the text) and against facts.md.",
+  "type": "object",
+  "required": ["study", "generated_by", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "study": { "type": "string", "description": "Short study name, e.g. 'frame-rate-500'." },
+    "generated_by": { "type": "string", "description": "Path of the script that wrote this file, e.g. 'analysis/analyze.py'." },
+    "data": { "type": "array", "items": { "type": "string" }, "description": "Input data files the script read." },
+    "entries": {
+      "type": "object",
+      "description": "Keyed by entry name: lower_snake_case naming the measure, condition and statistic, e.g. 'qoe_mean_60fps', 'score_welch_45_vs_60', 'accuracy_pct_change_7_to_45'.",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+      "additionalProperties": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["kind", "value", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": ["count", "descriptive", "test", "effect", "fit", "comparison", "threshold", "design", "measurement"],
+          "description": "count: N, rounds, exclusions. descriptive: mean, median, SD, percent. test: a significance test. effect: an effect size on its own. fit: a model or trend line. comparison: a difference, ratio or percent change computed from other entries. threshold: a knee, acceptability or detection point. design: a level of the manipulation. measurement: a testbed check such as measured latency."
+        },
+        "value": { "type": "number", "description": "The main value: the mean, the statistic, the slope, the difference, the threshold." },
+        "unit": { "type": "string", "description": "As written in the paper: 'ms', 'f/s', '%', 'points', 's', 'deg', '1-5'. Empty for unitless values." },
+        "n": { "type": "integer", "minimum": 0, "description": "Number of observations behind the value." },
+        "n_unit": { "type": "string", "description": "What n counts: 'participants', 'rounds', 'encounters', 'trials'." },
+        "sd": { "type": "number", "minimum": 0 },
+        "median": { "type": "number" },
+        "ci": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "[low, high] bounds." },
+        "ci_level": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1, "default": 0.95 },
+        "test": { "type": "string", "description": "e.g. 'Welch t-test', 'paired t-test', 'one-way within-subjects ANOVA', 'Wilcoxon signed-rank', 'Pearson correlation'." },
+        "stat_name": { "type": "string", "description": "t, F, chi2, z, W, r." },
+        "df": {
+          "oneOf": [
+            { "type": "number" },
+            { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          ],
+          "description": "Degrees of freedom; [df1, df2] for F."
+        },
+        "p": { "type": "number", "minimum": 0, "maximum": 1, "description": "Exact p. The text writes 'p < 0.001' when p is below 0.001." },
+        "alpha": { "type": "number", "default": 0.05 },
+        "correction": { "type": "string", "description": "e.g. 'Bonferroni (11 comparisons)', 'Holm'." },
+        "effect": {
+          "type": "object",
+          "required": ["name", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "description": "d, dz, r, eta2p, W, R2." },
+            "value": { "type": "number" },
+            "ci": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          }
+        },
+        "model": { "type": "string", "description": "For fits: 'linear', 'logarithmic', 'exponential', 'logistic', 'Weibull'." },
+        "params": { "type": "object", "additionalProperties": { "type": "number" }, "description": "Fit parameters by name, e.g. {\"slope\": -0.012, \"intercept\": 4.1}." },
+        "r2": { "type": "number", "minimum": 0, "maximum": 1 },
+        "of": { "type": "array", "items": { "type": "string" }, "description": "For comparisons: the names of the entries compared, in order." },
+        "formula": { "type": "string", "description": "For comparisons: how value follows from 'of', e.g. '(b - a) / a * 100'." },
+        "conditions": { "type": "object", "description": "The condition the value belongs to, e.g. {\"frame_rate\": 60, \"task\": \"aim\"}." },
+        "display": { "type": "string", "description": "Optional preferred rendering in the text, e.g. 'about 30 f/s' or '23%'." },
+        "note": { "type": "string" },
+        "source": { "type": "string", "description": "Script and function that computed the value, e.g. 'analysis/analyze.py:summarize'." }
+      }
+    }
+  },
+  "examples": [
+    {
+      "study": "example",
+      "generated_by": "analysis/analyze.py",
+      "entries": {
+        "n_participants": { "kind": "count", "value": 44, "n_unit": "participants", "source": "analysis/analyze.py:demographics" },
+        "qoe_mean_60fps": { "kind": "descriptive", "value": 3.9, "unit": "1-5", "n": 44, "n_unit": "participants", "sd": 0.6, "ci": [3.7, 4.1], "conditions": { "frame_rate": 60 }, "source": "analysis/analyze.py:summarize" },
+        "score_welch_45_vs_60": { "kind": "test", "value": 1.42, "test": "Welch t-test", "stat_name": "t", "df": 84.3, "p": 0.16, "of": ["score_mean_45fps", "score_mean_60fps"], "source": "analysis/analyze.py:adjacent_tests" },
+        "accuracy_pct_change_7_to_45": { "kind": "comparison", "value": 61.5, "unit": "%", "of": ["accuracy_mean_7fps", "accuracy_mean_45fps"], "formula": "(b - a) / a * 100", "source": "analysis/analyze.py:changes" }
+      }
+    }
+  ]
+}

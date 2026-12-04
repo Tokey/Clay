@@ -99,8 +99,8 @@ capitalization, metric, sequence), severities; proselint/write-good; Writer's Wo
 useful (localized, explained, prioritized; e.g. Shute 2008). DECIDE: rule schema for our machine-readable rules.yaml, severity levels,
 how statistical deviations become advice, report layout (terminal/HTML with highlights, LaTeX line mapping)."
 Append: "### D. Diagnostics and feedback design" (findings with citations), "## Existing tools and code", "## DECISIONS for Project Clay", "## References" (all sources cited in A-D).
-The DECISIONS must fit the rule engine and advice code that already exist: read ${P}\\evaluator\\stylecheck\\rules.py and ${P}\\evaluator\\stylecheck\\diagnose.py
-and ${P}\\evaluator\\stylecheck\\lexicons.py (LLM_TELL_CANDIDATES). Propose concrete extensions with YAML examples in our schema (e.g. repetition, consistency,
+The DECISIONS must fit the rule engine and advice code that already exist: read ${P}\\evaluator\\clayvaluator\\rules.py and ${P}\\evaluator\\clayvaluator\\diagnose.py
+and ${P}\\evaluator\\clayvaluator\\lexicons.py (LLM_TELL_CANDIDATES). Propose concrete extensions with YAML examples in our schema (e.g. repetition, consistency,
 conditional, capitalization, sequence rule types), severity semantics (error/warning/info x MUST/SHOULD/MAY), how each LLM tell from A-C becomes a rule
 (regex or spaCy heuristic, scope, threshold), and the report layout. ${RESEARCH_RULES}` },
   { key: 'R3', prompt: `Complete the research report ${P}\\research\\R3_paper_writer_architecture.md. The Findings (F1-F5) and the DECISIONS (D1-D5, written by the

@@ -12,6 +12,7 @@ Rule schema (YAML list; one mapping per rule):
   max / min: counts per scope (occurrence)
   metric:    sentence_words | paragraph_words | paragraph_sentences   with  max / min
   check:     name of a built-in structure check (structure)
+  min_doc_words: skip the rule for documents shorter than this (e.g. demos and short papers)
   message, suggestion, why, author (tokey | claypool | both)
 """
 from __future__ import annotations
@@ -89,8 +90,11 @@ def _mk(rule, p, pi, si=-1, match="", snippet="", **extra):
 def apply_rules(parsed: dict, rules: list[dict]) -> list[Finding]:
     found: list[Finding] = []
     paras = parsed["paragraphs"]
+    n_words = sum(len(p["raw"].split()) for p in paras)
     for r in rules:
         typ = r.get("type")
+        if r.get("min_doc_words") and n_words < r["min_doc_words"]:
+            continue
         secs = set(r.get("sections") or [])
         scope = r.get("scope", "sentence")
         if typ == "structure":
@@ -169,8 +173,11 @@ def check_roadmap(parsed, rule):
     if re.search(r"(rest|remainder) of (this|the) (paper|article|thesis)", last, re.I):
         return []
     anywhere = any(re.search(r"(rest|remainder) of (this|the) (paper|article|thesis)", p["raw"], re.I) for p in intro)
-    return [_doc_finding(rule, rule.get("message") if not anywhere else
-                         "The roadmap paragraph exists but is not the last paragraph of the Introduction.")]
+    if anywhere:
+        f = _doc_finding(rule, "The roadmap paragraph exists but is not the last paragraph of the Introduction.")
+        f.severity = "info"
+        return [f]
+    return [_doc_finding(rule)]
 
 
 def check_sections_present(parsed, rule):

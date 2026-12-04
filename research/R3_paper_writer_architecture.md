@@ -322,7 +322,7 @@ TODO
 
 ## DECISIONS for Project Clay
 
-D1. One skill, many modules. Name `clay-paper-writer` (folder `skill/clay-paper-writer/`). The modules are used
+D1. One skill, many modules. Name LexiClay (skill name `lexiclay`, folder `skill/lexiclay/`; working name clay-paper-writer until 2026-12-04). The modules are used
     together on one paper and share vocabulary, so they are not split into separate skills (F2: separate skills only
     for mutually exclusive contexts). SKILL.md is a short router (under 500 lines, critical rules in the first 150
     lines because only the first 5,000 tokens survive compaction). All bulk sits in level-3 files one level deep,
@@ -354,7 +354,7 @@ D2. Module list (each file is self-contained and testable):
                         Tectonic build, Overleaf export.
     10-avoid-tells      banned words and structures validated against the corpus, each with the author's
                         replacement (F4: bans live in the linter; the prompt gets the positive form).
-    11-revise           the evaluator loop: run stylecheck, read findings, revise the lowest windows, accept a revision
+    11-revise           the evaluator loop: run ClayValuator, read findings, revise the lowest windows, accept a revision
                         only if the score rises (PaperOrchestra), stop at the target or after N rounds.
     Supporting folders: exemplars/ (authentic paragraphs per move for seeding, plus contrastive pairs "generic draft ->
     author paragraph + explanation", TICL), rules/rules.yaml (machine-readable, read by the evaluator), templates/
