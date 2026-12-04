@@ -4,7 +4,7 @@
 
 A quote is any text in straight or curly double quotes with at least --min-words words and no {slot}. It counts as found
 when its normalized form (lowercase, quotes, dashes and hyphenation unified, spaces collapsed) occurs in the extracted text
-of any T-* or C-* paper in corpus/text/. Quotes that contain "..." are checked piece by piece.
+of any T-* or C-* paper in corpus/text/ (or in a file given with --also). Quotes that contain "..." are checked piece by piece.
 """
 from __future__ import annotations
 
@@ -62,10 +62,11 @@ def main(argv=None) -> int:
     ap.add_argument("module")
     ap.add_argument("--from-line", type=int, default=1)
     ap.add_argument("--min-words", type=int, default=5)
+    ap.add_argument("--also", nargs="*", default=[], help="extra source files (e.g. the writer's bundle, R4) a quote may come from")
     a = ap.parse_args(argv)
     lines = Path(a.module).read_text(encoding="utf-8").splitlines()[a.from_line - 1:]
     qs = quotes("\n".join(lines), a.min_words)
-    corpus = corpus_text()
+    corpus = corpus_text() + " " + " ".join(norm(Path(f).read_text(encoding="utf-8")) for f in a.also)
     missing = []
     for q in qs:
         pieces = [norm(x) for x in re.split(r"\.\.\.|…|\[[^\]]*\]", q) if len(x.split()) >= 3]

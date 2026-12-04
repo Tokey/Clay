@@ -306,7 +306,7 @@ In advisor style, line_ci ignores color= and takes colors and markers from cp.GN
 
 ## 8. Chart recipes with clayplot
 
-clayplot is <skill>/scripts/clayplot.py (<skill> = the clay-paper-writer folder). Functions: use_style, new, ci95, summarize, line_ci, labels, small_multiples, grouped_bars, threshold_line, likert_bars, cdf, fit_line, save.
+clayplot is <skill>/scripts/clayplot.py (<skill> = the lexiclay folder). Functions: use_style, new, ci95, summarize, line_ci, labels, small_multiples, grouped_bars, threshold_line, likert_bars, cdf, fit_line, save.
 Data are long format, one row per round with a participant column. line_ci averages each participant first, then computes the t-based 95% CI across participants (unit="participant"). summarize has no unit by default: pass unit="participant" yourself when calling it directly (Module 03 for other units).
 
 Header for every recipe:
@@ -512,3 +512,427 @@ for k, c, m, ls in [("fast speed", "red", "+", ":"), ("medium speed", "green", "
     ax.errorbar(d.delay_ms, d["mean"], yerr=d.ci, color=c, marker=m, linestyle=ls, label=k)
 ```
 Model curves for classes of games: plot each curve, label it inside the plot in its own color with ax.text (no legend), and add the tolerance band with ax.axhspan(0.65, 0.85, color="0.85") (C-Conf-2014_cloud-games Fig 8).
+
+## 9. Diagrams, screenshots, photos and listings
+
+Basis: 33 diagrams and 20 screenshots among the 138 student floats; 19 diagrams and 26 screenshots among the 192 advisor floats. Diagrams sit mostly in the Introduction (10 of 33 student diagrams) and screenshots in the Methodology (4 of 20). No results float is a diagram except concept sketches.
+
+### 9.1 What the agent can and cannot produce
+
+- Q1 applies: the agent never fabricates a screenshot, photo or lab picture. Allowed outputs: (a) a vector diagram drawn from the paper's own description (timelines, flowcharts, testbed boxes), (b) a placeholder.
+- Placeholder form, one per missing image, same size as the final image:
+  ```latex
+  \begin{figure}[t]
+    \centering
+    \fbox{\parbox[c][4cm][c]{0.9\columnwidth}{\centering TODO: in-game screenshot of {scene}, {what must be visible}}}
+    \caption{{Game} in-game screenshot.}
+    \Description{TODO}
+    \label{fig:{key}}
+  \end{figure}
+  ```
+- Tell the user in the hand-off which placeholders need a real capture and what the shot must show (the TODO text names the objects, e.g. enemy, HUD arc, spike-trigger blocks).
+- Diagrams are drawn with matplotlib patches or TikZ in black, gray and the paper's two or three data colors. Export vector PDF. Text in the diagram uses the body font size (Section 5.3).
+
+### 9.2 Concept diagrams in the Introduction (student: 6 of 12 papers)
+
+Pattern: one or two diagrams that make the independent variable visible before any data. Student examples:
+- TOMM26 Fig 1: three rows of rendered frames at 60, 120 and 240 Hz for one avatar animation. Caption: "Visual smoothness and frame rate." plus 2 sentences.
+- TOMM26 Fig 2: timeline, green blocks are rendered frames per row (60/120/240 Hz), x is time, the avatar appears earlier at higher rates. Caption: "System latency and frame rate." plus 3 sentences.
+- ATD24, ATD26, PEEK24, DEMO24 and THESIS: latency timelines between client and server, with and without added delay (a before/after pair for adaptive time delay).
+Advisor (C-Conf-2023_frame-variation-chi-23): Fig 1 two rows of displayed pictures with frame time marked, Fig 2 consistent (top) against inconsistent (bottom) frame times. Captions are 2-3 words: "Figure 1: Frame rate", "Figure 2: Frame rate variation". C-Conf-2016_delay-action-ism Fig 1 shows two research approaches, top-down and bottom-up.
+
+Rules for a timeline diagram (inferred from the examples):
+1. One row per condition (rate, delay or role), aligned on one shared time axis with a label "Time".
+2. The compared quantity is a visible length or offset (the earlier appearance, the added delay) with an arrow and a label in ms.
+3. Rows are stacked top to bottom from low to high value of the independent variable.
+4. At most 4 rows and 6 distinct labels; each label is a word or number, not a sentence.
+5. Same colors in the diagram and in the later data plots (a latency block is always the same color).
+6. The text reads it the way it reads a plot: what a row is, what the horizontal axis is, what to notice (Section 11.4).
+
+Client-server timing diagram template (ATD24, ATD26, PEEK24 style; the layout is inferred, the topic is in the papers):
+```
+Client A  |--input--|........(network)........|--render--|
+Server    |....................|--tick--|.....
+Client B  |.......(network)......|--render--|
+          t0                                  t0 + {delay} ms
+```
+Draw two lifelines (client, server), labeled arrows for the input, the server update and the returned state, and a bracket marking {delay} ms. Label the arrows with events, not implementation names.
+
+Flowchart or research-approach diagram: boxes with verbs ("Add delay", "Rate QoE"), arrows left to right, at most 8 boxes, one column wide or full width. Use it only when the method has 4 or more sequential stages (inferred).
+
+### 9.3 Game screenshots (11 of 12 student papers; 26 advisor floats)
+
+- Placement: first in the game description (Section 3.1 of the paper), same page as the first mention (LR25 Fig 1, TM25 Fig 1, TOMM26 Fig 3, PLAT26 Fig 1). Column width by default; full width only for multi-panel layouts.
+- Caption form for a single screenshot: "{Game} in-game screenshot." (TOMM26 Fig 3, LR25 Fig 1, PLAT26 Fig 1 all use this fragment). Add 1-3 sentences only when the picture needs a key, student style: "The enemy is the red orb in front of the player, indicated by the yellow arc at the top." (TM25 Fig 1).
+- Advisor style: the game name as a title word, then 1-2 telegraphic sentences on the task: "Puck Hunt. Users click on moving target (puck) with mouse cursor (red ball)." (C-Conf-2016_delay-action-ism Fig 2). Another advisor form is a single title-like fragment: "Shooting Level for Third-person Isometric Perspective."
+- Annotate in the image, not in the caption: arrows, circles or ghost images for motion (PLAT26 Fig 1 draws dotted arrows and see-through penguins for the jump arc). Keep annotations in one saturated color (red or yellow).
+- Hide anything that reveals the participant or the condition under test unless the figure is about it: on-screen counters are fine when they are the game's own HUD.
+- Panel sets (a)-(d) and larger:
+  - Level layouts, one subfigure per task (PLAT26 Figs 2 and 3: (a)-(c) three interaction tasks, then five jump tasks in two rows). A key sentence in the caption explains overlays: "Red blocks represent stutter areas."
+  - Graphics settings, one subfigure per setting, ordered from lowest to highest fidelity (I3D26 Fig 2: eight panels 2a-2h).
+  - Comparison games (C-Jour-2020_delay-motion-tomm Fig 2: three panels (a)-(c), each cited with game, publisher and year in the text).
+- Subfigure form: `\begin{subfigure}` or `subcaption`, labels (a), (b), ..., one short noun-phrase subcaption each ("Collecting Item: Moving", "7-Jump (complex pattern)"), bold or plain consistently within the paper. Reference panels as "Figure~\ref{fig:x}a" or "Figure~\ref{fig:x}(a)", one form per paper. The parent caption states the layout when it is not obvious: "Top row: basic jumps. Bottom row: complex jumps." (PLAT26 Fig 3).
+- Screenshot of a prompt or questionnaire (advisor labs: the QoE prompt screenshot sits between the game screenshot and the lab photo in the typical sequence): show the exact wording and scale the participants saw.
+- Resolution: PNG at 300 dpi at final size or JPEG at quality 90 or higher; no upscaled low-resolution captures (THESIS Fig 3 is a low-resolution top-down screenshot with hand-drawn overlays; do not copy that).
+
+### 9.4 Photos and apparatus pictures
+
+- Student: none of the 12 student papers is known to carry a lab photo (the anatomies list none); measurement setups are described in text and in a specification table. Advisor: the typical delay-paper sequence includes a lab photo and a measurement figure (inferred from the figure sequence in the bundle).
+- Measurement-method figure (C-Conf-2016_delay-action-ism Fig 3): frames from a 1000 f/s camera showing the mouse over the prompt and a lit LED. Title fragment: "Measuring base delay." The body sentence names the method: "Figure 3 depicts the measurement method." Use for base-latency measurements that the paper reads as a manipulation check.
+- Testbed or network diagram (advisor): a fragment naming the setup plus 3 sentences naming tools, for example "Hide and Seek computer configuration." Draw machines as boxes, links as lines labeled with bandwidth or delay values, tools as small labels.
+- Photo caption: "{Apparatus} {setup}." and one sentence for the subject and setting (SIGACCESS: describe subject and setting). Include no faces unless consent is documented.
+
+### 9.5 Listings, equations and algorithms
+
+- Equations are numbered displays, not floats: the lead-in sentence ends with a colon, a "where ..." paragraph defines every symbol (TM25 sigmoid acceptability and per-action exponential QoE; C-Conf-2016_delay-action-ism Equations 1-9). Cite as "Equation~\ref{..}" ("Combining Equations 1 and 2", "(see Equation 7)"). Module 03 covers the models.
+- Code listings and pseudocode are not used in the 27 papers (no listing in the anatomies; inferred absent). Write one only when the contribution is an implementation (game or tool paper), at most 15 lines in a monospaced `lstlisting` or `algorithm` float, caption above, same period rule as figures, referenced in the text. Prefer a prose list of steps in the methodology plus a link to the repository.
+- Any list of parameters belongs in a table (Section 12), not a listing.
+
+## 10. Captions
+
+### 10.1 Label forms by venue
+
+| venue family | figure label | table label | caption position | body reference |
+|---|---|---|---|---|
+| ACM (FDG, i3D, TOMM, CHI, CHI PLAY) | "Figure 4:" (acmart default) or "Fig. 4." in TOMM26 | "Table 2:" | figure below, table above | "Figure 4", "Table 2" |
+| IEEE (QoMEX, NOSSDAV style) | "Fig. 2:" below the figure | "TABLE I:" Roman numerals, above the table | as ACM | "Figure 2", "Table I" |
+
+- TM25 and LR25 (IEEE) use "Fig. N:" and "TABLE I:" in the caption label while the body text spells "Figure N" and "Table I". Do the same in IEEE papers: the label style is the class file's, never typed by hand. Module 09 gives the class options.
+- Never write the label by hand; `\caption{...}` and `\label{...}` inside the float, with `\label` after `\caption`.
+- Caption placement is by the class: ACM `\caption` below the figure body and above the table body.
+
+### 10.2 Form of the caption text
+
+Student, default (TOMM26, I3D26, PLAT26, TM25, LR25; 99% of Tokey captions end in a period; mean 14.6 words, median 9):
+1. First sentence: a sentence-case noun-phrase fragment ending in a period, in the grammar "{DV} versus {IV}." or "{DV} versus {IV} for each {factor}." Examples: "Overall success rate vs. spike magnitude." (PLAT26 Fig 4), "Fraction acceptable versus QoE." (PLAT26 Fig 8, TM25 Fig 5), "Visual smoothness QoE versus graphics settings for each frametime spike magnitude." (I3D26 Fig 6).
+2. Second sentence (data figures with means): the statistic. Use exactly one of two forms and keep it for every figure of the paper:
+   - "Mean with 95% confidence interval." (PLAT26 Figs 4, 6, 8)
+   - "Values are means with 95% confidence intervals as error bars." (TM25 Figs 2-4, 6)
+3. Optional third and later sentences: a key to colors, shading or hatching ("Shaded areas indicate task type: green for interaction, blue for basic jumps, and purple for complex jumps." PLAT26 Fig 5), a scoring or scale definition ("Scoring rules: +10 per hit, +100 per kill, −100 per death (scores can go negative)." TOMM26 Fig 6), or a one-sentence takeaway (TOMM26 Fig 7: accuracy rises sharply then stays flat above 45 f/s).
+4. Total length: 6-12 words for a plain data figure, 15-35 words with a key. Over 50 words is the habit of other HCI authors (mean 51.5), not of either author; move the surplus to the body paragraph.
+5. Figures that restate a sibling: copy the sibling's caption and swap only the measure (I3D26 Figs 3-10 differ by "Visual quality QoE", "Score", "Accuracy", and "for each graphics setting" against "for each frametime spike magnitude"). Same wording for same layout.
+6. "vs." and "versus": student uses both ("vs." in PLAT26 Fig 4 and TM25 Fig 3 body, "versus" in TM25 captions and PLAT26 Fig 8). Pick one per paper; default "versus" in captions (Claypool: 41% of captions contain "versus"; the one-pager says a caption reads "y-axis versus x-axis").
+
+Advisor (Claypool first-author, mean 11.6 words, median 10; 84% end in a period):
+- Fragment with period in the papers of 2014-2020: "Selection time versus delay, grouped by target speed." (C-Conf-2016_delay-action-ism Fig 4); "User performance versus delay." (Fig 9); "Cumulative distribution functions, clustered by delay (milliseconds)." (C-Jour-2020_delay-motion-tomm Fig 3).
+- Template: "{Y} versus {X}, grouped by {Z}."
+- Title-word style for apparatus: "Puck Hunt. Users click on moving target ..." and "Measuring base delay." (a 2-3 word title, then optional telegraphic sentences).
+- The lab-edited CHI 2023 style has 2-9-word noun phrases, no verb and no final period: "Figure 6: QoE boxplot", "Figure 10: Frame time standard deviation - per game", variants after " - ", units in parentheses (C-Conf-2023_frame-variation-chi-23). Use this only when the advisor is first author and the venue is a lab-edited ACM paper; student default keeps the period (inferred from the 99% rate).
+- Sub-captions: "(a) Selection time." "(b) Accuracy." (C-Jour-2020_delay-motion-tomm Fig 5) or "(a) Claypool-Quake 3 Arena." (TOMM26 Fig 12: "Author-Task." for each prior work).
+
+### 10.3 What a caption must and must not do
+
+Must:
+- Identify the measure, the independent variable and any grouping factor, in the same words as the axis labels and the text (Q14).
+- Spell out an abbreviation that is not in the body yet ("Complementary cumulative distribution (CCDF) of video lengths in seconds." advisor lab paper Fig 2).
+- Define a symbol, star code or color the figure uses. Table captions carry the star legend: "*** p<0.001, ** p<0.01, * p<0.05, - = not significant." (TOMM26 Table 2).
+- Name a borrowed or reused element and cite it (advisor: borrowed figures cited in the caption, from Claypool's related-work page).
+Must not:
+- Repeat a sentence of the body or give the finding in prose that the body gives (the body paragraph gives the message, Section 11). Exception: the optional one-sentence takeaway in TOMM26.
+- Start with "This figure shows" or "Plot of".
+- Use a title and a caption together (Claypool's checklist: caption or title, not both).
+- Contain the p-value results in full; those belong to the text and tables.
+
+### 10.4 Caption examples to adapt ({slot} templates)
+
+| situation | template |
+|---|---|
+| single series | "{DV} versus {IV}. Mean with 95% confidence interval." |
+| per-task grid | "{DV} versus {IV} for each {task}. Mean with 95% confidence interval. Shaded areas indicate {category}: {color} for {a}, {color} for {b}." |
+| two panels, same DV | "{DV} versus {IV1} (left) and {IV2} (right). Each point is the mean {DV} ({scale note}), and error bars are 95% confidence intervals." |
+| screenshot | "{Game} in-game screenshot." |
+| screenshot with key | "{Game} in-game screenshot. {Object} is the {description} {location}." |
+| grouped lines | "{Y} versus {X}, grouped by {Z}." |
+| CDF | "Cumulative distribution functions for {measure}, clustered by {factor} ({unit})." |
+| comparison with prior work | "{DV} comparisons between prior work and {GameName}." and subcaptions "(a) {Author}-{Task}." |
+| table, configuration | "Experimental configuration." |
+| table, demographics | "Participant demographics." |
+| table, statistics | "{Test} on {what}. {Star legend}." |
+
+The same layout in two papers by one author gets the same caption skeleton.
+
+## 11. How the text introduces and reads a figure
+
+Module 07 holds the verbatim phrase lists ("Introducing and reading figures and tables"). This section fixes when and in what order.
+
+### 11.1 Rules
+
+- R1. Every figure and table is cited at least once, before it floats into the page (G14 of Claypool's one-pager: "Each figure must be referred to at least once in the text, telling the user what to look for in that figure."). LR25: each float is referenced exactly once, on the same page.
+- R2. Spell "Figure" and "Table" in full, capitalized, with a tie: `Figure~\ref{fig:x}`, `Table~\ref{tab:y}`, plural "Figures~\ref{a} and~\ref{b}". Not "Fig." (IEEE captions are the class's business). Not "the figure above".
+- R3. The first citation is the subject of a sentence with a verb: student "shows" (56% of Tokey's verbs after "Figure N"; "presents" 5%, "plots" 5%, "depicts" 4%); advisor "depicts" (51%) then "shows" (24%).
+- R4. Later citations of the same figure are parentheticals "(see Figure~\ref{..})" or "From Figure 5, ...". Parenthetical form is 1.4 per 10k words for Tokey and 2.1 for Claypool (a minority form; the subject-verb form is default).
+- R5. Reading a figure follows the three steps of Claypool's course formula: describe all axes, describe the data sets and trendlines, then give the message ("Notice how ...").
+- R6. The reading paragraph sits on or next to the figure's page, directly after the first citation sentence. A figure that is an unreferenced teaser is a defect (Section 15).
+- R7. The reference to a sub-panel uses the same scheme as the caption: "Figure 9a" or "the graph on the left" (TOMM26 uses both; pick one for the paper, left/right for two-panel plots, letters for 3 or more panels).
+- R8. Rate: the student writes 1.4 parenthetical references and about 5.9 "x-axis"/"y-axis" mentions per 10k words; Claypool 9.9 axis mentions. A results section of 3 pages with 4 plots has about 8 axis mentions (inferred).
+
+### 11.2 The four-sentence read (default for a data figure)
+
+1. Cite + what is shown: "Figure {N} shows {DV} for {set of participants/conditions}, {how aggregated}."
+2. Axes: "The x-axis is {IV with unit} and the y-axis is {DV with scale}." For grids: "The x-axes are the {IV} and each subplot corresponds to one {factor}." (I3D26 Fig 3).
+3. Data: the student's captions say it in four words, "Mean with 95% confidence interval." (PLAT26 Figures 4-8). In the text, write `Each point is the mean across all {users} for that {condition}, with a 95% confidence interval.` (template, inferred). Add the trend lines and color key when there are several series: "The blue dots are ..." for Claypool, "{Color} is {condition}" for the student.
+4. Message with numbers: the finding, then the statistics in the same paragraph or the next (Module 03 / Module 06): "{DV} {falls/rises} from {a} at {x1} to {b} at {x2}; the difference is {significant/not} ({test}, {stat})."
+
+Compressed form when the figure copies an earlier one: "Figure {N} shows {DV}, with axes and statistics the same as Figure {M}." (TM25: "Figure 3 shows the accuracy vs. spike magnitude with the same statistics as in Figure 2"; TM25 Figure 4 and Figure 6 reuse it too). Use only when the layout is identical; the number of repetitions is at most 3 per paper (inferred).
+
+### 11.3 Pattern per paper type
+
+- Single user study (FDG short, 6-9 pages): for each DV, overall plot (one column) then per-task grid (full width) then an R² or statistics table. The text says what the plot shows before reading it (PLAT26).
+- Paired DVs (i3D26): two-figure pairs, Figure 3 by Figure 4 (DV against IV per setting; DV against setting per IV level). The text reads the pair together: "Figure 4 shows that for every spike magnitude, visual quality increases steadily", "Figure 6 reinforces this observation."
+- Advisor (CHI 2023 and delay papers): all explanation in a body paragraph beginning "Figure N depicts ..."; the caption stays short. Each later variant: "Figure 8 depicts the same data, but for the 120 Hz target frame rate." (C-Conf-2023_frame-variation-chi-23).
+
+### 11.4 Reading a diagram or screenshot
+
+Order: what it shows, what the colored element is, what to notice. Examples: "Figure 1 shows a screenshot of the game with an enemy and some of the UI elements in the scene." (LR25). "Figure 2 shows the same in-game event ... as it would be seen at three different frame rates" (TOMM26). A figure that sits before the reference is acceptable only for a one-line screenshot in a 2-page demo (DEMO24, LS24); cite it anyway.
+
+### 11.5 Reading tables
+
+Citation sentence: "Table {N} summarizes {what}." Student examples: "Table 1 summarizes their demographics." (TOMM26, PLAT26, TM25, I3D26), "Table 1 summarizes our experimental configuration." (PLAT26), "System specifications are provided in Table 2." (I3D26, TM25). For a numeric table, name the columns once, then the finding: "The first column is the citation, the second the study's first author, ..." (TOMM26 Table 3). Parenthetical citation at sentence end is also used: "... not the graphical elements (Table 3)." (I3D26).
+
+### 11.6 Pitfalls
+
+- Do not narrate every number of a figure; give the message and 2-3 anchor numbers; the figure and tables hold the rest.
+- Do not describe color when the encoding is by marker only; do not rely on color alone in the text either (Section 14).
+- Quote values from the data table, not from reading the figure by eye. LR25's text leaves visible values unstated (On Target falls from about 16.7 to 13.7 to 10.1); state them.
+
+## 12. Tables
+
+### 12.1 When to use a table
+
+Use a table when the reader looks up exact values, compares more than 4 categories on several measures, or the content is not numeric data to plot. Use a figure when the reader should see a trend. Tables per paper: student mean 1.5 (range 0-6: PLAT26 6, I3D26 5, TM25 5), Claypool first-author 2.0. Typical uses by frequency among 12 student papers: demographics 8, experimental configuration 6, system specification 3, statistics or model 4, manipulation check 5 (measured-latency or expected-vs-measured), prior-work summary 1-2 (TOMM26).
+
+### 12.2 Anatomy (all 27 papers, consistent)
+
+- booktabs: `\toprule`, `\midrule`, `\bottomrule`; no vertical rules; row spacing slightly increased (`\renewcommand{\arraystretch}{1.1}` is inferred; Claypool: "Add extra space between rows").
+- Caption above (Claypool: table captions go above the table). Tables are numbered separately from figures.
+- Independent variable or row label in the left column, measures to its right (Claypool's slides: independent variable in the left column).
+- Units in the column header, scale in parentheses: "Gaming Exp. (1-5)", "Reaction Time (ms)", "Weekly Hours (hrs/week)" (PLAT26 Table 2; units on a second header line). Header cells in bold or title case; the scale or unit is non-bold in parentheses (TM25 Table III).
+- Numeric cells: right-aligned or decimal-aligned (`siunitx` S columns or `r`), equal decimals within a column ("Having equal precision after a decimal point"), mean (SD) form "5.38 (1.23)".
+- p-values: "< .001", exact otherwise to 3 decimals; significant ones bold if the caption says so ("Significant p-values are in bold." I3D26 Table 5). Non-significant effect sizes as an en dash.
+- Repeated text is merged with `\multirow` or `\multicolumn` instead of repeated across rows or columns (Claypool). Italic block labels group rows (TOMM26 Table 2: "Score", "Accuracy (%)", "QoE (low 1-5 high)").
+- Light gray separation of regions allowed; a dashed rule (`\cmidrule` or `\hdashline`) separates a combined row (TM25 Table V: "All (combined)").
+- Keep it on one page, column width when 6 columns or fewer, full width (`table*`) beyond that (TOMM26 Table 3 has 9 columns, I3D26 Table 5 full width).
+- Tables are real tables, never images (SIGCHI).
+
+### 12.3 Typical tables with slots
+
+Participant demographics (one row, 8 of 12 student papers; the form is stable across TOMM26, PLAT26, TM25, I3D26):
+```latex
+\begin{table}[t]
+  \caption{Participant demographics.}
+  \begin{tabular}{rrcccc}
+    \toprule
+    Users & Age & Gender & \makecell{Gaming Skill\\(1-5)} & \makecell{{Game} Skill\\(1-5)} & \makecell{Reaction Time\\(ms)} \\
+    \midrule
+    {N} & {M} ({SD}) & ♂{a} ♀{b} & {M} ({SD}) & {M} ({SD}) & {M} ({SD}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+```
+Gender symbols in TOMM26 and TM25 are the ones in the papers; spelled "Male {a}, Female {b}, Other {c}" is the safe default when the venue's font lacks them (inferred). Add the sentence "Values are means with standard deviations in parentheses." in the text (TM25).
+Advisor form (C-Conf-2023_frame-variation-chi-23 Table 3): rows for age, gender and gamer self-rating, mean (SD); caption "Participant demographic information".
+
+Experimental configuration (6 of 12 student papers; PLAT26 Table 1, I3D26 Table 1, TM25 Table I): two columns Parameter | Value, rows such as spike magnitudes, frame rate, practice rounds, main rounds, round duration. Caption "Experimental configuration." or "User study round configuration." I3D26 Table 1 lists "27 (3 practice + 24 primary)" and "8 graphics settings x 3 spike levels".
+
+System specification (3 papers; I3D26 Table 2, TM25 Table II, LR25 Table I): Component | Specification; GPU, CPU, memory, storage, monitor and refresh rate, mouse, OS, driver versions. Caption "System used for studies." or "Computer system for user study." plus a sentence naming capture tool and version ("Data was collected using NVIDIA GeForce Experience (v3.28.0.412 - Experimental)."). Report the exact versions the study ran with.
+
+Expected versus measured (manipulation check, 5 of 12): PLAT26 Table 3 "Expected vs. measured frametime spike lag." rows per magnitude, measured = mean of 5 camera readings at 1000 f/s. Columns {Condition} | Expected ({unit}) | Measured ({unit}) mean (SD) | n. Place it in the methodology. I3D26 Table 3: mean frame rate and SD per graphics setting for no-spike rounds.
+
+Statistics and model tables:
+- Welch's t-tests on adjacent pairs (TOMM26 Table 2): columns Pair, Mean Diff, t, df, p, Cohen's d, Sig.; star legend in the caption.
+- Paired t-tests (I3D26 Table 5): Metric, Comparison, t(20), p, dz; bold significant p.
+- R² per task (PLAT26 Tables 4-5): Task | R².
+- Exponential models (TM25 Table V): Condition, a, b, R2 (a and b in italic).
+- ANOVA (C-Jour-2020_delay-motion-tomm Table 3): Factor, F value, p, sub-tables (a) and (b); caption "3-factor ANOVA - Delay, Jink Angle, Jink Interval". Module 03 sets what to report; student default adds df.
+
+Summary of prior work (TOMM26 Table 3; C-Jour-2020_delay-motion-tomm Table 4 "Summary Table of Selected Studies on Delay and Target Selection"): one row per study, columns citation, first author, game, N, action, input, performance metric, experience metric, frame rates. Caption fragment "Summary of prior frame rate studies (restricted tasks)." The text names the columns in one sentence. Module 08 covers the content.
+
+Parameter, definitions and attribute tables (advisor): Term | Definition glossary (C-Jour-2020_delay-motion-tomm Table 1, "Definition of Terms"); three games and attributes (C-Conf-2023_frame-variation-chi-23 Table 1, "Games selected for our user study"); counters per condition (Table 2, "Number of counters"). Sub-tables (a), (b) for companion parameter lists (Table 2(a) jink interval, 2(b) jink angle, 2(c) delay levels).
+
+Table behind a figure: when a threshold curve is read, put numbers in a table (PLAT26 Table 6: mean, CI and n per QoE bin) or in the appendix. Do not duplicate the figure's content without need.
+
+### 12.4 Table caption forms
+
+Student: sentence-case fragment with a period ("Participant demographics.", "Experimental configuration."). Advisor: either Title Case with no period (C-Jour-2020_delay-motion-tomm: "Definition of Terms") or fragment with a period (C-Conf-2016_delay-action-ism: "TABLE II: User study data values used for standardization."). Student default: period. Do not mix within a paper (PLAT26 Table 2 "Participant Demographics" without a period is a defect, Section 15).
+
+## 13. Claypool's graph rules and checklist
+
+Source: his one-pagers "Good Graphs and Charts" (graphs.html v1.2), the graph checklist (graph-checklist.html v1.1, after Jain 1991), "Tables" (tables.html v1.1), and the IMGD 2905, CS 529 and CS 533 pages. The student's figures obey most of them (inferred from the contact sheets); where the student deviates, the deviation is listed in 13.3. The advisor's own papers are held to all of them.
+
+### 13.1 The rules, as checkable items
+
+| id | rule (paraphrase; quoted part is his) | how an agent checks it |
+|---|---|---|
+| G1 | A mean needs a measure of spread: standard deviation, standard error or confidence intervals; "In a graph, this can be done with error bars bounding the mean." | every plotted mean has yerr; caption names it |
+| G2 | Reasonable tick marks: "10, 20, 30..." and not "2, 5, 8..." | tick step is 1, 2, 5 times a power of ten, except tested levels (Q3, 6.1) |
+| G3 | Quantitative axes are spaced by magnitude (8 is twice as far from the origin as 4) | no categorical spacing for numeric levels; unequal levels such as 0, 75, 225, 675 are placed at true positions |
+| G4 | The bottom left corner is (0,0) "unless there is a really good reason" | y min 0 (QoE 1-5 is the good reason); x starts at 0 for delays and spike magnitudes |
+| G5 | No log scale "unless there is a really good reason" | linear axes everywhere; a log axis only for heavy-tailed distributions (the lab's CCDF on log-log axes) with the reason in the text |
+| G6 | All axes labeled with the measure and its unit, "(Mb/s)" style | label regex: text followed by "(unit)" or an obvious scale |
+| G7 | Font in the graph the same size as or slightly smaller than the main text | Section 5.3 |
+| G8 | Pie charts are almost always the wrong type | never draw one |
+| G9 | To compare distributions use a box-and-whiskers plot or a cumulative distribution function rather than a histogram | cdf() or box, histogram only when the shape is the subject |
+| G10 | Two or more data sets: a legend with a readable font | legend present iff series >= 2 |
+| G11 | Color is encouraged but differentiate data sets with symbols and hashing too | marker or dash or hatch per series |
+| G12 | No title in a report plot; figure number and caption instead | no ax.set_title except small-multiple panel names |
+| G13 | Figure numbers and a caption for all graphs, charts and tables | LaTeX float with caption |
+| G14 | Every figure is referred to at least once in the text, telling the reader what to look for; "Figure 4 shows...." with Figure capitalized | Section 11 |
+
+### 13.2 From the course pages
+
+- Caption grammar: the caption reads "y-axis versus x-axis", for example "Kills by Team Size" or "Survival Time versus Distance"; "Figure 1. Survival time versus Distance walked." is his example caption.
+- Independent variable (the cause) on the x-axis, dependent variable on the y-axis; labels carry units such as "arm length (cm)" and "time (seconds)"; uneven x values at true spacing; a single series has no legend.
+- Minimum effort for the reader: direct labels preferred over a legend box (his slides). The advisor uses it for model curves (C-Conf-2014_cloud-games Fig 9 labels each curve in its own color). Student default keeps a legend (Q11).
+- Informative axis labels: "Game Time (seconds)" not "Game Time"; minimize ink; x scale linear; single y-axis, never several variables on one chart; do not connect categorical data with lines (use columns); histograms without gaps between bars; time series with proportional spacing.
+- Default grid lines are almost never needed ("unnecessary ink"); the checklist asks whether the grid is needed to read the data, and removes it if not.
+- A figure has a message: "Have a message, describing what a reader should see".
+- Color should also be distinguishable in black and white.
+- Mistakes from his CS 533 slides to avoid: plotting quantities without confidence intervals, non-zero origins to emphasize a difference, broken scales in column charts, a line chart where a column chart belongs, too many alternatives on one chart. Numeric caps of Jain (about six curves per line chart, ten bars per column chart) are from the book and not verified from the slides; module rule Q12 (4 student, 6 advisor) is stricter.
+
+### 13.3 Claypool's graph checklist (ask each question about every figure)
+
+Axes
+1. Are both axes labeled, self-explanatory and concise?
+2. Are the scale and divisions shown on both axes?
+3. Do the min and max ranges fit the data and the scale?
+4. Are the units indicated?
+Lines and symbols
+5. Is the number of lines or curves reasonably small?
+6. Are all symbols clearly distinguishable, by color and by shape?
+7. Is there a concise, clear legend, and does it hide no data?
+Information
+8. If the y-axis is a variable, is spread shown (error bars)?
+9. Are grid lines needed to read the data? If not, remove them.
+Scale
+10. Do units increase left to right and bottom to top?
+11. Do all charts that are compared use the same scale?
+12. Are the scales contiguous (no breaks)?
+13. Is the bar order systematic, and are bars of appropriate width and spacing?
+Overall
+14. Does the chart have a title or a caption, not both?
+15. Is there any curve, symbol or text that can be removed with no loss of information?
+16. Is the chart referenced and discussed in the paper?
+
+### 13.4 Where student practice and the rules differ (corpus facts)
+
+- Student figures use y 1-5 for QoE (G4's good reason) and mark only 1 and 5 or the tested levels on ticks (I3D26 Fig 3 ticks 0/225/675 with no unit on the x label: the unit is a defect, G6).
+- Student papers use a legend inside a frame (default matplotlib), the advisor an unframed legend top-left. Student papers do not use direct labels except for threshold lines.
+- Captions naming 95% CI: student 19% of captions, Claypool 0% (corpus, R4). In the advisor's papers the body names the interval, not the caption. Default in this module is the student rule (Q8) unless the advisor is first author.
+- Student figures often omit the x-axis unit label to save width; the rule is to print it (Q6).
+- Both authors use box frames with the legend inside; both use inward or outward ticks per tool.
+
+## 14. Accessibility and color
+
+### 14.1 Color
+
+- Never rely on color alone: SIGCHI says use different shapes and patterns, the same as Claypool's color and shape rule. Each series has a distinct marker, and a distinct dash or hatch for 3 or more series (C-Conf-2016_delay-action-ism Fig 4: red dotted +, green solid x, blue dashed squares).
+- Student palette for series (clayplot defaults): black o, firebrick s, blue D, green ^. Single series: blue for performance, green for QoE, black for derived measures.
+- When a color-blind-safe set is needed (more than 3 series, heatmaps, bars): Okabe-Ito order 0072B2, 009E73, D55E00, CC79A7, 56B4E9; skip yellow F0E442 for thin lines. The Petroff sequences (petroff6: 5790fc, f89c20, e42536, 964a8b, 9c9ca1, 7a21dd) are an alternative. Viridis for ordered settings (I3D26).
+- Red and green pairs (acceptable/unacceptable threshold lines in PLAT26 Fig 8 and C-Conf-2023_frame-variation-chi-23 Fig 17) always carry a text label inside the plot (rotated text) so the meaning does not depend on hue.
+- Heatmap-like shaded tables (DEMO24 and PEEK24 style): state in the caption which color means which direction, and check the text against the rendered cells (Section 15).
+- Grayscale test: render the figure in grayscale (`convert -colorspace Gray` or `fig.canvas` to L mode); every series still distinguishable by marker or dash. The advisor's lab figures include gnuplot grayscale versions (a lab paper Fig 13), so black-and-white printing is expected.
+- Do not use yellow, light cyan or pure white fills on white pages; hatching on bars in print: the second condition hatched "////" (student grouped bars).
+
+### 14.2 Fonts and legibility
+
+- Embed fonts in vector figures: matplotlib `pdf.fonttype = 42` (cp.use_style sets it as the module's plotting default; confirm in a new environment). TAPS and IEEE checks need embedded fonts.
+- Use the sizes of Section 5.3; the checklist says text in the figure matches the body text.
+- Minimum line width 1 pt, markers at least 5 pt, error-bar caps visible.
+
+### 14.3 Alt text and descriptions
+
+- ACM: write `\Description{...}` in every figure environment (SIGCHI Accessibility Guide: "Provide a text description for all figures"; the description differs from the caption and must not repeat it). Not in the printed PDF; it goes to the HTML version.
+- Tables are real tables, not images; equations are markup.
+- Description writing rules (SIGACCESS):
+  1. First sentence is a title, under 125 characters.
+  2. General to specific.
+  3. Same terms as the main text; spell out abbreviations and symbols.
+  4. Do not repeat what the text says.
+  5. For a graph: say the chart type, axis labels and ranges, and mention trends not described in the text; for simple charts, state the data points.
+  6. Mention color only when the color matters.
+  7. For a photo, the subject and setting.
+- Template for a data plot:
+  `\Description{Line graph of {DV} from {lo} to {hi} on the y-axis against {IV} from {a} to {b} {unit} on the x-axis. {k} lines show {conditions}. {One trend or value not in the text}.}`
+- Template for a screenshot: `\Description{In-game view of {game}: {main objects and where they are}. {Annotation meaning}.}`
+- Template for a diagram: `\Description{Diagram with {n} rows of {things}, labeled {labels}, showing {relationship}.}`
+- Template for a small multiple: `\Description{Grid of {n} line graphs, one per {factor}, each plotting {DV} against {IV}. {Shared trend}.}`
+- For IEEE, there is no `\Description`; put the same information in the body paragraph (Section 11) and name the PDF accessibility need in the hand-off (inferred).
+
+### 14.4 Readability check
+
+- 100% zoom print at final column width: all tick labels readable.
+- Marker shapes differ at that size; the legend order equals the vertical order of the lines at the right end of the plot where practical (inferred).
+- Plots are saved as PDF vector plus PNG preview (clayplot save writes both; Section 5.4).
+
+## 15. Corpus defects not to copy
+
+Each item is a defect found in the papers; the module rule that prevents it is in brackets.
+
+1. Color description contradicting the figure (DEMO24 against its companion): the text says green shading means the defender has an advantage while the cells show the reverse; the companion states the reverse mapping. After writing, compare each color claim with the rendered figure and with the sibling text [14.1].
+2. Description that belongs to another float (DEMO24): "(top left corner)" and "regardless of the peeker's latency" describe the companion's 3x3 table, not the one-row table. When one paper is derived from another, re-read every figure and table sentence against its own float [11].
+3. Unreferenced figure: I3D26 Fig 1 is a page-1 teaser never cited in the body. Cite every float (R1) [11].
+4. Float before its reference: I3D26 Table 2 floats ahead of its first reference, TM25 Table III sits above the heading of the section it belongs to, C-Conf-2023_frame-variation-chi-23 Table 4 floats ahead. Place the float after the first citation, within the same or next page [5.1].
+5. Mixed caption punctuation inside one paper: PLAT26 Table 2 "Participant Demographics" in Title Case with no period while its other captions are sentence case with periods; TM25 Table I has no final period while Tables III and IV have one. One casing and one period rule per paper [10.2, 12.4].
+6. Name drift: LR25 calls the measure "Kills/Round" on the axis, "Eliminations" in the caption and "enemies a player destroyed per round" in the text. One name [Q14].
+7. Typos in plot text: PLAT26 Fig 8 labels a threshold "Always always acceptable". Proofread labels inside images; text drawn in images is not spell-checked [16].
+8. "vs." and "versus" mixed in one paper (PLAT26: Fig 4 "vs.", Fig 8 "versus") [10.2].
+9. Missing unit on an axis (I3D26 Fig 3: x ticks 0/225/675 with no unit) [Q6].
+10. A dual y-axis (LS24, one case) against Claypool's single-y-axis rule [Q5].
+11. A low-resolution annotated screenshot (THESIS Fig 3) [9.3].
+12. Panel order not matching the text order (PLAT26 Fig 3: subfigure order differs from the bullet order in the text). Order panels as the text lists them [9.3].
+13. Caption truncated or copied wording that does not fit the figure: a new figure that duplicates a sibling's caption must change every swapped term. Check "for Color Clash." style endings (ATD26 Fig 13 repeats Fig 12 with only the game name changed: acceptable only if the rest is true) [10.2].
+14. Axis tick labels at only 1 and 5 or 0 and 1 (PLAT26 Fig 8, I3D26 Fig 3): enough for a fixed scale, but print the intermediate ticks if the text quotes values from the middle (inferred).
+15. Values visible in a plot but absent from its text (LR25 Fig 2): the message needs numbers [11.6].
+16. Fitted curve announced but not drawn (TM25 Fig 5: the sigmoid is not overlaid): if the text says "fitted", draw the fit [Section 8].
+17. Caption over 50 words on one author's papers is a pattern of other authors, not of either author [10.2].
+18. A table or figure whose numbers differ from the text: regenerate text numbers from the same script that makes the float [Module 03].
+19. Reuse of a figure from another paper without a citation in the caption (advisor lab habit of reusing a repeat panel: C-Jour-2020_delay-motion-tomm Fig 12 states "a repeat of Figure 5(b)"; say so in the caption).
+
+## 16. Pre-submission figure and table checklist
+
+Run this list on the final PDF, one pass per float. Mark each item pass, fix or not applicable.
+
+Content
+- [ ] Every figure and table is cited in the text with its full word and number, before it floats (R1, R2).
+- [ ] Each citation sentence is followed by the axes sentence, the data sentence and the message with numbers (11.2).
+- [ ] Every number in a figure text matches the data table and the statistical results.
+- [ ] No data point was invented, smoothed or replaced; placeholders are listed for the user (Q1).
+- [ ] Count of figures and tables is within the budget of 4.1 and not above 8-11 figures for a 9-page study.
+
+Chart
+- [ ] The chart was made with clayplot with the paper's style (student or advisor) (Q15).
+- [ ] The x-axis is the independent variable, the y-axis the dependent variable; one y-axis (Q3, Q5).
+- [ ] Both axes carry the measure name and unit; the fixed y range is applied (Q4, Q6).
+- [ ] Means have capped 95% CI error bars; the caption or text names the interval (Q2).
+- [ ] Series: 2 or more means a legend plus distinct color and marker; one series means no legend; at most 4 (Q11, Q12).
+- [ ] No in-plot title except small-multiple panel names (Q7); no grid; no unused ink (13.3 item 15).
+- [ ] Text in the figure is 8 pt or larger at final size and close to the body size (Section 5.3).
+- [ ] Vector PDF with embedded fonts (14.2).
+
+Caption
+- [ ] Sentence-case noun phrase with final period, "{DV} versus {IV}." plus the statistics sentence (Q8, 10.2).
+- [ ] Same wording as the axis labels and the text (Q14).
+- [ ] Siblings use the same skeleton; casing and "versus" match across the paper (10.2, 15).
+- [ ] Abbreviations spelled out, symbols and stars defined (10.3).
+- [ ] Figure captions below, table captions above (10.1).
+
+Table
+- [ ] booktabs, no vertical rules; caption above (Q13).
+- [ ] Units in the header; "mean (SD)" cells; equal decimals in each column; right-aligned numbers (12.2).
+- [ ] The table is not an image and fits one page.
+- [ ] The cited sentence names what the table shows; columns are explained when there are 6 or more (11.5).
+
+Accessibility
+- [ ] `\Description` present on every figure (ACM); it does not repeat the caption (14.3).
+- [ ] Grayscale render still readable; no meaning carried only by color (14.1).
+- [ ] Color-claim sentences checked against the rendered image (15.1).
+
+Placement and files
+- [ ] Float after its first citation, same or next page, `[t]` placement, no float at the end of the paper except the appendix (5.1).
+- [ ] No floats in Conclusion, Limitations or Future work (12 of 12 student papers).
+- [ ] File names in `figures/` follow the pattern {measure}_vs_{iv} (5.4).
+- [ ] Every number and label drawn inside an image was proofread (15.7).
+
+Hand-off
+- [ ] The list of placeholders (screenshots, photos, diagrams to replace) goes to the user with what each must show.
+- [ ] The ClayValuator run on the draft (Module 11) was repeated after any figure changed.

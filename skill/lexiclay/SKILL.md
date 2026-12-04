@@ -28,7 +28,7 @@ This file is the router. Read it fully. Read a module only when its stage runs (
    text before it appears.
 6. **Plain, exact prose.** No em dashes, contractions, exclamation marks or second person. No first-person singular. No rhetorical
    questions. No sentence that opens with a label and a colon ("Key finding: ..."). No "novel", "first" or "to the best of our
-   knowledge". Keep "we" near 2 and "our" near 2.5 per 1,000 words.
+   knowledge". Keep "we" at about 2-3 per 1,000 words (student median 2.8; LLM drafts run near 10).
 7. **Shape of the paper.** No numbered research questions, hypotheses or bulleted contribution lists (absent from 10 of 12
    student papers). A full paper's Introduction ends with the roadmap paragraph ("The rest of this paper is organized as
    follows: Section 2 ..."). The abstract is one paragraph of 110-200 words (student mean 147). Intro and abstract are written last.

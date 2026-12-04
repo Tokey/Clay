@@ -28,3 +28,6 @@ evaluator/models/legacy_v1.joblib
 
 # Input bundles for the module writers (derived; rebuild with scripts/make_module_inputs.py)
 analysis/module_inputs/
+
+# Local tools (Tectonic binary)
+tools/

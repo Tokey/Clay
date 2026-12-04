@@ -10,7 +10,7 @@ These are the multi-agent scripts that Claude Code's Workflow tool ran for this 
 | `corpus-analysis-completion.js` | Finish the anatomies and R4 | 26 | Opus (inherited) | Hit the 5-hour usage limit; the rest was done by scripts |
 | `llm-negatives.js` | Write topic-matched LLM drafts for ClayValuator (2-3 papers per agent) | 19 | Per job: 9 Opus, 5 Sonnet, 5 Haiku; medium effort since 2026-12-04 | 7 drafts before the usage limit |
 | `skill-modules-wave1.js`, version 1 | Write LexiClay modules 01, 03, 04, 05, 08 | 5 | Opus (inherited) at xhigh effort | Hit the usage limit; partial 03, 04, 05 saved |
-| `skill-modules-wave1.js`, version 2 (the file here) | Finish 03, 04, 05; write 01 and 08, each from one bundle of at most 90 KB (`scripts/make_module_inputs.py`) | 1 pilot, then 2 at a time | Sonnet, medium effort | See `docs/PROJECT_LOG.md` |
+| `skill-modules-wave1.js`, version 2 (the file here) | Finish 03, 04, 05; write 01, 06, 08, 09, 10, each from one bundle of at most 90 KB (`scripts/make_module_inputs.py`) | 9 (1 pilot, then 2 at a time) | Sonnet, medium effort | All 9 modules written, about 835k tokens |
 
 "Inherited" means the script named no model, so the agent ran on the session's model and effort.
 

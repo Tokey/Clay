@@ -94,6 +94,44 @@ previous research ..."), with templates; (4) citation mechanics: numeric [N], et
 footnotes for URLs; (5) bibliography discipline for an agent: never invent a reference; cite only entries present in the supplied .bib or
 resolved by a script; how to mark a needed citation ("[CITE: topic]") when none is available; (6) student vs advisor differences;
 (7) a checklist.` },
+  '06-voice': { lines: '700-1000 lines', head: NEW('06-voice'), spec: `Module 06: voice: sentence-level style with corpus numbers.
+Content: (1) the measured profile as targets an agent can check: sentence length (mean, 10th/90th), paragraph length and sentences per
+paragraph, passive share, person ("we", "our"; never "I" or "you"), tense by section, modals, hedges and boosters, nominalization, citation
+density; give student and advisor values side by side and the band to stay in; (2) how sentences open (shares from the open_* features)
+and which openers to prefer, with examples; (3) transitions: which connectives they use and how often ("However," vs "Thus,"), which
+they avoid; (4) punctuation: commas, semicolons, colons, parentheses, en dashes for ranges, no em dashes, Oxford comma, quotes,
+e.g./i.e.; (5) numbers and units: digits vs words, "ms", "f/s", "FPS" as the genre, percent, decimals, ranges, "vs." forms; (6) lexicon:
+preferred words and the plain choice for each avoided word (from the signature/anti lists and the imitator rules), with examples;
+(7) how results, comparisons and hedged claims are phrased at sentence level (cross-reference 03 for statistics and 07 for verbatim
+phrases); (8) student vs advisor differences in one table; (9) a before/after pair for 3 paragraph types, written by you, marked
+"constructed example"; (10) a checklist with numeric targets.` },
+  '09-latex-venues': { lines: '400-650 lines plus the template files', head: NEW('09-latex-venues'), spec: `Module 09: LaTeX and venues.
+Content: (1) the venues these authors publish in (from the bundle) and the class each uses: ACM acmart (CHI PLAY: PACMHCI, sigconf vs
+manuscript/review formats; FDG; MMSys) and IEEEtran (QoMEX, NOSSDAV and others), with caption forms ("Figure N:" / "Fig. N."), heading case
+and numbering, reference style, float placement; (2) CHI PLAY full papers from R4 part C: length rules, anonymization for review
+(\\documentclass[manuscript,review,anonymous]{acmart}, \\author blocks hidden, self-citation in the third person, no acknowledgments, no
+identifying URLs or repository links), required ACM metadata (CCS concepts, keywords, rights block), figure description/alt text;
+(3) preamble the authors' papers need (booktabs, graphicx, siunitx only if used, hyperref handled by acmart), units and number
+formatting in LaTeX (e.g. "75~ms", "500~f/s"), non-breaking spaces before \\ref and \\cite, "Figure~\\ref{fig:x}"; (4) figure and table
+LaTeX for the student look (width, placement [t], caption below figures and above tables, \\Description for ACM); (5) bibliography: BibTeX,
+ACM-Reference-Format, entry hygiene; (6) building: scripts/build_pdf.py with Tectonic, the Overleaf zip, common build errors and fixes;
+(7) a checklist. ALSO create the CHI PLAY template folder ${SK}\\templates\\chiplay\\ with: main.tex (acmart, manuscript,review,anonymous,
+title, anonymous author placeholder, abstract, CCS concepts and keywords placeholders, \\input of each section file, bibliography),
+sections\\01-introduction.tex ... sections\\07-conclusion.tex (one per section of the student's full user-study paper, each holding only
+its \\section heading, a \\label and a LaTeX comment listing the section's moves from module 05), figures\\README.md (put PDFs from
+clayplot here), and refs.bib with two clearly fake placeholder entries keyed placeholder2025a/b that the agent must replace. Do not run
+LaTeX; the lead builds it.` },
+  '10-avoid-tells': { lines: '500-800 lines', head: NEW('10-avoid-tells'), spec: `Module 10: avoid tells: words, phrases and sentence shapes that do not occur in the authors' papers, each with the authors' replacement.
+Content: (1) the principle: the target is the authors' measured habits, not a ban list; every item gives the positive form; (2) the
+banned and limited words (from the validated tells table and the TELL-LEXI rules) as a table: word | author rate vs other researchers |
+verdict | write instead; (3) phrases (TELL-PHRA) and transitions (TELL-TRAN) the same way; (4) sentence and paragraph shapes LLM drafts
+produce and these authors do not (label-colon openers, "This highlights", "not just X but Y", triplets, rhetorical questions, summary
+sentences closing every paragraph, bold inline labels, bullet lists in prose sections, em dashes), each with an author-style rewrite
+drawn from the bundle's examples or constructed and marked "constructed example"; (5) document-level habits: "we" density, hedging and
+boosting rates, signposting, contribution lists, numbered RQs, "In summary"/"Overall" closers, with the authors' rates from the bundle;
+(6) which tells actually separate LLM drafts in this corpus and which barely occur (from the validation shares), so an agent knows where
+to spend effort; (7) how the linter reports each item (rule ids) and how to fix a report; (8) a pre-submission checklist. Do not write
+anything about detectors or about hiding machine authorship: the goal is to write the way these authors write.` },
 }
 
 const SCHEMA = { type: 'object', properties: { file: { type: 'string' }, lines: { type: 'number' }, sections: { type: 'array', items: { type: 'string' } } }, required: ['file'] }

@@ -290,3 +290,108 @@ The bundles are derived files and are not committed; the script rebuilds them.
   - **Fixture test:** a test paper with one planted error per check. All of them were caught.
   - Three false alarms were fixed: reference order, a section spanning two files, and an author name reported twice.
 - **`scripts/build_pdf.py`:** Tectonic build (from PATH, `$TECTONIC` or `tools/`) and an Overleaf zip of the files the build uses. Tectonic is not installed yet.
+
+### Module writers: 03 and 04
+
+**Run:** two Sonnet agents at medium effort, about 213k tokens together, 5.6 minutes.
+
+**Module 03, analysis and statistics** (235 → 950 lines):
+
+- appended sections 2.5-7; every subsection in its Contents exists;
+- section 3 documents `results.json` with the schema's own field names;
+- 112 of 139 quotes found in the papers or the bundle. The rest are fragments between quote pairs or reformatted examples, such as the i3D 2026 t-test shown in the recommended p format.
+
+**Module 04, figures and tables** (514 → 938 lines):
+
+- appended sections 9-16;
+- 60 of 76 quotes found in the papers or in Claypool's one-pagers (R4). `verify_quotes.py --also` now accepts other source files.
+- **One misattributed quote fixed:** a sentence labelled "the exact wording of the student" is not in any paper. It was replaced by the student's real caption sentence, "Mean with 95% confidence interval.", and the longer sentence is kept as a marked template.
+
+**Both modules:** the original parts were unchanged, and neither has em dashes or mentions any study outside the bundle.
+
+**Bundles for modules 06 (voice), 09 (LaTeX and venues) and 10 (avoid tells):**
+
+| Bundle | Size | Holds |
+|---|---|---|
+| 06 voice | 88 KB | Measured features (median and 10th-90th band) for the student, the advisor since 2012 and other researchers; the rules with their validation; signature and avoided words (general English only); imitator rules and signature phrasing |
+| 09 LaTeX and venues | 20 KB | CHI PLAY rules, the venues of the corpus papers, caption conventions, the build and check stages |
+| 10 avoid tells | 87 KB | The validated tells table, the tell rules with their validation, tell-like habit rates by group, R2, and what both authors never do |
+
+**Router:** the "we" target is now "about 2-3 per 1,000 words", from the measured student median of 2.8 per document (10th-90th: 1.2-3.5). Other researchers run near 10.
+
+**Tectonic 0.17.0** is installed in `tools/`, which is not committed.
+
+### Module writers: 01 and 08
+
+**Run:** two Sonnet agents at medium effort, about 199k tokens together, 4.4 minutes.
+
+**01 study design** (910 lines):
+
+- a taxonomy of study types;
+- a shared thinking pipeline, and recipes for 8 study types;
+- design parameters, design-rationale sentences and protocol reporting;
+- 5 worked examples, scoping and hedging, and gaps in the student corpus;
+- 100 of 101 quotes found in the papers or the bundle.
+
+**08 related work** (765 lines):
+
+- grouping, and the anatomy of paragraphs and sentences;
+- citing own-lab work, and positioning moves;
+- citation mechanics and bibliography discipline (the `[CITE: topic]` marker that `check_paper.py` blocks on);
+- student vs. advisor differences, and templates by study type;
+- 121 of 133 quotes found; the rest are fragments and slot templates.
+
+**Both:** no em dashes, nothing from outside the bundle, and every Contents entry has a heading.
+
+**Tectonic check:** an anonymous `acmart` review document builds in 52 s on the first run, including package downloads.
+
+### Module writers: 06 and 09, and the CHI PLAY template
+
+**Run:** two Sonnet agents at medium effort, about 182k tokens together, 4.9 minutes.
+
+**06 voice** (715 lines):
+
+- measured targets with bands for the student and the advisor;
+- sentence openers, connectives, punctuation, numbers and units;
+- the lexicon with plain replacements, and how results and hedged claims are phrased;
+- a student vs. advisor table, constructed before/after pairs, and a checklist with numeric targets;
+- 160 of 222 quotes found. The module quotes many single words ("we", "our"), which breaks quote pairing. Among the sentence-like unmatched strings, the only ones are patterns of the "First, ... Next, ..." kind.
+
+**09 LaTeX and venues** (533 lines):
+
+- venue classes, caption and reference forms, and the CHI PLAY rules;
+- the anonymized review copy and ACM metadata;
+- the preamble, units in LaTeX, and figure and table code in the student look;
+- the bibliography, and building with Tectonic and Overleaf.
+
+**`templates/chiplay/`** (written by the 09 agent):
+
+- **Files:** `main.tex` (`acmart`, `manuscript,review,anonymous`), one file per section holding its moves from module 05 as comments, `refs.bib` with two clearly fake placeholder entries, and `figures/`.
+- **Fix:** the template's abstract range now matches module 05 (110-200 words).
+- **Build test:** `build_pdf.py` builds it with Tectonic: one anonymous page with line numbers, CCS concepts and the ACM review footer. The Overleaf zip holds all 9 source files.
+- **Check test:** `check_paper.py` blocks the empty template with 6 errors, as it should: the TODO markers and no `results.json`.
+
+### Module writer: 10 avoid tells, and the wave summary
+
+**10 avoid tells** (506 lines, about 110k tokens):
+
+- the principle (measured habits, not a ban list);
+- words, phrases and transitions with the authors' replacements;
+- sentence and paragraph shapes;
+- document-level habits;
+- where the effort pays (the separators the validation found) and where it does not;
+- linter rule ids and fixes, and a checklist.
+
+Checks: no em dashes, no detector talk, and 9 of 10 quotes found.
+
+**Wave summary:**
+
+| | This wave | Earlier run |
+|---|---|---|
+| Writers | 9, all on Sonnet at medium effort | 5 |
+| Tokens | about 835k | 1.24M |
+| Modules finished | 9 | none |
+
+- Every module the router names now exists.
+- LexiClay totals 15,649 lines across modules, rules, templates and scripts.
+- **Next:** the module tests T01-T10 (Sonnet), the remaining LLM negatives, then the end-to-end test (Opus).

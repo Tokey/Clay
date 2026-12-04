@@ -12,7 +12,7 @@ It has two parts.
 
 The goal is a paper that reads like the authors wrote it, as judged by the authors and by a sealed version of the evaluator. The target is a calibrated similarity of at least 95%.
 
-> **Status: work in progress, about 55% done.** The [project log](docs/PROJECT_LOG.md) records every step, number and decision in order.
+> **Status: work in progress, about 64% done.** The [project log](docs/PROJECT_LOG.md) records every step, number and decision in order.
 
 | Part | Weight | Done | State |
 |---|---|---|---|
@@ -20,10 +20,10 @@ The goal is a paper that reads like the authors wrote it, as judged by the autho
 | Research | 5% | 85% | 4 reports. R2-R4 still need their decision and reference sections. |
 | Corpus deep-read | 10% | 95% | 27 of 28 papers dissected (see below) |
 | Evaluator (ClayValuator) | 20% | 74% | Dev model trained and validated; advice calibrated; 118 rules built and validated, roadmap and section checks fixed. Still missing: more LLM negatives and a sealed model. |
-| Skill (LexiClay) | 25% | 45% | Router (`SKILL.md`), module 05, phrasebank, exemplars, plotting helper, rules, the plan and results templates, and the paper check and build scripts are done. Modules 03 and 04 are being finished; 01, 06 and 08-11 are still to write. |
+| Skill (LexiClay) | 25% | 80% | All ten modules, the router, exemplars, phrasebank, plotting helper, rules, templates (plan, results schema, CHI PLAY) and the check and build scripts are done. Still missing: contrastive example pairs, and revisions after the module tests. |
 | Module tests | 8% | 0% | Per-module tests plus one end-to-end test, after the modules |
 | End-to-end test paper | 15% | 8% | Fact sheet only. Kept private until the study is published. |
-| Docs and GitHub | 7% | 55% | This README and the project log |
+| Docs and GitHub | 7% | 62% | This README and the project log |
 
 ## Contents
 
@@ -171,15 +171,29 @@ What these numbers mean:
   - figure and table references, placeholders, and empty or duplicate sections;
   - anonymity of the review copy.
 - **`scripts/build_pdf.py`**: Tectonic build and an Overleaf zip.
-- **In progress:** modules 03 (analysis and statistics) and 04 (figures and tables), finished by appending their missing sections.
-- **Still to write:**
-  - 01 study types and design;
-  - 06 voice;
-  - 08 related work;
-  - 09 LaTeX and venues;
-  - 10 avoid tells;
-  - 11 revise loop;
-  - the CHI PLAY `acmart` template.
+- **All ten modules** (`modules/`), each from one bundle of at most 90 KB, written by Sonnet at medium effort:
+
+  | Module | Lines | Holds |
+  |---|---|---|
+  | 01 study design | 910 | Study types, the thinking process and a recipe per type, design-rationale sentences, protocol reporting, 5 worked examples |
+  | 03 analysis and statistics | 950 | The analysis pipeline, the `results.json` contract, exact reporting formats, the result-paragraph build, significance wording |
+  | 04 figures and tables | 938 | Chart decision table, figure plan, student and advisor looks with clayplot recipes, captions, tables, Claypool's graph checklist |
+  | 05 structure | 1,423 | Section sequence per paper type, budgets, move maps with templates, the roadmap paragraph, the `plan.yaml` outline |
+  | 06 voice | 715 | Measured sentence-level targets with bands, openers, connectives, punctuation, numbers and units, lexicon |
+  | 07 phrasebank | 3,590 | Verbatim phrases by move and author |
+  | 08 related work | 765 | Grouping, paragraph and sentence anatomy, positioning, citation mechanics, bibliography discipline |
+  | 09 LaTeX and venues | 533 | ACM and IEEE classes, CHI PLAY rules, the anonymous review copy, the build |
+  | 10 avoid tells | 506 | Words, phrases and sentence shapes the authors do not use, each with their replacement, and which ones matter |
+  | 11 revise | 196 | The ClayValuator loop: reading the report, one priority level per round, keeping a revision only if the score rises |
+
+- **Quality checks on every module:**
+  - the existing parts were kept unchanged;
+  - every Contents entry has a heading;
+  - no em dashes, and nothing from outside the bundle;
+  - every quote of at least 5 words was searched for in the papers' text (`scripts/verify_quotes.py`). 99%, 91%, 81% and 79% were found in modules 01, 08, 03 and 04. The rest are fragments, templates or analyst notes; one misattributed quote was fixed.
+- **`templates/chiplay/`:** the CHI PLAY `acmart` template (anonymous review copy), one file per section with its moves as comments. It builds with Tectonic and packs into an Overleaf zip.
+- **Cost:** the nine writers used about 835k tokens in total (131k, 213k, 199k, 182k and 110k per run). The earlier run used 1.24M tokens without finishing a module.
+- **LexiClay size:** 15,649 lines across modules, rules, templates and scripts.
 
 ### 7. LLM-written negatives (`validation/`)
 
@@ -240,7 +254,7 @@ The quoted excerpts in `skill/` and `analysis/` come from the authors' published
 
 ## Next steps
 
-1. Finish modules 03 and 04, then write 01 and 08 (two writers at a time). Then modules 06, 09, 10 and 11 and the CHI PLAY template.
+1. Run the module tests (T01-T10, Sonnet) and fix what they find.
 2. Generate the 48 remaining LLM drafts. Retrain the dev model, then train the sealed model.
-3. Run the module tests (T01-T10) and the end-to-end test.
+3. Run the end-to-end test (Opus).
 4. Revise the skill until its output reaches the target on the sealed model. Then add validation plots: ROC by negative class, score distributions by group, reliability, and score against text length.
