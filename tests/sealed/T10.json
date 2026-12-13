@@ -1,0 +1,590 @@
+{
+ "source": "../tests/T10/out/main.tex",
+ "model": "sealed",
+ "n_words": 648,
+ "n_paragraphs": 8,
+ "rules_file": "H:\\Project Clay\\skill\\lexiclay\\rules\\rules.yaml",
+ "copy_guard": {
+  "max_containment": 0.0,
+  "top_docs": [],
+  "dropped": [],
+  "status": "ok"
+ },
+ "scores": {
+  "tokey": {
+   "score": 0.9873583146263758,
+   "interval": [
+    0.9873583146263758,
+    0.9873583146263758
+   ],
+   "percentile": 50.0
+  },
+  "claypool": {
+   "score": 0.9262295806313863,
+   "interval": [
+    0.9262295806313863,
+    0.9262295806313863
+   ],
+   "percentile": 38.9
+  },
+  "claypool_first": {
+   "score": 0.908587421694878,
+   "interval": [
+    0.908587421694878,
+    0.908587421694878
+   ],
+   "percentile": 38.9
+  },
+  "blend": {
+   "score": 0.96290682102838,
+   "interval": [
+    0.96290682102838,
+    0.96290682102838
+   ],
+   "percentile": 83.3
+  }
+ },
+ "inconclusive": true,
+ "target": {
+  "blend_ge_95": true,
+  "tokey_ge_90": true,
+  "claypool_ge_90": true,
+  "inside_genuine_band": true,
+  "copy_guard_ok": true,
+  "met": true
+ },
+ "chunks": [
+  {
+   "chunk": 0,
+   "n_words": 648,
+   "sections": [
+    "Discussion",
+    "Limitations",
+    "Conclusion"
+   ],
+   "sec_types": [
+    "conclusion",
+    "discussion",
+    "limitations"
+   ],
+   "first": "Added input latency lowered QoE, score and accuracy in this target-selection game.",
+   "blend": 0.96290682102838,
+   "paras": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "tokey": 0.9873583146263758,
+   "claypool": 0.9262295806313863,
+   "claypool_first": 0.908587421694878,
+   "components": {
+    "tokey": {
+     "delta": 0.23,
+     "fw": 0.167,
+     "char": 0.475,
+     "dvma": 0.47,
+     "pos": 0.604,
+     "typ": 0.749,
+     "gi": 0.77,
+     "clf": 0.854,
+     "clfdv": 0.872
+    },
+    "claypool": {
+     "delta": -0.004,
+     "fw": 0.046,
+     "char": 0.452,
+     "dvma": 0.453,
+     "pos": 0.588,
+     "typ": 0.75,
+     "gi": 0.42,
+     "clf": 0.746,
+     "clfdv": 0.766
+    }
+   },
+   "pulls": [
+    {
+     "feature": "tag_vbd_share",
+     "name": "past-tense share of verbs",
+     "z": 5.11,
+     "advice": "Use present tense for what the paper shows and for figures."
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "discussion": {
+   "tokey": 0.986110371080348,
+   "claypool": 0.919580793452962,
+   "claypool_first": 0.886324746875336,
+   "blend": 0.9594985400293936,
+   "n_words": 277
+  },
+  "limitations": {
+   "tokey": 0.7334424096983477,
+   "claypool": 0.17928347978602627,
+   "claypool_first": 0.231159593642078,
+   "blend": 0.5117788377334191,
+   "n_words": 177
+  },
+  "conclusion": {
+   "tokey": 0.9937615088083941,
+   "claypool": 0.9551761810829321,
+   "claypool_first": 0.9635885791672063,
+   "blend": 0.9783273777182093,
+   "n_words": 194
+  }
+ },
+ "findings": [
+  {
+   "rule_id": "STRUCT-007",
+   "severity": "info",
+   "level": "SHOULD",
+   "message": "One-sentence paragraph.",
+   "suggestion": "Merge it with its neighbour unless it is the roadmap or a list lead-in.",
+   "why": "One-sentence paragraphs are uncommon outside the roadmap.",
+   "author": "both",
+   "section": "Conclusion",
+   "sec_type": "conclusion",
+   "para": 7,
+   "sent": -1,
+   "match": "1 sentences",
+   "snippet": "Future work may test levels between 0 and 50 ms, other games, displays and frame rates, and may collect participant comments to find the causes of the drops.",
+   "src": "conclusion.tex:7",
+   "extra": {
+    "value": 1
+   }
+  }
+ ],
+ "advice_doc": [],
+ "advice_sections": {},
+ "doc_features": {
+  "n_words": 648,
+  "n_sents": 32,
+  "sent_len_mean": 20.25,
+  "sent_len_median": 21.0,
+  "sent_len_sd": 8.4779,
+  "sent_len_cv": 0.4187,
+  "sent_len_p10": 8,
+  "sent_len_p90": 28,
+  "share_long_sents": 0.0312,
+  "share_short_sents": 0.1562,
+  "word_len_mean": 4.5467,
+  "long_word_share": 0.1975,
+  "mattr": 0.6679,
+  "function_word_share": 0.3873,
+  "nominalization_rate": 15.4321,
+  "pos_noun": 30.7808,
+  "pos_verb": 8.2583,
+  "pos_adj": 6.1562,
+  "pos_adv": 1.8018,
+  "pos_pron": 0.6006,
+  "pos_adp": 15.1652,
+  "pos_det": 9.1592,
+  "pos_aux": 3.7538,
+  "pos_cconj": 3.9039,
+  "pos_sconj": 0.9009,
+  "pos_num": 13.6637,
+  "pos_propn": 3.4535,
+  "pos_part": 1.2012,
+  "tag_vbd_share": 0.4507,
+  "tag_vbz_vbp_share": 0.1831,
+  "tag_md_rate": 13.8889,
+  "tag_vbg_rate": 3.0864,
+  "tag_jjr_jjs_rate": 16.9753,
+  "passive_share": 0.125,
+  "subord_per_sent": 0.5,
+  "relcl_per_sent": 0.0938,
+  "advcl_per_sent": 0.0625,
+  "conj_per_sent": 1.0312,
+  "np_len_mean": 2.1421,
+  "cite_rate": 1.5432,
+  "we_rate": 0.0,
+  "our_rate": 0.0,
+  "i_rate": 0.0,
+  "you_rate": 0.0,
+  "they_rate": 0.0,
+  "it_rate": 0.0,
+  "this_rate": 9.2593,
+  "modal_rate": 13.8889,
+  "negation_rate": 9.2593,
+  "hedge_rate": 16.9753,
+  "booster_rate": 0.0,
+  "attitude_rate": 0.0,
+  "reporting_verb_rate": 30.8642,
+  "hedge_phrase_rate": 3.0864,
+  "booster_phrase_rate": 0.0,
+  "trans_contrast_rate": 6.1728,
+  "trans_addition_rate": 0.0,
+  "trans_consequence_rate": 9.2593,
+  "trans_comparison_rate": 0.0,
+  "trans_summary_rate": 0.0,
+  "trans_sequence_rate": 0.0,
+  "trans_elaboration_rate": 0.0,
+  "trans_example_rate": 0.0,
+  "w_however": 1.5432,
+  "w_thus": 0.0,
+  "w_also": 0.0,
+  "w_therefore": 0.0,
+  "w_overall": 0.0,
+  "w_while": 0.0,
+  "w_whereas": 0.0,
+  "w_although": 0.0,
+  "w_since": 0.0,
+  "w_so": 9.2593,
+  "w_but": 4.6296,
+  "w_and": 35.4938,
+  "w_which": 3.0864,
+  "w_that": 9.2593,
+  "w_the": 47.8395,
+  "w_a": 15.4321,
+  "w_of": 24.6914,
+  "w_to": 24.6914,
+  "w_in": 9.2593,
+  "w_for": 21.6049,
+  "w_with": 6.1728,
+  "w_as": 1.5432,
+  "w_by": 3.0864,
+  "w_on": 9.2593,
+  "w_from": 21.6049,
+  "w_at": 12.3457,
+  "w_be": 3.0864,
+  "w_is": 4.6296,
+  "w_are": 0.0,
+  "w_was": 3.0864,
+  "w_were": 12.3457,
+  "w_has": 3.0864,
+  "w_have": 0.0,
+  "w_had": 0.0,
+  "w_can": 0.0,
+  "w_may": 12.3457,
+  "w_would": 0.0,
+  "w_could": 0.0,
+  "w_should": 1.5432,
+  "w_will": 0.0,
+  "w_such": 0.0,
+  "w_each": 7.716,
+  "w_both": 0.0,
+  "w_all": 4.6296,
+  "w_more": 1.5432,
+  "w_most": 0.0,
+  "w_only": 0.0,
+  "w_not": 6.1728,
+  "w_than": 1.5432,
+  "w_then": 0.0,
+  "w_there": 0.0,
+  "w_these": 0.0,
+  "w_those": 0.0,
+  "w_very": 0.0,
+  "w_much": 0.0,
+  "w_many": 0.0,
+  "w_some": 0.0,
+  "w_any": 0.0,
+  "w_other": 4.6296,
+  "w_over": 0.0,
+  "w_under": 1.5432,
+  "w_between": 6.1728,
+  "w_about": 0.0,
+  "w_into": 0.0,
+  "w_up": 0.0,
+  "w_out": 0.0,
+  "w_one": 6.1728,
+  "w_same": 0.0,
+  "w_different": 1.5432,
+  "open_det_the": 0.3438,
+  "open_det_this": 0.0938,
+  "open_pron_our": 0.0,
+  "open_pron_we": 0.0,
+  "open_prep": 0.0,
+  "open_sub": 0.0,
+  "open_transition": 0.0,
+  "open_expletive": 0.0,
+  "open_pron_it": 0.0,
+  "open_noun_subject": 0.0,
+  "open_participle": 0.0625,
+  "open_word_comma": 0.0,
+  "open_other": 0.5625,
+  "raw_comma": 61.7284,
+  "raw_semicolon": 0.0,
+  "raw_colon": 6.1728,
+  "raw_paren": 7.716,
+  "raw_bracket_cite": 6.1728,
+  "raw_emdash": 0.0,
+  "raw_endash_spaced": 0.0,
+  "raw_endash_range": 0.0,
+  "raw_hyphen_range": 0.0,
+  "raw_spaced_hyphen_dash": 0.0,
+  "raw_hyphenated_words": 12.3457,
+  "raw_question": 0.0,
+  "raw_exclaim": 0.0,
+  "raw_quote_dbl": 0.0,
+  "raw_quote_sgl": 0.0,
+  "raw_slash": 3.0864,
+  "raw_ellipsis": 0.0,
+  "raw_possessive": 0.0,
+  "raw_contraction": 0.0,
+  "raw_percent_sign": 13.8889,
+  "raw_percent_word": 0.0,
+  "raw_ampersand": 0.0,
+  "raw_eg": 0.0,
+  "raw_eg_comma": 0.0,
+  "raw_ie": 0.0,
+  "raw_ie_comma": 0.0,
+  "raw_etc": 0.0,
+  "raw_et_al": 0.0,
+  "raw_vs": 0.0,
+  "raw_versus": 0.0,
+  "raw_via": 0.0,
+  "raw_fig_abbrev": 0.0,
+  "raw_figure_full": 0.0,
+  "raw_table_ref": 0.0,
+  "raw_section_ref": 0.0,
+  "raw_section_ref_lower": 0.0,
+  "raw_oxford_yes": 0.0,
+  "raw_oxford_no": 1.5432,
+  "raw_number_digit": 125.0,
+  "raw_decimal": 38.5802,
+  "raw_small_num_word": 13.8889,
+  "raw_small_num_digit": 9.2593,
+  "raw_unit_spaced": 46.2963,
+  "raw_unit_attached": 0.0,
+  "raw_ms_abbrev": 38.5802,
+  "raw_milliseconds_word": 0.0,
+  "raw_fps_lower": 0.0,
+  "raw_fps_slash": 3.0864,
+  "raw_FPS_upper": 0.0,
+  "raw_hz": 3.0864,
+  "raw_acronym_def": 0.0,
+  "raw_acronym": 12.3457,
+  "raw_emoji": 0.0,
+  "raw_bold_inline": 0.0,
+  "raw_curly_quotes": 0.0,
+  "raw_llm_tells": 0.0,
+  "raw_llm_lexical": 0.0,
+  "raw_llm_phrase": 0.0,
+  "raw_llm_structure": 0.0,
+  "raw_llm_transition": 0.0,
+  "raw_roadmap": 0.0,
+  "raw_contrib": 0.0,
+  "raw_rq": 0.0,
+  "raw_this_paper": 3.0864,
+  "raw_we_present": 0.0,
+  "raw_in_summary": 0.0,
+  "raw_not_only": 0.0,
+  "raw_such_as": 0.0,
+  "raw_for_example": 0.0,
+  "raw_for_instance": 0.0,
+  "raw_in_order_to": 0.0,
+  "raw_due_to": 0.0,
+  "raw_based_on": 0.0,
+  "raw_there_is": 0.0,
+  "raw_it_is_adj": 0.0,
+  "raw_participants": 12.3457,
+  "raw_players": 6.1728,
+  "raw_users": 0.0,
+  "eg_comma_share": NaN,
+  "ie_comma_share": NaN,
+  "oxford_share": 0.0,
+  "percent_sign_share": 1.0,
+  "fig_abbrev_share": NaN,
+  "unit_spaced_share": 1.0,
+  "small_num_word_share": 0.6,
+  "para_len_mean": 81.0,
+  "para_len_sd": 29.3471,
+  "para_sents_mean": 4.0,
+  "one_sent_para_share": 0.125,
+  "para_first_sent_len": 20.75,
+  "syllables_per_word": 1.4938,
+  "flesch": 59.9035,
+  "fk_grade": 9.9347
+ },
+ "lexical": {
+  "overused": [
+   {
+    "term": "one",
+    "rate": 7.05,
+    "rate_author": 1.2446,
+    "rate_neg": 1.9398,
+    "profile": "tokey",
+    "score": 1.691
+   },
+   {
+    "term": "every",
+    "rate": 7.05,
+    "rate_author": 0.1949,
+    "rate_neg": 0.5113,
+    "profile": "tokey",
+    "score": 1.556
+   },
+   {
+    "term": "between",
+    "rate": 7.05,
+    "rate_author": 1.642,
+    "rate_neg": 1.8944,
+    "profile": "claypool",
+    "score": 1.455
+   }
+  ],
+  "missing": []
+ },
+ "actions": [
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'one' at 7.05/1k words; the authors 1.2446/1k, other texts 1.9398/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'every' at 7.05/1k words; the authors 0.1949/1k, other texts 0.5113/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'between' at 7.05/1k words; the authors 1.642/1k, other texts 1.8944/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 7,
+   "kind": "rule",
+   "rule": "STRUCT-007",
+   "level": "SHOULD",
+   "count": 1,
+   "where": "conclusion.tex:7 '1 sentences'",
+   "what": "One-sentence paragraph.",
+   "how": "Merge it with its neighbour unless it is the roadmap or a list lead-in.",
+   "why": "One-sentence paragraphs are uncommon outside the roadmap."
+  }
+ ],
+ "paragraphs": [
+  {
+   "i": 0,
+   "heading": "Discussion",
+   "sec_type": "discussion",
+   "src": [
+    "discussion.tex",
+    3
+   ],
+   "sents": [
+    "Added input latency lowered QoE, score and accuracy in this target-selection game.",
+    "QoE fell from 4.4 at 0 ms to 2.5 at 200 ms, which is 42% lower.",
+    "Score fell from 446.7 to 283.0 points (37% lower), and accuracy fell from 78.6% to 68.7%, a drop of 9.9 percentage points.",
+    "The paired t-tests of 0 ms against each level were all significant after a Bonferroni correction for 4 comparisons, including 50 ms for every measure.",
+    "The 0 ms level still carried the 27.8 ms base latency of the testbed, so players at that level did not play with zero delay."
+   ]
+  },
+  {
+   "i": 1,
+   "heading": "Discussion",
+   "sec_type": "discussion",
+   "src": [
+    "discussion.tex",
+    5
+   ],
+   "sents": [
+    "The linear fits through the five means describe the trends well, with MATH for QoE, 0.99 for score and 0.97 for accuracy.",
+    "The steps between levels were not equal, however.",
+    "Score dropped 46.9 points from 0 to 50 ms but 28.9 points from 150 to 200 ms.",
+    "This suggests that the step from 0 to 50 ms cost players more score than the step from 150 to 200 ms, and a straight line may hide that difference.",
+    "Prior work on target selection under latency may explain the pattern",
+    "[CITE: prior work on latency and target-selection performance].",
+    "The cause in this game is unknown",
+    "[FACT: cause of the larger early drop in score]."
+   ]
+  },
+  {
+   "i": 2,
+   "heading": "Discussion",
+   "sec_type": "discussion",
+   "src": [
+    "discussion.tex",
+    7
+   ],
+   "sents": [
+    "The results suggest that players of this game may be affected by even small amounts of added latency.",
+    "The smallest level tested, 50 ms, already differed from 0 ms on every measure, and levels between 0 and 50 ms were not tested.",
+    "Developers of target-selection games should treat 50 ms of added latency as a measurable cost to QoE, score and accuracy."
+   ]
+  },
+  {
+   "i": 3,
+   "heading": "Limitations",
+   "sec_type": "limitations",
+   "src": [
+    "limitations.tex",
+    3
+   ],
+   "sents": [
+    "This study has limits that bound the results.",
+    "The 25 participants were students recruited by email, so the results may not hold for other players [FACT: participant age, gender and gaming experience].",
+    "One participant quit after 6 of 15 rounds and was excluded, and 2 rounds with no clicks were removed, which left 373 rounds.",
+    "Each participant played 3 rounds per level, and each round lasted 30 s, so longer sessions may give different QoE ratings."
+   ]
+  },
+  {
+   "i": 4,
+   "heading": "Limitations",
+   "sec_type": "limitations",
+   "src": [
+    "limitations.tex",
+    5
+   ],
+   "sents": [
+    "The study used one game, one monitor at 144 Hz and a frame rate of 144 f/s.",
+    "The results may differ for other games, displays and frame rates.",
+    "Five latency levels were tested, from 0 to 200 ms in steps of 50 ms, so the shape of the curve between levels is unknown and the linear fits rest on five means.",
+    "Measured latency matched each level within 0.7% after the 27.8 ms base, but that base was present at every level.",
+    "The study has no participant comments, so the reasons for the lower ratings remain unknown [FACT: participant comments on latency]."
+   ]
+  },
+  {
+   "i": 5,
+   "heading": "Conclusion",
+   "sec_type": "conclusion",
+   "src": [
+    "conclusion.tex",
+    3
+   ],
+   "sents": [
+    "This paper studied how added input latency of 0, 50, 100, 150 and 200 ms affects QoE, score and accuracy in a short 2D target-selection game.",
+    "A total of 25 participants played 373 rounds on a 144 Hz monitor at 144 f/s, with 3 rounds per level in a random order."
+   ]
+  },
+  {
+   "i": 6,
+   "heading": "Conclusion",
+   "sec_type": "conclusion",
+   "src": [
+    "conclusion.tex",
+    5
+   ],
+   "sents": [
+    "QoE fell from 4.4 at 0 ms to 2.5 at 200 ms (42% lower), score fell from 446.7 to 283.0 points (37% lower), and accuracy fell from 78.6% to 68.7% (9.9 percentage points lower).",
+    "One-way within-subjects ANOVAs were significant for all three measures ( MATH ).",
+    "Paired t-tests of 0 ms against each level were all significant after a Bonferroni correction for 4 comparisons, including 50 ms for every measure.",
+    "Linear fits through the five means gave MATH for QoE, 0.99 for score and 0.97 for accuracy, but score dropped 46.9 points from 0 to 50 ms and 28.9 points from 150 to 200 ms, so the early cost appears to be larger."
+   ]
+  },
+  {
+   "i": 7,
+   "heading": "Conclusion",
+   "sec_type": "conclusion",
+   "src": [
+    "conclusion.tex",
+    7
+   ],
+   "sents": [
+    "Future work may test levels between 0 and 50 ms, other games, displays and frame rates, and may collect participant comments to find the causes of the drops."
+   ]
+  }
+ ]
+}

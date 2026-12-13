@@ -188,7 +188,10 @@ def check_sections(files, findings) -> None:
             nxt = parts[i + 1] if i + 1 < len(parts) else ""
             words = len(re.findall(r"[A-Za-z]{2,}", body_text(nxt)))
             heads.append(name.lower())
-            if words < 20 and not re.match(r"\s*\\subsection", nxt):
+            depth = parts[i].count("sub")
+            nxt_head = parts[i + 2] if i + 2 < len(parts) else ""
+            opens_deeper = bool(nxt_head) and nxt_head.count("sub") > depth  # its text sits in its subsections
+            if words < 20 and not opens_deeper:
                 findings.append(("warning", "sections", path.name, f"section '{name}' has almost no text ({words} words)"))
     for h in {h for h in heads if heads.count(h) > 1}:
         findings.append(("error", "sections", "-", f"duplicate heading '{h}'"))

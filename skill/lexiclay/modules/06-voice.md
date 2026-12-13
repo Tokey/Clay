@@ -121,7 +121,7 @@ Measured signal: past-tense verb share (tag_vbd_share) is 0.174 [0.095-0.223] fo
 | Related work | Student: past ("found", "showed", "studied", "examined"); Advisor: present ("investigate ... and find that") | "Klein et al. [Klein et al. 2023] studied variable frame timing" (i3d26 P7); "Ou et al. [17] investigate frame rate variation on perceptual experience and find that" (chi23 P10) |
 | Methodology: system | present for what the game is and does | "Players earn 10 points per hit and 100 points per kill but lose 100 points per death." (fps500 P32) |
 | Methodology: procedure | past, usually passive | "The user study procedure was approved by the university's institutional review board." (fps500 P43) |
-| Analysis | present for what a figure shows; past for what participants did | "Figure 6 shows the scores for all users averaged across all rounds with 95% confidence intervals." (fps500 P50) |
+| Analysis | present for what the results show, with or without a figure ("QoE drops from 4.4 at 0 ms to 2.5 at 200 ms"); past only for what participants did and for the procedure | "Figure 6 shows the scores for all users averaged across all rounds with 95% confidence intervals." (fps500 P50) |
 | Discussion | present: "This suggests", "In other words," | "These findings suggest that" |
 | Limitations | present with modals | "A limitation of our study is that there are additional elements that could be varied." (i3d26 P60) |
 | Conclusion | present for results ("The results show"); past for the numeric recap ("A total of 31 participants played 32 rounds ...") | spikes26 P63 |
@@ -129,7 +129,7 @@ Measured signal: past-tense verb share (tag_vbd_share) is 0.174 [0.095-0.223] fo
 
 Rules:
 1. Never write `we will`, and avoid "will" at all: "will" is on both authors' anti lists. Use "could" for future work.
-2. Do not switch tense inside a paragraph unless the clause type changes (what was done versus what the figure shows).
+2. Do not switch tense inside a paragraph unless the clause type changes (what was done versus what the figure shows). In a Results paragraph the sentences about the data are present ("Selection time rises with delay") and the sentences about what participants did are past ("Participants aimed less often"); that is a change of clause type, not a switch. A Results passage with no figure keeps the same tenses and opens each paragraph with the measure as subject.
 3. Student's recap of the study in the Conclusion is past tense; the claim sentence after it is present.
 
 ### 2.5 Modals, hedges, boosters, negation
@@ -235,8 +235,8 @@ Advisor paragraph openers differ in one way: they define a concept before using 
 | Although | 0.147 [0-1.19] | 0 [0-0.58] | 0.172 | rare |
 | Since | 0.147 [0-0.761] | 1.04 [0.29-2.07] | 0.516 | advisor's reason word; student uses "as" or "because" (inferred) |
 | So | 0.743 | 0.774 | 0.459 | within clauses ("so that") |
-| Which | 1.57 [0.51-2.85] | 1.21 [0.36-2.61] | 3.36 | low; prefer "that" or a new sentence |
-| That | 7.4 [4.54-10.1] | 6.3 [3.81-8.82] | 8.6 | normal |
+| Which | 1.57 [0.51-2.85] | 1.21 [0.36-2.61] | 3.36 | low; prefer a new sentence (not "that", which has its own cap: Section 7.6) |
+| That | 7.4 [4.54-10.1] | 6.3 [3.81-8.82] | 8.6 | keep at or under 10 per 1k; "that the" is rare (Section 7.6) |
 | Such | 0.949 | 1.4 | 1.79 | "such as" |
 | Each | 5.0 [3.14-6.49] | 3.1 [1.4-5.03] | 2.51 | student signature; see 7.2 |
 | Both | 2.14 [1.62-3.77] | 1.53 | 1.22 | student signature |
@@ -442,6 +442,33 @@ MATTR is 0.69 student and 0.67 advisor. Repeat the key term instead of varying i
 
 The corpus shows near-zero use of: very (student 0.41 per 1k, advisor 0), therefore (0), `not only ... but also` (0), etc. (0), exclamation marks, contractions, rhetorical questions, "you". Treat these as banned for drafting. For the full list of AI-sounding words (delve, leverage, utilize, robust, comprehensive, pivotal, crucial, showcase, landscape, foster, underscore, notably, seamless) see module 10, and replace with: use, strong or specific, full, important or the measured effect, show, field or area, support, highlights or shows, and the plain claim. (The replacement choices are inferred; the corpus rate for each of these words is not in the bundle.)
 
+### 7.6 Function-word budget
+
+ClayValuator compares the rate of common words and word pairs per 1,000 words with the authors' rates. In the module tests, rewrites that
+followed every other rule still scored low because a few function words ran at 3 to 10 times the authors' rate. Keep each one near the
+authors' rate (per 1k words; the authors' rate, then the LLM-draft rate in parentheses):
+
+| Item | Authors | Cap | How to cut it |
+|---|---|---|---|
+| that | 7.2 (9.5) | 10 | Drop it after "show", "find", "suggest" when the clause reads without it; split long "that" clauses into a second sentence |
+| that the | 0.7 (1.6) | 2 | Name the subject directly: "results show QoE drops", "This suggests players notice" |
+| which | 1.4 (3.7) | 3 | A new sentence, or a participle ("..., giving ...") |
+| and the | 2.0 (2.4) | 4 | List with commas, or start a new sentence |
+| it | 2.0 (3.7) | 3 | Repeat the noun (Section 7.4) |
+| between | 1.6 (1.9) | 3 | "from a to b", "a vs. b", "the difference in X" |
+| we, our, us | 4-5 in total | 6 | The study, the game, the participants or the results as subject (Section 2.3) |
+| Contrast class: but, however, while, whereas, yet, in contrast | 7.8 (5.4) | 10 | The authors contrast more than other writers, but a Discussion built on "X, but Y" in every sentence goes over; state the second point as its own sentence |
+
+Count these in each paragraph you write. In a Discussion paragraph, where claims pile up, "that" is the one most often over the cap.
+
+Short texts. For a passage under 400 words a per-1k rate is noisy (one "it" in 330 words is 3 per 1k). Turn each cap into a count for the
+passage: cap x words / 1000, rounded down, at least 1 (in 330 words: "that" at most 3, "we/our/us" at most 1, "which" and "it" at most 1). Any other word that a draft repeats
+more than 3 times in 400 words and that is not a term of the study (players, latency, QoE) counts as overused too ("one", "how", "also").
+
+Measure, do not estimate. Sentence length, the short-sentence share and these rates are hard to count by eye; module tests showed drafts
+that "followed" the targets at a mean of 15 words per sentence (target 18-25). Score each draft with ClayValuator's dev model (module 11,
+Section 2) and read its doc_features and lexical lists, or count with a few lines of Python, before calling a passage done.
+
 ## 8. Phrasing results, comparisons and hedged claims
 
 Statistics belong to module 03; verbatim stock phrases to module 07; figure and caption design to module 04. This section fixes the sentence forms.
@@ -512,7 +539,7 @@ Hedge forms found in the papers, by strength:
 | Further work | warrants | "suggests a meaningful improvement in player experience that warrants further investigation with a larger sample size." (fps500 P55) |
 
 Rules:
-1. Every inference sentence carries one hedge (suggests, may, likely, or about). Every pure observation sentence carries none.
+1. Every inference sentence carries one hedge (suggests, may, likely, or about). Every pure observation sentence carries none. Keep modals (could, may, might, would) near the authors' rate, about 5 per 1k words; in a Discussion, prefer "suggests" or "indicates" with a plain present verb over a modal, and state the observation sentences plainly. A Discussion where most sentences carry may or could reads as an LLM draft (ClayValuator flags the modal rate).
 2. Do not stack hedges (`may possibly suggest` is not in the corpus). One hedge per clause.
 3. Hedge in limitations with may or could plus a consequence: "As a result, our findings may not apply to other navigation-based games with more diverse movement, like fighting games, rhythm games..." (spikes26 P61); "Results from the aiming-centric task may not generalize to other genres" (i3d26 P62).
 4. Concede, then bound: "A limitation of our study is that there are additional elements that could be varied." (i3d26 P60); "Nor are the frametime spikes and magnitudes necessarily representative of those encountered" (i3d26 P62, which ends with in the wild in quotation marks). Starters: `A limitation of our study is that ...`, `Another limitation is ...`, `Finally, we collected only ...`, `Our study is designed to achieve consistent, fixed frame rates in order to ...` (fps500 P86).

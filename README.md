@@ -12,7 +12,7 @@ It has two parts.
 
 The goal is a paper that reads like the authors wrote it, as judged by the authors and by a sealed version of the evaluator. The target is a calibrated similarity of at least 95%.
 
-> **Status: work in progress, about 66% done.** The [project log](docs/PROJECT_LOG.md) records every step, number and decision in order.
+> **Status: work in progress, about 76% done.** The [project log](docs/PROJECT_LOG.md) records every step, number and decision in order.
 
 | Part | Weight | Done | State |
 |---|---|---|---|
@@ -20,10 +20,10 @@ The goal is a paper that reads like the authors wrote it, as judged by the autho
 | Research | 5% | 85% | 4 reports. R2-R4 still need their decision and reference sections. |
 | Corpus deep-read | 10% | 95% | 27 of 28 papers dissected (see below) |
 | Evaluator (ClayValuator) | 20% | 80% | Dev and sealed models trained on 55 LLM drafts and validated; advice calibrated; 118 rules built and validated. Still missing: validation plots. |
-| Skill (LexiClay) | 25% | 80% | All ten modules, the router, exemplars, phrasebank, plotting helper, rules, templates (plan, results schema, CHI PLAY) and the check and build scripts are done. Still missing: contrastive example pairs, and revisions after the module tests. |
-| Module tests | 8% | 0% | Per-module tests plus one end-to-end test, after the modules |
+| Skill (LexiClay) | 25% | 88% | All ten modules, the router, exemplars, phrasebank, plotting helper, rules, templates (plan, results schema, CHI PLAY) and the check and build scripts are done, and revised after the module tests. Still missing: contrastive example pairs. |
+| Module tests | 8% | 100% | T01, T03-T06, T08-T10 run and graded; every test meets its bar (see [Module tests](#9-module-tests-tests)) |
 | End-to-end test paper | 15% | 8% | Fact sheet only. Kept private until the study is published. |
-| Docs and GitHub | 7% | 66% | This README and the project log |
+| Docs and GitHub | 7% | 70% | This README, the project log and `tests/README.md` |
 
 ## Contents
 
@@ -39,6 +39,7 @@ The goal is a paper that reads like the authors wrote it, as judged by the autho
 | `research/` | Four research reports written before any building: R1 evaluator methods, R2 LLM tells and feedback, R3 paper-writer architecture, R4 figures and Claypool's own rules plus the venue template |
 | `scripts/` | Corpus download and build, parsing, digests, briefs for LLM negatives, rule building, embedding, input bundles for the module writers (`make_module_inputs.py`), quote verification (`verify_quotes.py`) |
 | `validation/` | Results (metrics, per-document and per-chunk scores, calibration, rule validation, self-tests) and the plan for LLM negatives, with the briefs |
+| `tests/` | LexiClay module tests: bundle builder, inputs (a synthetic dataset, a facts sheet, a .bib), agent outputs and graders (see [`tests/README.md`](tests/README.md)) |
 | `workflows/` | The multi-agent workflow scripts used to research, dissect papers, generate negatives and write modules (see [`workflows/README.md`](workflows/README.md)) |
 | `docs/PROJECT_LOG.md` | Chronological log of everything done, with numbers and decisions |
 
@@ -200,7 +201,7 @@ What these numbers mean:
   - the existing parts were kept unchanged;
   - every Contents entry has a heading;
   - no em dashes, and nothing from outside the bundle;
-  - every quote of at least 5 words was searched for in the papers' text (`scripts/verify_quotes.py`). 99%, 91%, 81% and 79% were found in modules 01, 08, 03 and 04. The rest are fragments, templates or analyst notes; one misattributed quote was fixed.
+  - every quote of at least 5 words was searched for in the papers' text (`scripts/verify_quotes.py`). On 2026-12-13, 97%, 86%, 70%, 69% and 61% were found in modules 01, 08, 03, 06 and 04 (the counts given here before, 99/91/81/79%, were out of date). The rest are fragments, slot templates, analyst notes and constructed examples; one misattributed quote was fixed.
 - **`templates/chiplay/`:** the CHI PLAY `acmart` template (anonymous review copy), one file per section with its moves as comments. It builds with Tectonic and packs into an Overleaf zip.
 - **Cost:** the nine writers used about 835k tokens in total (131k, 213k, 199k, 182k and 110k per run). The earlier run used 1.24M tokens without finishing a module.
 - **LexiClay size:** 15,649 lines across modules, rules, templates and scripts.
@@ -211,7 +212,7 @@ What these numbers mean:
   - "generic": write it as you normally would;
   - "imitation": with writing samples of the target author.
 - **Models:** three (Opus, Sonnet, Haiku), split into dev and sealed sets. Drafts inherit their source work's family, so they are cross-validated with it.
-- **Plan:** 55 drafts (`validation/briefs/plan.json`); 7 are written so far.
+- **Plan:** 55 drafts (`validation/briefs/plan.json`), all written by 2026-12-04: 38 in the dev set, 17 in the sealed set.
 - **Not committed:** the drafts themselves (see below).
 
 ### 8. Cost control for agents (2026-12-04)
@@ -230,6 +231,32 @@ A run of five module-writing agents used about 1.24M tokens and hit the 5-hour u
 4. User settings: `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` and `CLAUDE_CODE_SUBAGENT_EFFORT=medium` are the defaults for any subagent that does not name its own.
 
 **Result:** the first writer under these rules, the module 05 pilot, finished all 14 missing sections in 6.4 minutes with about 131k tokens. The earlier run spent 1.24M tokens and finished nothing. The bundles are built by `scripts/make_module_inputs.py`.
+
+### 9. Module tests (`tests/`)
+
+Each test gives one fresh agent (Sonnet, medium effort) a single bundle of at most 90 KB: the router, the module under test and the test
+inputs. Grading happens outside the agent, by script, by ClayValuator or by a separate grading agent. Every bar was set before its run.
+
+| Test | Module | What was checked | Result |
+|---|---|---|---|
+| T01 | 01 study design | Framing of a published lab study (MMSys 2023) from its facts alone, graded against the paper (9 elements, 1-5) | Mean 4.0, then 4.4 after fixes; 6 of 9 elements at 5 |
+| T03 | 03 analysis | Synthetic dataset to analysis script, `results.json` and a Results section; independent recompute | Reproducible, schema-valid, 0 `check_paper` errors; every statistic matches the recompute (182-228 numbers) |
+| T04 | 04 figures | Three figures with `clayplot`, inspected as rendered PNGs | Student look throughout; found the R² rounding bug |
+| T05 | 05 structure | `plan.yaml` from the same facts | Every section inside the student 10th-90th band; 4,600 words, 9 figures, 3 tables |
+| T06 | 06 voice | Restyle 4 generic LLM passages; ClayValuator, dev and sealed | Module 06 alone: 0-1 of 4 passages in the genuine band on the sealed model. With exemplars and the module 11 loop (T06c): 3 of 4, mean sealed blend 0.22 to 0.61, no rule errors |
+| T08 | 08 related work | Related Work from 12 real `.bib` entries with abstracts | Citations clean; sealed blend 0.97 (83rd percentile) |
+| T09 | 09 LaTeX | Template build and anonymity, inline | Builds in 12 s; planted author hidden in the PDF and caught in the source |
+| T10 | 10 avoid tells | Discussion, Limitations, Conclusion | No avoid-tells rule fires; sealed blend 0.96 (83rd percentile) |
+
+**What the tests changed in the skill:**
+
+- module 03: no invented causes for exclusions or patterns; logged latency minus the base; one test package per measure; formats for η²p, minus signs, alpha and tables;
+- module 06: function-word budget, contrast-word cap, short-text counts, measure-don't-estimate rule, tense of Results without figures;
+- modules 01, 04, 05, 08 and 11: plus the router's note on restyling existing text (exemplars first, then the dev-model loop);
+- scripts: a false "section has no text" warning in `check_paper.py`, and `clayplot.fit_line` printing R² = 0.998 as 1.00.
+
+**Not covered:** the module tests do not test whole papers. The end-to-end test does. The voice result holds for one of the two
+authors at a time: a restyled Discussion about an advisor-lab study (T06 p4) reached the advisor band but not the student's.
 
 ## Using the evaluator
 
@@ -265,7 +292,7 @@ The quoted excerpts in `skill/` and `analysis/` come from the authors' published
 
 ## Next steps
 
-1. Run the module tests (T01-T10, Sonnet) and fix what they find.
-2. Generate the 48 remaining LLM drafts. Retrain the dev model, then train the sealed model.
-3. Run the end-to-end test (Opus).
-4. Revise the skill until its output reaches the target on the sealed model. Then add validation plots: ROC by negative class, score distributions by group, reliability, and score against text length.
+1. Run the end-to-end test (Opus): rebuild a held-out paper with the whole skill and score it on the sealed model.
+2. Revise the skill until its output reaches the target on the sealed model (blend at least 0.95, each author at least 0.90).
+3. Add validation plots: ROC by negative class, score distributions by group, reliability, and score against text length.
+4. Add contrastive example pairs to `exemplars/`, and finish the decision and reference sections of research reports R2-R4.

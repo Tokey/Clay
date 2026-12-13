@@ -31,3 +31,21 @@ analysis/module_inputs/
 
 # Local tools (Tectonic binary)
 tools/
+HANDOFF.md
+
+# Module tests: derived bundles (rebuild with tests/make_bundle.py), and T06, whose passages come from the
+# gitignored LLM drafts (its scores are in docs/PROJECT_LOG.md)
+tests/*/input/bundle.md
+tests/T06/input/
+tests/T06/out/
+tests/T06/out2/
+tests/T06/before/
+tests/T06/after/
+tests/T06/after2/
+tests/T06/out3/
+tests/T06/after3/
+tests/T06b/
+tests/T06c_A/
+tests/T06c_B/
+tests/T06c_score/
+tests/sealed/T06_*

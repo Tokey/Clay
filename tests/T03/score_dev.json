@@ -1,0 +1,885 @@
+{
+ "source": "../tests/T03/out/sections/results.tex",
+ "model": "dev",
+ "n_words": 1083,
+ "n_paragraphs": 9,
+ "rules_file": "H:\\Project Clay\\skill\\lexiclay\\rules\\rules.yaml",
+ "copy_guard": {
+  "max_containment": 0.0028,
+  "top_docs": [
+   [
+    "C-Conf-2014_cloud-games",
+    0.0028
+   ],
+   [
+    "C-Jour-2020_delay-motion-tomm",
+    0.0019
+   ],
+   [
+    "C-Conf-2024_game-load-fdg-24",
+    0.0009
+   ],
+   [
+    "C-Conf-2015_4g-lte",
+    0.0009
+   ],
+   [
+    "C-Jour-2015_4g-lte-journal",
+    0.0009
+   ]
+  ],
+  "dropped": [
+   {
+    "para": 2,
+    "sent": 1,
+    "cover": 0.54,
+    "text": "QoE is the rating on a scale from 1 (bad) to 5 (excellent)."
+   },
+   {
+    "para": 2,
+    "sent": 4,
+    "cover": 0.64,
+    "text": "Graphs show means with 95% confidence intervals across the 25 participants."
+   },
+   {
+    "para": 3,
+    "sent": 1,
+    "cover": 0.77,
+    "text": "The x-axis is the added latency in ms, and the y-axis is the QoE rating on the 1\u20135 scale."
+   }
+  ],
+  "status": "ok"
+ },
+ "scores": {
+  "tokey": {
+   "score": 0.9500493897618472,
+   "interval": [
+    0.9171926315546673,
+    0.9829061479690271
+   ],
+   "percentile": 33.3
+  },
+  "claypool": {
+   "score": 0.46568904115746695,
+   "interval": [
+    0.04439392605106994,
+    0.886984156263864
+   ],
+   "percentile": 10.0
+  },
+  "claypool_first": {
+   "score": 0.34906302205087114,
+   "interval": [
+    0.02599576553845566,
+    0.6721302785632867
+   ],
+   "percentile": 5.6
+  },
+  "blend": {
+   "score": 0.7563052503200951,
+   "interval": [
+    0.5680731493532284,
+    0.9445373512869619
+   ],
+   "percentile": 16.7
+  }
+ },
+ "inconclusive": true,
+ "target": {
+  "blend_ge_95": false,
+  "tokey_ge_90": true,
+  "claypool_ge_90": false,
+  "inside_genuine_band": false,
+  "copy_guard_ok": true,
+  "met": false
+ },
+ "chunks": [
+  {
+   "chunk": 0,
+   "n_words": 512,
+   "sections": [
+    "Testbed Check",
+    "Participants and Data Cleaning",
+    "Analysis Method",
+    "Quality of Experience"
+   ],
+   "sec_types": [
+    "results"
+   ],
+   "first": "The game ran at 144 f/s (6.9 ms frame time) on a 144 Hz monitor.",
+   "blend": 0.5680731493532284,
+   "paras": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "tokey": 0.9171926315546673,
+   "claypool": 0.04439392605106994,
+   "claypool_first": 0.02599576553845566,
+   "components": {
+    "tokey": {
+     "delta": 0.212,
+     "fw": 0.142,
+     "char": 0.455,
+     "dvma": 0.452,
+     "pos": 0.595,
+     "typ": 0.749,
+     "gi": 0.81,
+     "clf": 0.549,
+     "clfdv": 0.555
+    },
+    "claypool": {
+     "delta": 0.003,
+     "fw": -0.045,
+     "char": 0.425,
+     "dvma": 0.424,
+     "pos": 0.576,
+     "typ": 0.761,
+     "gi": 0.32,
+     "clf": 0.2,
+     "clfdv": 0.192
+    }
+   },
+   "pulls": [
+    {
+     "feature": "raw_percent_word",
+     "name": "'percent' spelled out per 1k words",
+     "z": 4.02,
+     "advice": "Use the % sign with numbers ('25%')."
+    }
+   ]
+  },
+  {
+   "chunk": 1,
+   "n_words": 527,
+   "sections": [
+    "Quality of Experience",
+    "Performance",
+    "Significance of the Contrasts",
+    "Trend Fits",
+    "Summary"
+   ],
+   "sec_types": [
+    "conclusion",
+    "results"
+   ],
+   "first": "For these participants and levels, each additional 10 ms lowers the mean rating by about 0",
+   "blend": 0.9445373512869619,
+   "paras": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "tokey": 0.9829061479690271,
+   "claypool": 0.886984156263864,
+   "claypool_first": 0.6721302785632867,
+   "components": {
+    "tokey": {
+     "delta": 0.178,
+     "fw": 0.077,
+     "char": 0.44,
+     "dvma": 0.441,
+     "pos": 0.567,
+     "typ": 0.765,
+     "gi": 0.85,
+     "clf": 0.564,
+     "clfdv": 0.578
+    },
+    "claypool": {
+     "delta": 0.01,
+     "fw": 0.053,
+     "char": 0.44,
+     "dvma": 0.446,
+     "pos": 0.572,
+     "typ": 0.789,
+     "gi": 0.47,
+     "clf": 0.673,
+     "clfdv": 0.713
+    }
+   },
+   "pulls": [
+    {
+     "feature": "open_participle",
+     "name": "sentences starting with a participle (Using/Based on ...)",
+     "z": 3.71,
+     "advice": "Do not open sentences with '-ing/-ed' participle phrases; start with the subject."
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "results": {
+   "tokey": 0.9502455792977713,
+   "claypool": 0.4234192366031951,
+   "claypool_first": 0.26174572875653596,
+   "blend": 0.7395150422199408,
+   "n_words": 982
+  }
+ },
+ "findings": [],
+ "advice_doc": [
+  {
+   "feature": "raw_comma",
+   "name": "commas per 1k words",
+   "value": 77.5623268698061,
+   "z": 7.11,
+   "z_by_profile": {
+    "tokey": 10.44,
+    "claypool": 2.11
+   },
+   "message": "Use fewer commas: split sentences or drop parenthetical clauses.",
+   "detail": "commas per 1k words: 77.56; tokey typical 46.45-58.95 (median 56.97), claypool typical 34.61-62.62 (median 49.20)",
+   "direction": "high",
+   "conflict": false,
+   "section": "document",
+   "band": {
+    "n": 10,
+    "p05": 46.44734595303042,
+    "p50": 56.97356062930856,
+    "p95": 58.94521531617049
+   }
+  }
+ ],
+ "advice_sections": {},
+ "doc_features": {
+  "n_words": 1083,
+  "n_sents": 46,
+  "sent_len_mean": 23.5435,
+  "sent_len_median": 23.0,
+  "sent_len_sd": 9.1763,
+  "sent_len_cv": 0.3898,
+  "sent_len_p10": 13,
+  "sent_len_p90": 37,
+  "share_long_sents": 0.1522,
+  "share_short_sents": 0.0652,
+  "word_len_mean": 4.4088,
+  "long_word_share": 0.1908,
+  "mattr": 0.6391,
+  "function_word_share": 0.4044,
+  "nominalization_rate": 12.0037,
+  "pos_noun": 27.039,
+  "pos_verb": 8.422,
+  "pos_adj": 5.4078,
+  "pos_adv": 2.1277,
+  "pos_pron": 1.8617,
+  "pos_adp": 13.7411,
+  "pos_det": 10.9929,
+  "pos_aux": 3.2801,
+  "pos_cconj": 4.6986,
+  "pos_sconj": 1.2411,
+  "pos_num": 13.2979,
+  "pos_propn": 5.6738,
+  "pos_part": 0.8865,
+  "tag_vbd_share": 0.2121,
+  "tag_vbz_vbp_share": 0.4848,
+  "tag_md_rate": 0.0,
+  "tag_vbg_rate": 2.7701,
+  "tag_jjr_jjs_rate": 6.4635,
+  "passive_share": 0.2174,
+  "subord_per_sent": 0.7609,
+  "relcl_per_sent": 0.1739,
+  "advcl_per_sent": 0.2609,
+  "conj_per_sent": 1.3696,
+  "np_len_mean": 2.1683,
+  "cite_rate": 0.0,
+  "we_rate": 0.0,
+  "our_rate": 0.0,
+  "i_rate": 0.0,
+  "you_rate": 0.0,
+  "they_rate": 2.7701,
+  "it_rate": 2.7701,
+  "this_rate": 6.4635,
+  "modal_rate": 0.0,
+  "negation_rate": 7.3869,
+  "hedge_rate": 8.3102,
+  "booster_rate": 0.9234,
+  "attitude_rate": 0.0,
+  "reporting_verb_rate": 31.3943,
+  "hedge_phrase_rate": 0.9234,
+  "booster_phrase_rate": 0.0,
+  "trans_contrast_rate": 0.9234,
+  "trans_addition_rate": 1.8467,
+  "trans_consequence_rate": 5.5402,
+  "trans_comparison_rate": 0.0,
+  "trans_summary_rate": 0.9234,
+  "trans_sequence_rate": 0.9234,
+  "trans_elaboration_rate": 0.0,
+  "trans_example_rate": 0.0,
+  "w_however": 0.0,
+  "w_thus": 0.0,
+  "w_also": 0.9234,
+  "w_therefore": 0.9234,
+  "w_overall": 0.0,
+  "w_while": 0.0,
+  "w_whereas": 0.0,
+  "w_although": 0.0,
+  "w_since": 0.0,
+  "w_so": 4.6168,
+  "w_but": 0.9234,
+  "w_and": 43.398,
+  "w_which": 3.6934,
+  "w_that": 5.5402,
+  "w_the": 66.482,
+  "w_a": 24.0074,
+  "w_of": 24.0074,
+  "w_to": 10.157,
+  "w_in": 4.6168,
+  "w_for": 19.3906,
+  "w_with": 13.8504,
+  "w_as": 3.6934,
+  "w_by": 7.3869,
+  "w_on": 7.3869,
+  "w_from": 10.157,
+  "w_at": 12.0037,
+  "w_be": 0.0,
+  "w_is": 15.6971,
+  "w_are": 7.3869,
+  "w_was": 5.5402,
+  "w_were": 2.7701,
+  "w_has": 0.9234,
+  "w_have": 1.8467,
+  "w_had": 0.0,
+  "w_can": 0.0,
+  "w_may": 0.0,
+  "w_would": 0.0,
+  "w_could": 0.0,
+  "w_should": 0.0,
+  "w_will": 0.0,
+  "w_such": 0.0,
+  "w_each": 9.2336,
+  "w_both": 0.9234,
+  "w_all": 1.8467,
+  "w_more": 0.0,
+  "w_most": 0.0,
+  "w_only": 1.8467,
+  "w_not": 3.6934,
+  "w_than": 1.8467,
+  "w_then": 0.0,
+  "w_there": 0.0,
+  "w_these": 4.6168,
+  "w_those": 0.0,
+  "w_very": 0.9234,
+  "w_much": 0.0,
+  "w_many": 0.0,
+  "w_some": 0.0,
+  "w_any": 1.8467,
+  "w_other": 1.8467,
+  "w_over": 1.8467,
+  "w_under": 0.0,
+  "w_between": 5.5402,
+  "w_about": 5.5402,
+  "w_into": 0.0,
+  "w_up": 0.9234,
+  "w_out": 0.0,
+  "w_one": 6.4635,
+  "w_same": 0.0,
+  "w_different": 0.0,
+  "open_det_the": 0.2826,
+  "open_det_this": 0.0217,
+  "open_pron_our": 0.0,
+  "open_pron_we": 0.0,
+  "open_prep": 0.1739,
+  "open_sub": 0.0217,
+  "open_transition": 0.0,
+  "open_expletive": 0.0,
+  "open_pron_it": 0.0,
+  "open_noun_subject": 0.0,
+  "open_participle": 0.0652,
+  "open_word_comma": 0.0,
+  "open_other": 0.5,
+  "raw_comma": 77.5623,
+  "raw_semicolon": 0.9234,
+  "raw_colon": 0.9234,
+  "raw_paren": 14.7738,
+  "raw_bracket_cite": 0.0,
+  "raw_emdash": 0.0,
+  "raw_endash_spaced": 0.0,
+  "raw_endash_range": 0.9234,
+  "raw_hyphen_range": 0.0,
+  "raw_spaced_hyphen_dash": 0.0,
+  "raw_hyphenated_words": 18.4672,
+  "raw_question": 0.0,
+  "raw_exclaim": 0.0,
+  "raw_quote_dbl": 0.0,
+  "raw_quote_sgl": 0.0,
+  "raw_slash": 0.9234,
+  "raw_ellipsis": 0.0,
+  "raw_possessive": 3.6934,
+  "raw_contraction": 0.0,
+  "raw_percent_sign": 11.0803,
+  "raw_percent_word": 0.9234,
+  "raw_ampersand": 0.0,
+  "raw_eg": 0.0,
+  "raw_eg_comma": 0.0,
+  "raw_ie": 0.0,
+  "raw_ie_comma": 0.0,
+  "raw_etc": 0.0,
+  "raw_et_al": 0.0,
+  "raw_vs": 0.0,
+  "raw_versus": 0.0,
+  "raw_via": 0.0,
+  "raw_fig_abbrev": 0.0,
+  "raw_figure_full": 0.0,
+  "raw_table_ref": 0.0,
+  "raw_section_ref": 0.0,
+  "raw_section_ref_lower": 0.0,
+  "raw_oxford_yes": 0.0,
+  "raw_oxford_no": 0.0,
+  "raw_number_digit": 117.2669,
+  "raw_decimal": 56.325,
+  "raw_small_num_word": 15.6971,
+  "raw_small_num_digit": 6.4635,
+  "raw_unit_spaced": 36.9344,
+  "raw_unit_attached": 0.0,
+  "raw_ms_abbrev": 35.0877,
+  "raw_milliseconds_word": 0.0,
+  "raw_fps_lower": 0.0,
+  "raw_fps_slash": 0.9234,
+  "raw_FPS_upper": 0.0,
+  "raw_hz": 0.9234,
+  "raw_acronym_def": 0.0,
+  "raw_acronym": 25.8541,
+  "raw_emoji": 0.0,
+  "raw_bold_inline": 0.0,
+  "raw_curly_quotes": 0.0,
+  "raw_llm_tells": 0.0,
+  "raw_llm_lexical": 0.0,
+  "raw_llm_phrase": 0.0,
+  "raw_llm_structure": 0.0,
+  "raw_llm_transition": 0.0,
+  "raw_roadmap": 0.0,
+  "raw_contrib": 0.0,
+  "raw_rq": 0.0,
+  "raw_this_paper": 0.0,
+  "raw_we_present": 0.0,
+  "raw_in_summary": 0.0,
+  "raw_not_only": 0.0,
+  "raw_such_as": 0.0,
+  "raw_for_example": 0.0,
+  "raw_for_instance": 0.0,
+  "raw_in_order_to": 0.0,
+  "raw_due_to": 0.0,
+  "raw_based_on": 0.0,
+  "raw_there_is": 0.0,
+  "raw_it_is_adj": 0.0,
+  "raw_participants": 11.0803,
+  "raw_players": 0.9234,
+  "raw_users": 0.0,
+  "eg_comma_share": NaN,
+  "ie_comma_share": NaN,
+  "oxford_share": NaN,
+  "percent_sign_share": 0.9231,
+  "fig_abbrev_share": NaN,
+  "unit_spaced_share": 1.0,
+  "small_num_word_share": 0.7083,
+  "para_len_mean": 120.3333,
+  "para_len_sd": 31.7455,
+  "para_sents_mean": 5.1111,
+  "one_sent_para_share": 0.0,
+  "para_first_sent_len": 22.3333,
+  "syllables_per_word": 1.5126,
+  "flesch": 54.9742,
+  "fk_grade": 11.4404
+ },
+ "lexical": {
+  "overused": [
+   {
+    "term": "these",
+    "rate": 5.47,
+    "rate_author": 1.5013,
+    "rate_neg": 2.2211,
+    "profile": "claypool",
+    "score": 2.18
+   },
+   {
+    "term": "one",
+    "rate": 7.66,
+    "rate_author": 1.2446,
+    "rate_neg": 1.9398,
+    "profile": "tokey",
+    "score": 1.866
+   },
+   {
+    "term": "every",
+    "rate": 6.56,
+    "rate_author": 0.1949,
+    "rate_neg": 0.5113,
+    "profile": "tokey",
+    "score": 1.445
+   },
+   {
+    "term": "is the",
+    "rate": 5.47,
+    "rate_author": 0.5998,
+    "rate_neg": 1.1725,
+    "profile": "tokey",
+    "score": 1.385
+   },
+   {
+    "term": "between",
+    "rate": 6.56,
+    "rate_author": 1.642,
+    "rate_neg": 1.8944,
+    "profile": "claypool",
+    "score": 1.323
+   },
+   {
+    "term": "and the",
+    "rate": 8.75,
+    "rate_author": 1.9944,
+    "rate_neg": 2.3674,
+    "profile": "tokey",
+    "score": 1.237
+   },
+   {
+    "term": "against",
+    "rate": 4.38,
+    "rate_author": 0.1564,
+    "rate_neg": 0.3002,
+    "profile": "claypool",
+    "score": 1.182
+   },
+   {
+    "term": "end",
+    "rate": 3.28,
+    "rate_author": 0.6646,
+    "rate_neg": 0.9761,
+    "profile": "claypool",
+    "score": 0.941
+   },
+   {
+    "term": "because",
+    "rate": 4.38,
+    "rate_author": 0.2699,
+    "rate_neg": 0.5957,
+    "profile": "tokey",
+    "score": 0.917
+   },
+   {
+    "term": "and it",
+    "rate": 3.28,
+    "rate_author": 0.023,
+    "rate_neg": 0.1256,
+    "profile": "claypool",
+    "score": 0.9
+   }
+  ],
+  "missing": [
+   {
+    "term": "during",
+    "rate_author": 2.1593,
+    "family_share": 1.0,
+    "profile": "tokey",
+    "score": 1.296
+   },
+   {
+    "term": "when",
+    "rate_author": 2.4788,
+    "family_share": 0.94,
+    "profile": "claypool",
+    "score": 0.932
+   },
+   {
+    "term": "while",
+    "rate_author": 2.3123,
+    "family_share": 0.98,
+    "profile": "claypool",
+    "score": 0.906
+   },
+   {
+    "term": "had",
+    "rate_author": 1.6495,
+    "family_share": 0.9,
+    "profile": "tokey",
+    "score": 0.891
+   },
+   {
+    "term": "person",
+    "rate_author": 1.2446,
+    "family_share": 0.9,
+    "profile": "tokey",
+    "score": 0.672
+   },
+   {
+    "term": "work",
+    "rate_author": 1.6707,
+    "family_share": 0.96,
+    "profile": "claypool",
+    "score": 0.642
+   },
+   {
+    "term": "there",
+    "rate_author": 1.6549,
+    "family_share": 0.91,
+    "profile": "claypool",
+    "score": 0.602
+   },
+   {
+    "term": "times",
+    "rate_author": 1.7281,
+    "family_share": 0.82,
+    "profile": "claypool",
+    "score": 0.567
+   },
+   {
+    "term": "first person",
+    "rate_author": 1.0047,
+    "family_share": 0.9,
+    "profile": "tokey",
+    "score": 0.543
+   },
+   {
+    "term": "most",
+    "rate_author": 1.3277,
+    "family_share": 0.94,
+    "profile": "claypool",
+    "score": 0.499
+   },
+   {
+    "term": "may",
+    "rate_author": 1.253,
+    "family_share": 0.92,
+    "profile": "claypool",
+    "score": 0.461
+   },
+   {
+    "term": "since",
+    "rate_author": 1.22,
+    "family_share": 0.89,
+    "profile": "claypool",
+    "score": 0.434
+   }
+  ]
+ },
+ "actions": [
+  {
+   "priority": 2,
+   "kind": "chunk",
+   "where": "Testbed Check / Participants and Data Cleaning / Analysis Method (paragraphs 0-3), starts 'The game ran at 144 f/s (6.9 ms frame time) on a 144 Hz moni'",
+   "what": "Low-scoring passage: blend 0.57 (tokey 0.92, claypool 0.04).",
+   "how": "'percent' spelled out per 1k words (z=+4.0): Use the % sign with numbers ('25%')."
+  },
+  {
+   "priority": 3,
+   "kind": "stat",
+   "where": "whole document",
+   "what": "commas per 1k words: 77.56; tokey typical 46.45-58.95 (median 56.97), claypool typical 34.61-62.62 (median 49.20)",
+   "how": "Use fewer commas: split sentences or drop parenthetical clauses.",
+   "conflict": false
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'these' at 5.47/1k words; the authors 1.5013/1k, other texts 2.2211/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'one' at 7.66/1k words; the authors 1.2446/1k, other texts 1.9398/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'every' at 6.56/1k words; the authors 0.1949/1k, other texts 0.5113/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'is the' at 5.47/1k words; the authors 0.5998/1k, other texts 1.1725/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'between' at 6.56/1k words; the authors 1.642/1k, other texts 1.8944/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'and the' at 8.75/1k words; the authors 1.9944/1k, other texts 2.3674/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'against' at 4.38/1k words; the authors 0.1564/1k, other texts 0.3002/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'end' at 3.28/1k words; the authors 0.6646/1k, other texts 0.9761/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 8,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "Common author words/phrases absent here: 'during', 'when', 'while', 'had', 'person', 'work', 'there', 'times', 'first person', 'most'.",
+   "how": "Use them where they fit naturally (do not force them)."
+  }
+ ],
+ "paragraphs": [
+  {
+   "i": 0,
+   "heading": "Testbed Check",
+   "sec_type": "results",
+   "src": [
+    "results.tex",
+    8
+   ],
+   "sents": [
+    "The game ran at 144 f/s (6.9 ms frame time) on a 144 Hz monitor.",
+    "The end-to-end latency was measured for each of the 373 analyzed rounds with a photodiode-based tool.",
+    "With no added latency, the measured latency averaged 27.8 ms (SD = 2.3 ms), ranging from 22.4 ms to 32.7 ms.",
+    "For the 50, 100, 150 and 200 ms levels, the measured means were 78.1 ms, 127.9 ms, 178.1 ms and 227.9 ms, respectively, with standard deviations of 2.2 ms to 2.9 ms across the five levels.",
+    "After the base latency of 27.8 ms is removed, each mean is within 0.7% of the level that was added.",
+    "This shows that the testbed delivered the intended latencies."
+   ]
+  },
+  {
+   "i": 1,
+   "heading": "Participants and Data Cleaning",
+   "sec_type": "results",
+   "src": [
+    "results.tex",
+    13
+   ],
+   "sents": [
+    "Twenty-six students were recruited by email, and each session took about 25 minutes.",
+    "One participant completed 6 of the 15 rounds and never played the 200 ms level, so this session is discarded.",
+    "Two further rounds have no clicks logged, possibly because the game did not register any input, and these 2 rounds are removed from every analysis.",
+    "The analysis therefore uses 25 participants and 373 rounds.",
+    "The average participant age was about 25 years (M = 25.0, SD = 4.4), ranging from 18 to 31 years old, and 18 of them were male, 6 female and 1 non-binary.",
+    "On average, participants rated their gaming skill as moderate (M = 3.4, SD = 1.0) on a scale from 1 (novice) to 5 (expert) and played 8.9 hours per week (SD = 6.3).",
+    "Reaction time was not measured."
+   ]
+  },
+  {
+   "i": 2,
+   "heading": "Analysis Method",
+   "sec_type": "results",
+   "src": [
+    "results.tex",
+    18
+   ],
+   "sents": [
+    "Each of the three measures is averaged over a participant's rounds at one latency level, which gives one value per participant per level.",
+    "QoE is the rating on a scale from 1 (bad) to 5 (excellent).",
+    "Score is the game's score, with 10 points per hit and a loss of 2 points per miss.",
+    "Accuracy is the hits divided by the clicks of a round, reported as a percent.",
+    "Graphs show means with 95% confidence intervals across the 25 participants.",
+    "For each measure, a one-way within-subjects ANOVA tests the effect of added latency, and four paired t-tests compare 0 ms against each of the other levels.",
+    "With four comparisons per measure, a Bonferroni correction gives MATH = 0.0125, which replaces MATH = 0.05 for these contrasts.",
+    "Mauchly's test did not reject sphericity for any measure (p = 0.962 for QoE, p = 0.113 for score and p = 0.190 for accuracy), so the uncorrected degrees of freedom are used."
+   ]
+  },
+  {
+   "i": 3,
+   "heading": "Quality of Experience",
+   "sec_type": "results",
+   "src": [
+    "results.tex",
+    23
+   ],
+   "sents": [
+    "Figure REF shows QoE against added latency, as means with 95% confidence intervals.",
+    "The x-axis is the added latency in ms, and the y-axis is the QoE rating on the 1\u20135 scale.",
+    "QoE falls sharply from 4.4 at 0 ms (SD = 0.4) to 2.5 at 200 ms (SD = 0.5), which is 42% lower, and it falls at every level in between.",
+    "A one-way within-subjects ANOVA confirmed a strong effect of added latency on QoE, MATH , p < 0.001, with a partial eta squared of 0.82.",
+    "Because QoE is a bounded rating, a Friedman test on the per-participant means was also run, and it agrees, MATH , p < 0.001.",
+    "Already at 50 ms, QoE is 3.9 (SD = 0.4), noticeably lower than at 0 ms by 10%, statistically significant for a paired t-test, MATH , p < 0.001, with a large effect size (dz = MATH 0.89).",
+    "For these participants and levels, each additional 10 ms lowers the mean rating by about 0.09 points."
+   ]
+  },
+  {
+   "i": 4,
+   "heading": "Performance",
+   "sec_type": "results",
+   "src": [
+    "results.tex",
+    34
+   ],
+   "sents": [
+    "Figure REF shows score and accuracy against added latency, again as means with 95% confidence intervals.",
+    "Score falls from 446.7 points at 0 ms to 283.0 points at 200 ms, which is 37% lower, and a one-way within-subjects ANOVA confirmed a strong effect, MATH , p < 0.001, with a partial eta squared of 0.93.",
+    "The drops shrink at the high end: score falls by 46.9 points between 0 and 50 ms but by 28.9 points between 150 and 200 ms, possibly because the scores approach a floor that the game's rules set for slower players."
+   ]
+  },
+  {
+   "i": 5,
+   "heading": "Performance",
+   "sec_type": "results",
+   "src": [
+    "results.tex",
+    37
+   ],
+   "sents": [
+    "Accuracy decreases from 78.6% at 0 ms to 68.7% at 200 ms, a gap of 9.9 percentage points, or 13% relative to the 0 ms mean, and the effect of latency is statistically significant, MATH , p < 0.001, with a partial eta squared of 0.71.",
+    "The steps are smaller than the steps for score, with 3.7 percentage points between 0 and 50 ms and 1.3 percentage points between 150 and 200 ms.",
+    "Taken together, higher latency lowered both the score and the share of clicks that hit a target, and the rates of change are about 8.3 points and 0.5 percentage points per 10 ms for score and accuracy."
+   ]
+  },
+  {
+   "i": 6,
+   "heading": "Significance of the Contrasts",
+   "sec_type": "results",
+   "src": [
+    "results.tex",
+    47
+   ],
+   "sents": [
+    "Table REF lists the means and Table REF gives paired t-tests of 0 ms against each added latency for the three measures, 12 tests in all.",
+    "Paired tests are used because every participant played every level, and the per-participant means give 24 degrees of freedom.",
+    "With four comparisons per measure, a Bonferroni correction ( MATH = 0.0125) leaves all results, so even the 50 ms level differs from 0 ms for QoE, score and accuracy, and the first level that hurts is the smallest one tested.",
+    "The effect sizes are large for every contrast, and they are 0.89, 1.79 and 0.93 at 50 ms for QoE, score and accuracy, respectively.",
+    "The 0 ms level is the only reference, so the tests do not say where the curves stop falling; the adjacent steps in the previous subsection suggest that score and accuracy begin to flatten near 200 ms."
+   ]
+  },
+  {
+   "i": 7,
+   "heading": "Trend Fits",
+   "sec_type": "results",
+   "src": [
+    "results.tex",
+    92
+   ],
+   "sents": [
+    "A linear model, MATH , where MATH is the added latency in ms, was fit through the five condition means of each measure.",
+    "The fit through the mean QoE has an R MATH of 0.998 and p < 0.001, and it fits the mean values very well (Figure REF).",
+    "The fits for score and accuracy have an R MATH of 0.99 and 0.97, respectively, with p < 0.001 for score and p = 0.002 for accuracy.",
+    "Each fit rests on only five points and 3 degrees of freedom, so the p-values are fragile, and the fit says nothing about the curve between the tested levels."
+   ]
+  },
+  {
+   "i": 8,
+   "heading": "Summary",
+   "sec_type": "conclusion",
+   "src": [
+    "results.tex",
+    96
+   ],
+   "sents": [
+    "Added latency lowered QoE, score and accuracy for these 25 participants, and every level from 50 ms up differed from the no-latency level after correction.",
+    "The ratings fell by 42% and the score by 37% over the 200 ms range.",
+    "The tested range and the 2D target-selection game limit what these results say about other games."
+   ]
+  }
+ ]
+}

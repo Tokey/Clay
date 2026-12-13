@@ -219,14 +219,21 @@ def cdf(ax, samples: dict, xlabel, ylabel="Cumulative Distribution"):
         ax.legend()
 
 
-def fit_line(ax, x, y, color="black", label_fmt="R$^2$ = {r2:.2f}", deg=1):
-    """Least-squares fit over the plotted means (the authors report R^2 and the slope as a take-away)."""
+def r2_text(r2: float) -> str:
+    """R^2 at two decimals, or three when two would print a non-exact fit as 1.00 (module 03, Section 3.5)."""
+    return f"{r2:.3f}" if round(r2, 2) >= 1.0 and r2 < 1.0 else f"{r2:.2f}"
+
+
+def fit_line(ax, x, y, color="black", label_fmt="R$^2$ = {r2s}", deg=1):
+    """Least-squares fit over the plotted means (the authors report R^2 and the slope as a take-away).
+    label_fmt gets {r2} (the number, for a custom format such as {r2:.3f}) and {r2s} (r2_text(r2): two decimals, or three when
+    two would print 1.00), so the figure and the text print the same digits."""
     x, y = np.asarray(x, float), np.asarray(y, float)
     coef = np.polyfit(x, y, deg)
     xs = np.linspace(x.min(), x.max(), 100)
     yhat = np.polyval(coef, x)
     r2 = 1 - ((y - yhat) ** 2).sum() / max(((y - y.mean()) ** 2).sum(), 1e-12)
-    ax.plot(xs, np.polyval(coef, xs), color=color, linestyle="--", linewidth=1, label=label_fmt.format(r2=r2))
+    ax.plot(xs, np.polyval(coef, xs), color=color, linestyle="--", linewidth=1, label=label_fmt.format(r2=r2, r2s=r2_text(r2)))
     return coef, r2
 
 

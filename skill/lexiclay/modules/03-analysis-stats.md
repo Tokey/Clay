@@ -180,6 +180,7 @@ Compute, for each condition, the achieved mean, SD, minimum and maximum of the m
 - System latency, student template: "The input latency of the hardware was measured {k} times, yielding an average of {m} ms, ranging from a low of {lo} ms to a high of {hi} ms with a standard deviation of {sd} ms." (the form of S-peek24 P35, S-spike26 P40, S-thesis P122)
 - System latency, advisor: "an average base latency of 25.2 milliseconds (ms), with a standard deviation of 2.8 milliseconds" (A-csgo21, P31)
 - Confederate check (advisor; use it when one human opponent plays every participant): regress the opponent's score on participant order and report p, "The p value of the linear regression is 0.54" (A-nav22, P50).
+- Logged end-to-end values. When the logs hold the total latency (base plus added) and the design level is the added part, compare like with like: take the base as the mean at the 0 ms level (or the separate base measurement), subtract it from each level's mean, and report the deviation from the added level. Store the base, the per-level means and the deviations as entries, and say in one clause how the base was taken.
 - results.json: check.{variable}.{level}.mean, .sd, .min, .max; check.latency.mean, .min, .max, .sd with n = trials.
 
 ### 2.2 Step 2: Clean the data and record exclusions
@@ -192,7 +193,7 @@ Corpus: excluded data are counted in 2 of 12 student papers (S-i3d26, S-thesis) 
 - Or by a fixed cut-off with a guessed cause (advisor): "out of the 430 reaction time trials, 3 were extremely long – over 700 milliseconds – perhaps because the user’s attention wandered." (A-csgo21, P58)
 - Drop rounds whose logs are cut short (A-csgo21: 17 of 1075 rounds "considerably shorter than the 4 minute round time", P59).
 - Take failed trials out of the main analysis and analyze them as errors elsewhere: "removed from analysis in this section, but are analyzed in Section 5" (A-motion20, P54).
-- Template: "For the {data}, out of {total} {units}, {k} {criterion}, possibly because {reason}. These {k} {units} are removed from the {analysis}."
+- Template: "For the {data}, out of {total} {units}, {k} {criterion}. These {k} {units} are removed from the {analysis}." Add ", possibly because {reason}" only when facts.md or the logs give the reason (hard rule 1). A guessed cause that no source supports is an invented fact: state the criterion and stop.
 - When nothing is removed, write it: "No participants or rounds were excluded." (inferred; 10 of 12 student papers leave it unsaid, and reviewers ask).
 - Placement. Student: one or two sentences in Demographics (S-thesis P169, S-i3d26 P43). Advisor: a "Data Cleaning" subsection before the results (A-csgo21, Section 4.2). Default: the student placement; a subsection only when 3 or more rules apply (inferred).
 - results.json: one count entry per rule (value, of, criterion, reason), plus design.n_analyzed.
@@ -283,6 +284,7 @@ Rules.
 - KS wording (A-nav22): a statistic D, a p, and the reading that the samples are consistent with one distribution at the 5% level.
 - Confederate or order checks use a regression p (A-nav22: "The p value of the linear regression is 0.54", P50).
 - Test on per-participant values (Step 4). When a corpus paper used pooled rounds, its df came out at 117-174 or 12258; ours is N - 1 or, for F, (k - 1) and (k - 1)(N - 1).
+- One test package per DV. A QoE rating averaged over 2 or more rounds per participant per condition is analyzed with the default ANOVA package, as S-spike26 and S-fps500 do. Use the Friedman row only when each participant gives a single ordinal rating per condition. Do not run both families on one DV: a second family doubles the tests the paper must report.
 - Sphericity (inferred, the corpus never reports it): when Mauchly's test has p < 0.05, report the Greenhouse-Geisser corrected df and say so in one clause.
 - Never run a test whose result the paper will not report. Never report a test that code did not write to results.json.
 - results.json: one test entry per contrast (value = the statistic, stat_name, df, p, test, correction, of = the two condition means); one test entry per omnibus F. Name: {measure}_{test}_{a}_vs_{b}, e.g. score_welch_45_vs_60 (Section 3.2).
@@ -292,7 +294,7 @@ Rules.
 Two kinds. A standardized effect says how large the difference is against the spread; a practical effect says what it means in the game's own units. The student uses both (d plus relative percent of means); the advisor uses only the practical one.
 
 Standardized.
-- Paired contrast: dz = mean of the paired differences / SD of the paired differences (S-i3d26). Independent contrast: Cohen's d with the pooled SD (S-fps500, S-peek24). ANOVA: partial eta squared, eta2p (inferred; no corpus paper reports one). Correlation and fits: r or R².
+- Paired contrast: dz = mean of the paired differences / SD of the paired differences (S-i3d26). Independent contrast: Cohen's d with the pooled SD (S-fps500, S-peek24). ANOVA: partial eta squared, eta2p (inferred; no corpus paper reports one). Write it in the ANOVA's statistics, "F(4, 96) = 111.81, p < 0.001, η²p = 0.82" (LaTeX $\eta^2_p$), two decimals, never spelled out as "a partial eta squared of". Bands for its word label (Cohen): 0.01 small, 0.06 medium, 0.14 and above large; a label is optional, since the omnibus effect is rarely the point of the paragraph. Correlation and fits: r or R².
 - Compute for every tested contrast and store it; in the text report it for significant contrasts only, as the corpus does (S-fps500 table shows "-" for the rest).
 - Sign: positive when the second-named condition has the higher mean, and the same sign in text and table (S-i3d26 prints dz negative in the text and positive in Table 5 for one direction; do not copy).
 - Word labels (S-peek24 uses them; S-fps500 and S-i3d26 label rarely): use fixed bands, so labels are checkable. |d| below 0.2 very small; 0.2 to below 0.5 small; 0.5 to below 0.8 medium; 0.8 and above large. These are Cohen's conventions (inferred as the default; S-peek24 labels 0.74 medium and 0.85 large and 0.13 small, which is close but not the same).
@@ -305,7 +307,7 @@ Practical.
 - Slope per unit of the manipulation, as a take-away (advisor): "a decrease in latency by 10 ms improves overall accuracy by 0.8 percent" (A-csgo21, P67); "decreases player QoE by 0.5 points on a 5-point scale" (A-nav22, per 100 ms). Compute the slope times the step (10 ms or 100 ms or one minute) in code.
 - Translate into game terms once per paper: "an equivalent of 5 additional kills or 10 additional assists in a 4 minute game" (A-csgo21, P82). Compute from the scoring rule, not from memory.
 - Fold changes for large ratios: "3-fold", "5x longer" (A-delay16, A-motion20). Use only when the ratio is 2 or more.
-- Percent versus percentage points: an accuracy drop from 48% to 44% is 4 percentage points and 8.3% relative; write which one (A-csgo21 calls a percentage-point gain "percent improvement" and defines it; do not leave it undefined).
+- Percent versus percentage points: an accuracy drop from 48% to 44% is 4 points absolute and 8.3% relative; the endpoints form avoids the ambiguity, and otherwise write which one with the % sign (Section 3.5) (A-csgo21 calls a percentage-point gain "percent improvement" and defines it; do not leave it undefined).
 - results.json: effect entries use kind "test" with the effect object (name, value) on the test, or kind "effect" for one on its own; practical effects are comparison entries.
 
 ### 2.8 Step 8: Fits, models and R²
@@ -545,7 +547,7 @@ Rules.
 - Approximators (about, around, nearly, roughly, over, approximately) go before a rounded value, never before an exact count or a test statistic. A value gets one approximator, and the entry it points to is within 10% relative of the printed value (inferred writer rule; it keeps "about 20% more" from standing beside 33%).
 - Use the display field when the preferred rendering is not the bare rounded number: display "about 30 f/s" for a knee read from a curve, "23%" for a percent. If display is set, use it in the text.
 - Sentence-initial numbers and counts of things are not matched as results, but they must still equal a count entry (Section 4.9).
-- Percentages are rounded to whole numbers when 10 or above, one decimal below 10 (inferred; the corpus has "68%", "8.8%", "0.007%").
+- Percent changes and shares (comparison entries: "42% lower", "68% of rounds") are rounded to whole numbers when 10 or above, one decimal below 10 (inferred; the corpus has "68%", "8.8%", "0.007%"). A measure that is itself a percent (accuracy, success rate) is a mean: it takes one decimal like other means ("78.6%"), and its change is best shown by both endpoints ("falls from 78.6% to 68.7%", the student default, Section 2.7). When the difference itself must be written, use the % sign and say once that it is absolute ("a drop of 9.9% (absolute)" or "9.9 points of accuracy"); do not spell out "percent" or "percentage points" in running text, which the authors rarely do (ClayValuator flags it).
 - Never round p to 0; print "p < 0.001" instead. Never print R² as 1.00 for a fit that is not exact; give a third decimal (0.998, as S-timing25 does).
 
 ### 3.6 Reconciliation checks
@@ -619,7 +621,7 @@ Student form is the default. Where the corpus is inconsistent, this section pick
 
 - Exact p to three decimals, leading zero kept: "30 vs. 45 f/s is close (p = 0.055)" (S-fps500, P55). Below 0.001 write "p < 0.001" (the threshold form), never "p = 0.000" or "p = 0".
 - Italic p, spaces around =, <, and after commas: "t(20) = 3.02, p = 0.007". S-i3d26 writes "p= .0068" with no leading zero and mixed spacing; S-peek24 keeps the zero for exact values and drops it only in "p < .001". Default: keep the zero everywhere, one spacing form.
-- Alpha: say "α = 0.05" once in the analysis paragraph and again in the first test sentence. With a correction, give the corrected alpha: "(α≈0.0045)" for 11 comparisons (S-fps500), or give the corrected p: "(p= .0057)" (S-i3d26). Pick one per paper.
+- Alpha: say "α = 0.05" once, in the analysis paragraph (Section 5.4); do not repeat it after the first test. With a correction, the default is the S-fps500 form: give the corrected alpha once ("a Bonferroni correction for 4 comparisons gives α = 0.0125"), print the exact uncorrected p for every contrast, and say which results do not survive. The S-i3d26 form (corrected p in parentheses, "(p= .0057)") is the alternative; never mix the two in one paper, and never store a corrected p as the value of an extra test entry: keep the raw p and the correction string on the contrast's own entry, and compute the corrected p from them in the analysis script only if the paper prints it.
 - A p between 0.05 and 0.10 is called close, not trending: "is close (p = 0.055)" (S-fps500).
 - Advisor floor: "p < 2.2 × 10−16" (A-delay16, R's default) is a printout, not a convention. Floor all at p < 0.001.
 - Regression p belongs to the fit sentence: "with an R2 of 0.93 and p < .001" (A-nav22, P54), Student and advisor alike.
@@ -628,6 +630,7 @@ Student form is the default. Where the corpus is inconsistent, this section pick
 
 ### 4.3 Test statistics
 
+- Minus signs: in LaTeX write a negative statistic or difference in math mode, "$t(24) = -4.45$", "$-46.9$", so it prints as a minus, not a hyphen. In tables put every signed number in math mode.
 - t: t(df) = x.xx with the sign kept. Welch df has one decimal (173.3); paired df is an integer (N - 1). "t(20) = 3.02, p = 0.007" for paired values.
 - F: F(df1, df2) = x.xx, space after the comma: "F(3, 976) = 6.73" (S-spike26, P44); "F(2,11176) = 40.7" (S-peek24) has no space and one decimal; default is the S-spike26 form. Two decimals.
 - Chi-square (Friedman or count tables): chi2(df) = x.xx, p = x.xxx; A-cloud14 prints only "p=0.002", so a statistic is an upgrade (inferred). Write χ² in LaTeX math.
@@ -707,7 +710,7 @@ Student form is the default. Where the corpus is inconsistent, this section pick
 
 - One table per DV family or one table with a block per metric. S-fps500's Table 2 columns: pair, Mean Diff, t, df, p, d, Sig. Rows are the adjacent pairs in ascending order.
 - Format: Mean Diff signed ("+690.6", "+10.85"); t signed, two decimals ("-5.87"); df one decimal for Welch ("173.3"); p three decimals or "<0.001"; d two decimals for significant rows and "-" otherwise; stars in a Sig. column, defined in the note (* p < 0.05, ** p < 0.01, *** p < 0.001; inferred legend).
-- Bold the surviving rows after correction, and say in the note what the correction was (inferred).
+- Bold the surviving rows after correction, and say in the note what the correction was (inferred). When every row survives, bold nothing and say so in the note ("all 12 contrasts remain significant with a Bonferroni correction"). When every p is below 0.001, drop the Sig. column and print "<0.001" in the p column, with the note saying so.
 - Table of means: cells mean (SD), legend "Numeric values are means with standard deviations in parentheses." (S-fps500, S-spike26, S-i3d26, S-timing25). Put units in column or row labels ("Latency (ms)", "Reload duration (s)", S-atd26 Table 1), not in the cells.
 - Tests and fits share a column order across tables, with the same decimals as the text (the paper cites rounded entries only).
 - Cite each table before it appears: "Table 2 shows ..." and mention only the boundary results in the prose.
@@ -726,7 +729,9 @@ Student default (follows S-fps500, S-atd26, S-thesis, S-i3d26; the placement of 
 7. Fits and models (Section 5.7), when the study has them.
 8. Thresholds and acceptability (Section 5.6).
 9. Comparison with prior work (Section 5.8).
-10. Summary (one paragraph of the results, answering each research question in the order asked in the Introduction; the full Discussion belongs to Module 05).
+10. Summary (one paragraph of the results, answering the question or questions the Introduction asks in prose, in the order asked; there are no numbered research questions, hard rule 7; the full Discussion belongs to Module 05).
+
+The analysis-method paragraph (unit of analysis, CI statement, tests, contrast family, alpha, correction, sphericity) has one home. Student default: the first paragraph of the significance subsection (Section 5.4) when the tests are gathered there, or the paragraph right after the section roadmap (Module 05, AN0) when each measure's paragraph carries its own test. It is never a subsection of its own.
 
 Rules.
 - QoE comes before performance in the 3 student papers whose order is shown here (S-fps500, S-atd26, S-thesis): use QoE first unless the research questions put performance first (inferred).
@@ -784,6 +789,7 @@ Order: N and recruitment count (Module 01 has recruitment) -> age (M, SD, range)
 - Reaction time: "Reaction times were quick (M = 211.9 ms, SD = 47.6), typical of experienced gamers." (S-spike26, P38). Use the verdict "typical of experienced gamers" only when the value is below about 250 ms (inferred) and add the citation Module 08 supplies.
 - Table 1 holds the full set as mean (SD) cells with the legend sentence; the prose gives 3 or 4 numbers, not all.
 - Exclusions in one sentence (Step 2).
+- Leave out any item the study did not collect (no reaction-time test, no skill question). Never write that something "was not measured": the order above lists what to report when it exists.
 - S-i3d26 gives the age as "Participants were young adults (M = 20.1, SD = 1.6) with a mix of gaming backgrounds." (P43): use this short form when the table carries the rest.
 
 ### 5.6 Acceptability and threshold paragraph
@@ -872,11 +878,13 @@ Use the word for its band and put the number beside it. Bands are a default (inf
 - Fit quality words tied to R² (inferred bands): "fits the mean values well" or "very well" at 0.90 and above; "decent predictors" or "slightly more accurate" at 0.70 to 0.90; "rather poorly" under 0.70; "nearly 0" under 0.05 (S-spike26: "nearly 0"). Always give the R² beside the word.
 - Population comparison words in untested tool papers (A-reflex25): "low compared to", "slightly skewed", "somewhat higher", "similar"; each with its reason sentence.
 - Correlation strength: "a medium strength of downward trend" (A-load24); "R2 near 1".
+- The bands apply to any two values compared in one claim: the endpoints, an adjacent pair, or the baseline against the first level ("Already at 50 ms, QoE is noticeably lower, by 10%").
 - Do not stack: one graded word per claim ("slightly" or "somewhat", not "somewhat slightly").
 - Hype words not used: huge, enormous, game-changing (not in the corpus).
 
 ### 6.6 Hedging causes, scope and generality
 
+- Every cause, hedged or not, must have a source: facts.md, the logs, or a cited paper. "Possibly because" marks uncertainty about a cause the sources suggest; it is not a license to guess. With no source, describe the pattern and stop ("Score drops less between 150 and 200 ms than between 0 and 50 ms."), or leave a [FACT: why] placeholder for the authors.
 - Cause claims. The student states cause only for the manipulation and hedges every other explanation: "possibly because", "perhaps because" (S-demopeek baseline cell, A-csgo21 trimmed trials). A-cloud14 introduces an unproven explanation with "We surmise". Use these three forms and put the reason after the result.
 - Mechanism claims (measurement papers, A-bbr18): what the graph shows, similar or different, then the mechanism with "due to", "since" or "owing to"; only when the mechanism is known from the system.
 - Surprising results: state the number first, then "a possible cause", then a check if one was done (S-atd26: the anomaly probed with a CDF of delay-on time).

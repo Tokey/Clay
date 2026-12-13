@@ -458,3 +458,113 @@ Checks: no em dashes, no detector talk, and 9 of 10 quotes found.
 **Progress:** Evaluator 80%; overall about 66%.
 
 **Next:** the module tests T01-T10 on Sonnet (pilot first), then the end-to-end test on Opus.
+
+### Module tests T01-T10 (2026-12-05 to 2026-12-13)
+
+**Setup** (`tests/`, design in R3 D5):
+
+- One fresh agent per test, Sonnet at medium effort, reading a single bundle of at most 90 KB built by `tests/make_bundle.py`: the router, the module under test (sections dropped when needed and listed) and the test's inputs. The agents may not open `corpus/`, `analysis/` or other modules; their transcripts were checked for this.
+- Grading happens outside the agent: by script, by ClayValuator, or by a separate grading agent. Each pass bar was written before the run.
+- **Held-out paper for T01 and T05:** "The Impact of Latency on Target Selection in First-Person Shooter Games" (Claypool lab, MMSys 2023). No module, exemplar or rule cites it. Every student paper appears in some module, so none was clean.
+- **Synthetic data for T03, T04 and T10:** a seeded simulation (`tests/T03/make_data.py`) of a within-subjects study of added input latency (0-200 ms) in a 2D target-selection game. It has 26 participants, 381 rounds, and planted problems: one incomplete participant, two away rounds, and base latency in the logs.
+- **Runs:**
+
+  | Run | Agents | Tokens |
+  |---|---|---|
+  | T03 pilot | 1 | about 106k |
+  | Wave A | 5 | about 374k (two agents hit the weekly limit; one had already saved its files) |
+  | Wave B | 5 | about 426k |
+  | Confirmation | 2 | unknown (cut off by a session end after saving its files) |
+  | T01 regrade | 1 | about 65k |
+  | T06b | 1 | about 78k |
+  | T06c | 2 | about 193k |
+
+**Results:**
+
+| Test | Bar | Result |
+|---|---|---|
+| T01 study design | Rubric of 9 elements vs the real paper | Pass. Mean 4.0, then 4.44 after the module 01 fixes (study type 4, question 5, motivation 3, contributions 4, IVs/DVs 5, design 5, analysis 5, figure plan 4, rationale 5). Unsupported statements fell from 10 to 8, mostly framing choices. The gap is now a [FACT:] placeholder instead of a guess. |
+| T03 analysis | Reproducible; schema-valid; numbers match an independent recompute; 0 check errors | Pass. 169 entries; 228 numbers match `tests/T03/verify.py`'s own recompute (means, SDs, CIs, repeated-measures ANOVA, paired t, dz, fits); Mauchly and Friedman checked separately. The rerun after the fixes matched too (182 numbers). |
+| T04 figures | Student look, read from the rendered PNGs | Pass, with findings (below) |
+| T05 structure | Each section inside the module 05 band | Pass. Every section inside the student 10th-90th band; 4,600 body words (student median 4,459), 9 figures, 3 tables |
+| T06 voice | Every blend rises; at least 3 of 4 passages in the genuine band on both profiles; no MUST rule | Module 06 alone: fail (0 or 1 of 4 on the sealed model, 0-2 of 4 on dev). The skill's full procedure, T06c (exemplars and the module 11 dev loop, at most 3 rounds): pass on the sealed model, 3 of 4. |
+| T08 related work | Citations only from the .bib, positioning, rules | Pass. 0 citation or reference errors. Blend dev 0.98 (100th percentile), sealed 0.97 (83rd). |
+| T09 LaTeX | Builds; anonymous | Pass. 12 s build; planted author and institution hidden in the PDF and flagged in the source; first-person self-citation flagged |
+| T10 avoid tells | No avoid-tells findings | Pass. 1 SHOULD only. Blend dev 0.98, sealed 0.96 (83rd percentile). |
+
+**T06 in detail** (blend; an asterisk marks in band on both profiles, sealed model):
+
+| Passage | Before | Module 06 alone, best round | T06c |
+|---|---|---|---|
+| p1 introduction | 0.61 | 0.87* | 0.91* |
+| p2 methodology | 0.16 | 0.55 | 0.58* |
+| p3 results | 0.08 | 0.60 | 0.76* |
+| p4 discussion | 0.03 | 0.27 | 0.20 |
+
+- **Rewrite noise:** independent rewrites of one passage differ by up to 0.2.
+- **p4:** a discussion of an advisor-lab study (world alteration) reaches the advisor band but not the student's in every round. Masking content words (the DVMA classifier) does not change this, so the cause is style rather than topic.
+- **Held-out genuine chunks (dev)** show the student profile rejects the advisor's own writing:
+
+  | Genuine chunks | Student profile, median |
+  |---|---|
+  | Claypool first-author | 0.26 |
+  | Claypool lab | 0.01 |
+  | Student first-author | 1.00 |
+
+- **Exemplars on their own (T06b, p3 and p4 only)** moved p3 into the band (0.85 dev) but not p4.
+
+**Other sealed scores:** the T03 Results prose scored 0.69 (pilot) and 0.52 (rerun) on the sealed model. T03's bar is analysis correctness, which passed. That prose was written with module 03 only (no module 06, exemplars or loop), so its style score is for the record. The rerun's main pull was "percent" spelled out, from a rule added after the pilot; that rule is now fixed.
+
+**Fixes made from the findings:**
+
+- **Module 03:**
+  - no guessed cause for an exclusion or a pattern ("possibly because" only with a source; the old template invited a guess);
+  - subtract the base from logged end-to-end latency;
+  - one test package per measure (no Friedman next to the ANOVA);
+  - η²p format and bands;
+  - minus signs in math mode;
+  - alpha stated once, with the S-fps500 form as the default;
+  - tables: no all-bold rows, no dead Sig. column;
+  - percent measures take one decimal, and their changes use the % sign;
+  - a home for the analysis-method paragraph;
+  - leave out items not collected;
+  - magnitude words apply to any compared pair;
+  - Summary answers prose questions (no numbered RQs).
+- **Module 06:**
+  - the function-word budget (Section 7.6: that, that the, which, and the, it, between, we/our/us, contrast words), with counts for short texts;
+  - "which" no longer advised as "that";
+  - Results tense with and without a figure;
+  - a modal cap in Discussion;
+  - measure, do not estimate.
+- **Module 01:**
+  - gaps and context claims need a source or a [FACT:]/[CITE:] marker;
+  - group figures by question (DVs as panels; about 7-10 figures in a concise paper);
+  - compensation techniques belong under U-NET;
+  - partly crossed designs.
+- **Module 04:** subfigures with "Figure 3a" references; CI exemption for single-participant and binned points; keep fixed axes; trend lines through means.
+- **Module 05:** the figure budget matches the concise default.
+- **Module 08:**
+  - numbers only from the supplied abstracts, recorded in facts.md;
+  - single-author back-references;
+  - thin bibliographies are not padded.
+- **Module 11:**
+  - the first restyle is round 0;
+  - short texts accept a revision only on a 0.02 rise;
+  - roadmap semicolons and the copy guard in excerpts.
+- **Router:** restyling existing text means exemplars first, then module 06, then the dev-model loop; "first" is banned only as a novelty claim.
+- **`check_paper.py`:** "section has no text" no longer fires on a section whose text sits in its subsections. It was tested on the T03 output and on a synthetic case. The T03 agent also claimed that `\input` files were not checked; a planted bad number was caught in all three places, so that claim was wrong.
+- **`clayplot.fit_line`:** printed R² = 0.998 as 1.00. It now offers `{r2s}`, with three decimals when two would print 1.00; `{r2}` stays numeric for custom formats, and the T04 script still runs.
+- **Quote check rerun:** 97%, 86%, 70%, 69% and 61% of quotes found in modules 01, 08, 03, 06 and 04 (README numbers corrected). The found counts did not change; the edits added only constructed examples.
+
+**Not published:** T06's passages and rewrites come from the gitignored LLM drafts, so `tests/T06*` stays local. The scores above are the record.
+
+**Progress:**
+
+| Part | Done |
+|---|---|
+| Module tests | 100% |
+| Skill | 88% |
+| Docs | 70% |
+| Overall | about 76% |
+
+**Next:** the end-to-end test on Opus.

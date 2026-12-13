@@ -1,0 +1,2144 @@
+{
+ "study": "added-latency-qoe-synthetic",
+ "generated_by": "analysis/analyze.py",
+ "data": [
+  "data/rounds.csv",
+  "data/demographics.csv"
+ ],
+ "entries": {
+  "n_recruited": {
+   "kind": "count",
+   "value": 26.0,
+   "source": "analysis/analyze.py:clean",
+   "n_unit": "participants"
+  },
+  "n_participants_excluded": {
+   "kind": "count",
+   "value": 1.0,
+   "source": "analysis/analyze.py:clean",
+   "n": 26,
+   "n_unit": "participants",
+   "note": "incomplete session: P07 completed 6 of 15 rounds and never played 200 ms"
+  },
+  "n_rounds_excluded_incomplete": {
+   "kind": "count",
+   "value": 6.0,
+   "source": "analysis/analyze.py:clean",
+   "n": 381,
+   "n_unit": "rounds",
+   "note": "rounds of the participant with an incomplete session"
+  },
+  "n_rounds_excluded_noclicks": {
+   "kind": "count",
+   "value": 2.0,
+   "source": "analysis/analyze.py:clean",
+   "n": 375,
+   "n_unit": "rounds",
+   "note": "rounds with 0 clicks logged, so no play was recorded"
+  },
+  "n_participants": {
+   "kind": "count",
+   "value": 25.0,
+   "source": "analysis/analyze.py:clean",
+   "n_unit": "participants"
+  },
+  "n_rounds_analyzed": {
+   "kind": "count",
+   "value": 373.0,
+   "source": "analysis/analyze.py:clean",
+   "n_unit": "rounds"
+  },
+  "n_levels": {
+   "kind": "design",
+   "value": 5.0,
+   "source": "analysis/analyze.py:design"
+  },
+  "n_rounds_per_level": {
+   "kind": "design",
+   "value": 3.0,
+   "source": "analysis/analyze.py:design"
+  },
+  "n_rounds_per_participant": {
+   "kind": "design",
+   "value": 15.0,
+   "source": "analysis/analyze.py:design"
+  },
+  "design_latency_ms_0": {
+   "kind": "design",
+   "value": 0.0,
+   "source": "analysis/analyze.py:design",
+   "unit": "ms",
+   "conditions": {
+    "added_latency": 0
+   }
+  },
+  "design_latency_ms_50": {
+   "kind": "design",
+   "value": 50.0,
+   "source": "analysis/analyze.py:design",
+   "unit": "ms",
+   "conditions": {
+    "added_latency": 50
+   }
+  },
+  "design_latency_ms_100": {
+   "kind": "design",
+   "value": 100.0,
+   "source": "analysis/analyze.py:design",
+   "unit": "ms",
+   "conditions": {
+    "added_latency": 100
+   }
+  },
+  "design_latency_ms_150": {
+   "kind": "design",
+   "value": 150.0,
+   "source": "analysis/analyze.py:design",
+   "unit": "ms",
+   "conditions": {
+    "added_latency": 150
+   }
+  },
+  "design_latency_ms_200": {
+   "kind": "design",
+   "value": 200.0,
+   "source": "analysis/analyze.py:design",
+   "unit": "ms",
+   "conditions": {
+    "added_latency": 200
+   }
+  },
+  "check_latency_0ms_mean": {
+   "kind": "measurement",
+   "value": 27.78904109589041,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 73,
+   "n_unit": "rounds",
+   "sd": 2.292655038004556,
+   "conditions": {
+    "added_latency": 0
+   }
+  },
+  "check_latency_0ms_sd": {
+   "kind": "measurement",
+   "value": 2.292655038004556,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 73,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 0
+   }
+  },
+  "check_latency_0ms_min": {
+   "kind": "measurement",
+   "value": 22.4,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 73,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 0
+   }
+  },
+  "check_latency_0ms_max": {
+   "kind": "measurement",
+   "value": 32.7,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 73,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 0
+   }
+  },
+  "check_latency_50ms_mean": {
+   "kind": "measurement",
+   "value": 78.12000000000002,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "sd": 2.888794754761082,
+   "conditions": {
+    "added_latency": 50
+   }
+  },
+  "check_latency_50ms_sd": {
+   "kind": "measurement",
+   "value": 2.888794754761082,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 50
+   }
+  },
+  "check_latency_50ms_min": {
+   "kind": "measurement",
+   "value": 72.2,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 50
+   }
+  },
+  "check_latency_50ms_max": {
+   "kind": "measurement",
+   "value": 83.7,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 50
+   }
+  },
+  "check_latency_50ms_dev_pct": {
+   "kind": "comparison",
+   "value": 0.661917808219215,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "%",
+   "note": "deviation of (measured mean minus the 0 ms mean) from the added level, percent of the level",
+   "conditions": {
+    "added_latency": 50
+   }
+  },
+  "check_latency_100ms_mean": {
+   "kind": "measurement",
+   "value": 127.89599999999999,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "sd": 2.863915293930812,
+   "conditions": {
+    "added_latency": 100
+   }
+  },
+  "check_latency_100ms_sd": {
+   "kind": "measurement",
+   "value": 2.863915293930812,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 100
+   }
+  },
+  "check_latency_100ms_min": {
+   "kind": "measurement",
+   "value": 121.0,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 100
+   }
+  },
+  "check_latency_100ms_max": {
+   "kind": "measurement",
+   "value": 134.1,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 100
+   }
+  },
+  "check_latency_100ms_dev_pct": {
+   "kind": "comparison",
+   "value": 0.10695890410957533,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "%",
+   "note": "deviation of (measured mean minus the 0 ms mean) from the added level, percent of the level",
+   "conditions": {
+    "added_latency": 100
+   }
+  },
+  "check_latency_150ms_mean": {
+   "kind": "measurement",
+   "value": 178.10399999999998,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "sd": 2.1599824824114484,
+   "conditions": {
+    "added_latency": 150
+   }
+  },
+  "check_latency_150ms_sd": {
+   "kind": "measurement",
+   "value": 2.1599824824114484,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 150
+   }
+  },
+  "check_latency_150ms_min": {
+   "kind": "measurement",
+   "value": 172.0,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 150
+   }
+  },
+  "check_latency_150ms_max": {
+   "kind": "measurement",
+   "value": 181.9,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 150
+   }
+  },
+  "check_latency_150ms_dev_pct": {
+   "kind": "comparison",
+   "value": 0.2099726027397158,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "%",
+   "note": "deviation of (measured mean minus the 0 ms mean) from the added level, percent of the level",
+   "conditions": {
+    "added_latency": 150
+   }
+  },
+  "check_latency_200ms_mean": {
+   "kind": "measurement",
+   "value": 227.90533333333332,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "sd": 2.4718355874068902,
+   "conditions": {
+    "added_latency": 200
+   }
+  },
+  "check_latency_200ms_sd": {
+   "kind": "measurement",
+   "value": 2.4718355874068902,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 200
+   }
+  },
+  "check_latency_200ms_min": {
+   "kind": "measurement",
+   "value": 221.9,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 200
+   }
+  },
+  "check_latency_200ms_max": {
+   "kind": "measurement",
+   "value": 233.2,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n": 75,
+   "n_unit": "rounds",
+   "conditions": {
+    "added_latency": 200
+   }
+  },
+  "check_latency_200ms_dev_pct": {
+   "kind": "comparison",
+   "value": 0.058146118721452915,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "%",
+   "note": "deviation of (measured mean minus the 0 ms mean) from the added level, percent of the level",
+   "conditions": {
+    "added_latency": 200
+   }
+  },
+  "check_latency_sd_lowest": {
+   "kind": "measurement",
+   "value": 2.1599824824114484,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n_unit": "rounds",
+   "note": "lowest SD of measured latency across the five levels"
+  },
+  "check_latency_sd_highest": {
+   "kind": "measurement",
+   "value": 2.888794754761082,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "ms",
+   "n_unit": "rounds",
+   "note": "highest SD of measured latency across the five levels"
+  },
+  "check_latency_dev_pct_max": {
+   "kind": "comparison",
+   "value": 0.661917808219215,
+   "source": "analysis/analyze.py:testbed",
+   "unit": "%",
+   "note": "largest deviation across the four non-zero levels"
+  },
+  "check_frame_rate": {
+   "kind": "design",
+   "value": 144.0,
+   "source": "analysis/analyze.py:design",
+   "unit": "f/s"
+  },
+  "check_frame_time": {
+   "kind": "design",
+   "value": 6.944444444444445,
+   "source": "analysis/analyze.py:design",
+   "unit": "ms",
+   "note": "1000 / 144"
+  },
+  "age_mean": {
+   "kind": "descriptive",
+   "value": 25.0,
+   "source": "analysis/analyze.py:demographics",
+   "unit": "years",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 4.425306015783918
+  },
+  "age_sd": {
+   "kind": "descriptive",
+   "value": 4.425306015783918,
+   "source": "analysis/analyze.py:demographics",
+   "unit": "years",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "age_min": {
+   "kind": "descriptive",
+   "value": 18.0,
+   "source": "analysis/analyze.py:demographics",
+   "unit": "years",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "age_max": {
+   "kind": "descriptive",
+   "value": 31.0,
+   "source": "analysis/analyze.py:demographics",
+   "unit": "years",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "gender_male": {
+   "kind": "count",
+   "value": 18.0,
+   "source": "analysis/analyze.py:demographics",
+   "n_unit": "participants"
+  },
+  "gender_female": {
+   "kind": "count",
+   "value": 6.0,
+   "source": "analysis/analyze.py:demographics",
+   "n_unit": "participants"
+  },
+  "gender_non_binary": {
+   "kind": "count",
+   "value": 1.0,
+   "source": "analysis/analyze.py:demographics",
+   "n_unit": "participants"
+  },
+  "skill_mean": {
+   "kind": "descriptive",
+   "value": 3.4,
+   "source": "analysis/analyze.py:demographics",
+   "unit": "1-5",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 1.0
+  },
+  "skill_sd": {
+   "kind": "descriptive",
+   "value": 1.0,
+   "source": "analysis/analyze.py:demographics",
+   "unit": "1-5",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "gaming_hours_mean": {
+   "kind": "descriptive",
+   "value": 8.92,
+   "source": "analysis/analyze.py:demographics",
+   "unit": "hours per week",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 6.271097724215966,
+   "median": 8.0
+  },
+  "gaming_hours_sd": {
+   "kind": "descriptive",
+   "value": 6.271097724215966,
+   "source": "analysis/analyze.py:demographics",
+   "unit": "hours per week",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "gaming_hours_median": {
+   "kind": "descriptive",
+   "value": 8.0,
+   "source": "analysis/analyze.py:demographics",
+   "unit": "hours per week",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "qoe_mean_0ms": {
+   "kind": "descriptive",
+   "value": 4.406666666666666,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "1-5",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 0.42513614377131104,
+   "median": 4.333333333333333,
+   "ci": [
+    4.231179091541527,
+    4.582154241791805
+   ],
+   "conditions": {
+    "added_latency": 0,
+    "measure": "qoe"
+   }
+  },
+  "qoe_mean_50ms": {
+   "kind": "descriptive",
+   "value": 3.9466666666666663,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "1-5",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 0.38103173776627214,
+   "median": 4.0,
+   "ci": [
+    3.7893844955645792,
+    4.103948837768754
+   ],
+   "conditions": {
+    "added_latency": 50,
+    "measure": "qoe"
+   }
+  },
+  "qoe_mean_100ms": {
+   "kind": "descriptive",
+   "value": 3.44,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "1-5",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 0.4880042501332833,
+   "median": 3.6666666666666665,
+   "ci": [
+    3.2385617460163107,
+    3.641438253983689
+   ],
+   "conditions": {
+    "added_latency": 100,
+    "measure": "qoe"
+   }
+  },
+  "qoe_mean_150ms": {
+   "kind": "descriptive",
+   "value": 3.066666666666667,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "1-5",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 0.5181877251716008,
+   "median": 3.0,
+   "ci": [
+    2.852769286539674,
+    3.2805640467936596
+   ],
+   "conditions": {
+    "added_latency": 150,
+    "measure": "qoe"
+   }
+  },
+  "qoe_mean_200ms": {
+   "kind": "descriptive",
+   "value": 2.546666666666667,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "1-5",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 0.46027367060462177,
+   "median": 2.6666666666666665,
+   "ci": [
+    2.356675033323441,
+    2.7366583000098927
+   ],
+   "conditions": {
+    "added_latency": 200,
+    "measure": "qoe"
+   }
+  },
+  "score_mean_0ms": {
+   "kind": "descriptive",
+   "value": 446.74666666666667,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "points",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 80.51376003861424,
+   "median": 465.3333333333333,
+   "ci": [
+    413.5122199596747,
+    479.9811133736586
+   ],
+   "conditions": {
+    "added_latency": 0,
+    "measure": "score"
+   }
+  },
+  "score_mean_50ms": {
+   "kind": "descriptive",
+   "value": 399.8933333333334,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "points",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 75.30694719809252,
+   "median": 408.0,
+   "ci": [
+    368.8081533327852,
+    430.97851333388155
+   ],
+   "conditions": {
+    "added_latency": 50,
+    "measure": "score"
+   }
+  },
+  "score_mean_100ms": {
+   "kind": "descriptive",
+   "value": 351.57333333333327,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "points",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 70.14347201747762,
+   "median": 368.6666666666667,
+   "ci": [
+    322.61953113243976,
+    380.5271355342268
+   ],
+   "conditions": {
+    "added_latency": 100,
+    "measure": "score"
+   }
+  },
+  "score_mean_150ms": {
+   "kind": "descriptive",
+   "value": 311.92,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "points",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 63.431012394043755,
+   "median": 315.3333333333333,
+   "ci": [
+    285.73696495146476,
+    338.1030350485353
+   ],
+   "conditions": {
+    "added_latency": 150,
+    "measure": "score"
+   }
+  },
+  "score_mean_200ms": {
+   "kind": "descriptive",
+   "value": 282.9866666666667,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "points",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 56.458152316232976,
+   "median": 291.3333333333333,
+   "ci": [
+    259.68188679513685,
+    306.2914465381965
+   ],
+   "conditions": {
+    "added_latency": 200,
+    "measure": "score"
+   }
+  },
+  "accuracy_mean_0ms": {
+   "kind": "descriptive",
+   "value": 78.6206215077464,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "%",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 3.4974221003406036,
+   "median": 78.17444931709674,
+   "ci": [
+    77.1769566192866,
+    80.06428639620621
+   ],
+   "conditions": {
+    "added_latency": 0,
+    "measure": "accuracy"
+   }
+  },
+  "accuracy_mean_50ms": {
+   "kind": "descriptive",
+   "value": 74.92176869550325,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "%",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 4.930617460811677,
+   "median": 74.71719832211492,
+   "ci": [
+    72.8865098384418,
+    76.9570275525647
+   ],
+   "conditions": {
+    "added_latency": 50,
+    "measure": "accuracy"
+   }
+  },
+  "accuracy_mean_100ms": {
+   "kind": "descriptive",
+   "value": 72.70077271701844,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "%",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 5.250294090637341,
+   "median": 73.03094606542882,
+   "ci": [
+    70.53355783266034,
+    74.86798760137654
+   ],
+   "conditions": {
+    "added_latency": 100,
+    "measure": "accuracy"
+   }
+  },
+  "accuracy_mean_150ms": {
+   "kind": "descriptive",
+   "value": 70.01500601249916,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "%",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 4.571708054180993,
+   "median": 70.48892942189796,
+   "ci": [
+    68.12789767705767,
+    71.90211434794064
+   ],
+   "conditions": {
+    "added_latency": 150,
+    "measure": "accuracy"
+   }
+  },
+  "accuracy_mean_200ms": {
+   "kind": "descriptive",
+   "value": 68.74724606093548,
+   "source": "analysis/analyze.py:summarize",
+   "unit": "%",
+   "n": 25,
+   "n_unit": "participants",
+   "sd": 4.216203743548186,
+   "median": 69.04751921733053,
+   "ci": [
+    67.00688269256753,
+    70.48760942930343
+   ],
+   "conditions": {
+    "added_latency": 200,
+    "measure": "accuracy"
+   }
+  },
+  "qoe_mauchly_latency": {
+   "kind": "test",
+   "value": 0.8729150214741669,
+   "source": "analysis/analyze.py:omnibus",
+   "test": "Mauchly's test of sphericity",
+   "stat_name": "W",
+   "df": 9.0,
+   "p": 0.9624102299752648,
+   "n": 25,
+   "n_unit": "participants",
+   "note": "chi2 = 3.05"
+  },
+  "qoe_gg_epsilon_latency": {
+   "kind": "effect",
+   "value": 0.9416333329221472,
+   "source": "analysis/analyze.py:omnibus",
+   "note": "Greenhouse-Geisser epsilon",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "qoe_anova_latency": {
+   "kind": "test",
+   "value": 111.8074849597632,
+   "source": "analysis/analyze.py:omnibus",
+   "test": "one-way within-subjects ANOVA",
+   "stat_name": "F",
+   "df": [
+    4,
+    96
+   ],
+   "p": 3.002225457075471e-35,
+   "effect": {
+    "name": "eta2p",
+    "value": 0.8232792544011055
+   },
+   "n": 25,
+   "n_unit": "participants",
+   "note": "sphericity not rejected; uncorrected df",
+   "conditions": {
+    "measure": "qoe"
+   }
+  },
+  "score_mauchly_latency": {
+   "kind": "test",
+   "value": 0.5289458005895225,
+   "source": "analysis/analyze.py:omnibus",
+   "test": "Mauchly's test of sphericity",
+   "stat_name": "W",
+   "df": 9.0,
+   "p": 0.11282436745727216,
+   "n": 25,
+   "n_unit": "participants",
+   "note": "chi2 = 14.28"
+  },
+  "score_gg_epsilon_latency": {
+   "kind": "effect",
+   "value": 0.7496887845737685,
+   "source": "analysis/analyze.py:omnibus",
+   "note": "Greenhouse-Geisser epsilon",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "score_anova_latency": {
+   "kind": "test",
+   "value": 300.4783370976333,
+   "source": "analysis/analyze.py:omnibus",
+   "test": "one-way within-subjects ANOVA",
+   "stat_name": "F",
+   "df": [
+    4,
+    96
+   ],
+   "p": 2.348315921314444e-53,
+   "effect": {
+    "name": "eta2p",
+    "value": 0.9260351239017274
+   },
+   "n": 25,
+   "n_unit": "participants",
+   "note": "sphericity not rejected; uncorrected df",
+   "conditions": {
+    "measure": "score"
+   }
+  },
+  "accuracy_mauchly_latency": {
+   "kind": "test",
+   "value": 0.5744118811730528,
+   "source": "analysis/analyze.py:omnibus",
+   "test": "Mauchly's test of sphericity",
+   "stat_name": "W",
+   "df": 9.0,
+   "p": 0.19024201713027178,
+   "n": 25,
+   "n_unit": "participants",
+   "note": "chi2 = 12.43"
+  },
+  "accuracy_gg_epsilon_latency": {
+   "kind": "effect",
+   "value": 0.785537296150468,
+   "source": "analysis/analyze.py:omnibus",
+   "note": "Greenhouse-Geisser epsilon",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "accuracy_anova_latency": {
+   "kind": "test",
+   "value": 59.25475480775722,
+   "source": "analysis/analyze.py:omnibus",
+   "test": "one-way within-subjects ANOVA",
+   "stat_name": "F",
+   "df": [
+    4,
+    96
+   ],
+   "p": 4.13609706494269e-25,
+   "effect": {
+    "name": "eta2p",
+    "value": 0.7117281763015437
+   },
+   "n": 25,
+   "n_unit": "participants",
+   "note": "sphericity not rejected; uncorrected df",
+   "conditions": {
+    "measure": "accuracy"
+   }
+  },
+  "qoe_friedman_latency": {
+   "kind": "test",
+   "value": 88.4863731656185,
+   "source": "analysis/analyze.py:omnibus",
+   "test": "Friedman test",
+   "stat_name": "chi2",
+   "df": 4,
+   "p": 2.7604595711027176e-18,
+   "n": 25,
+   "n_unit": "participants",
+   "note": "robustness check on per-participant mean QoE"
+  },
+  "alpha_bonferroni_4": {
+   "kind": "design",
+   "value": 0.0125,
+   "source": "analysis/analyze.py:paired_tests",
+   "note": "0.05 / 4"
+  },
+  "alpha": {
+   "kind": "design",
+   "value": 0.05,
+   "source": "analysis/analyze.py:paired_tests"
+  },
+  "qoe_paired_0_vs_50": {
+   "kind": "test",
+   "value": -4.452385149376681,
+   "source": "analysis/analyze.py:paired_tests",
+   "test": "paired t-test",
+   "stat_name": "t",
+   "df": 24,
+   "p": 0.00016718218886385507,
+   "correction": "Bonferroni (4 comparisons)",
+   "effect": {
+    "name": "dz",
+    "value": -0.8904770298753365
+   },
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_50ms"
+   ],
+   "n": 25,
+   "n_unit": "participants",
+   "conditions": {
+    "measure": "qoe",
+    "added_latency": 50
+   },
+   "note": "Bonferroni-adjusted p = 0.000669; dz = mean(b - a) / SD(b - a)"
+  },
+  "qoe_p_bonferroni_0_vs_50": {
+   "kind": "test",
+   "value": 0.0006687287554554203,
+   "source": "analysis/analyze.py:paired_tests",
+   "p": 0.0006687287554554203,
+   "test": "paired t-test",
+   "stat_name": "t",
+   "correction": "Bonferroni (4 comparisons)",
+   "note": "Bonferroni-adjusted p stored as value",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_50ms"
+   ]
+  },
+  "qoe_diff_0_to_50": {
+   "kind": "comparison",
+   "value": -0.46000000000000013,
+   "source": "analysis/analyze.py:changes",
+   "unit": "1-5",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_50ms"
+   ],
+   "formula": "b - a",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "qoe_pct_change_0_to_50": {
+   "kind": "comparison",
+   "value": -10.43872919818457,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_50ms"
+   ],
+   "formula": "(b - a) / a * 100"
+  },
+  "qoe_pct_change_abs_0_to_50": {
+   "kind": "comparison",
+   "value": 10.43872919818457,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_50ms"
+   ],
+   "formula": "abs((b - a) / a * 100)",
+   "note": "positive number for 'lower' wording"
+  },
+  "qoe_paired_0_vs_100": {
+   "kind": "test",
+   "value": -9.850810197057983,
+   "source": "analysis/analyze.py:paired_tests",
+   "test": "paired t-test",
+   "stat_name": "t",
+   "df": 24,
+   "p": 6.58735314663357e-10,
+   "correction": "Bonferroni (4 comparisons)",
+   "effect": {
+    "name": "dz",
+    "value": -1.9701620394115964
+   },
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_100ms"
+   ],
+   "n": 25,
+   "n_unit": "participants",
+   "conditions": {
+    "measure": "qoe",
+    "added_latency": 100
+   },
+   "note": "Bonferroni-adjusted p = 0.000000; dz = mean(b - a) / SD(b - a)"
+  },
+  "qoe_p_bonferroni_0_vs_100": {
+   "kind": "test",
+   "value": 2.634941258653428e-09,
+   "source": "analysis/analyze.py:paired_tests",
+   "p": 2.634941258653428e-09,
+   "test": "paired t-test",
+   "stat_name": "t",
+   "correction": "Bonferroni (4 comparisons)",
+   "note": "Bonferroni-adjusted p stored as value",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_100ms"
+   ]
+  },
+  "qoe_diff_0_to_100": {
+   "kind": "comparison",
+   "value": -0.9666666666666667,
+   "source": "analysis/analyze.py:changes",
+   "unit": "1-5",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_100ms"
+   ],
+   "formula": "b - a",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "qoe_pct_change_0_to_100": {
+   "kind": "comparison",
+   "value": -21.936459909228436,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_100ms"
+   ],
+   "formula": "(b - a) / a * 100"
+  },
+  "qoe_pct_change_abs_0_to_100": {
+   "kind": "comparison",
+   "value": 21.936459909228436,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_100ms"
+   ],
+   "formula": "abs((b - a) / a * 100)",
+   "note": "positive number for 'lower' wording"
+  },
+  "qoe_paired_0_vs_150": {
+   "kind": "test",
+   "value": -12.285671878223727,
+   "source": "analysis/analyze.py:paired_tests",
+   "test": "paired t-test",
+   "stat_name": "t",
+   "df": 24,
+   "p": 7.66774854566943e-12,
+   "correction": "Bonferroni (4 comparisons)",
+   "effect": {
+    "name": "dz",
+    "value": -2.4571343756447455
+   },
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_150ms"
+   ],
+   "n": 25,
+   "n_unit": "participants",
+   "conditions": {
+    "measure": "qoe",
+    "added_latency": 150
+   },
+   "note": "Bonferroni-adjusted p = 0.000000; dz = mean(b - a) / SD(b - a)"
+  },
+  "qoe_p_bonferroni_0_vs_150": {
+   "kind": "test",
+   "value": 3.067099418267772e-11,
+   "source": "analysis/analyze.py:paired_tests",
+   "p": 3.067099418267772e-11,
+   "test": "paired t-test",
+   "stat_name": "t",
+   "correction": "Bonferroni (4 comparisons)",
+   "note": "Bonferroni-adjusted p stored as value",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_150ms"
+   ]
+  },
+  "qoe_diff_0_to_150": {
+   "kind": "comparison",
+   "value": -1.34,
+   "source": "analysis/analyze.py:changes",
+   "unit": "1-5",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_150ms"
+   ],
+   "formula": "b - a",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "qoe_pct_change_0_to_150": {
+   "kind": "comparison",
+   "value": -30.408472012102866,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_150ms"
+   ],
+   "formula": "(b - a) / a * 100"
+  },
+  "qoe_pct_change_abs_0_to_150": {
+   "kind": "comparison",
+   "value": 30.408472012102866,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_150ms"
+   ],
+   "formula": "abs((b - a) / a * 100)",
+   "note": "positive number for 'lower' wording"
+  },
+  "qoe_paired_0_vs_200": {
+   "kind": "test",
+   "value": -17.971969876583184,
+   "source": "analysis/analyze.py:paired_tests",
+   "test": "paired t-test",
+   "stat_name": "t",
+   "df": 24,
+   "p": 1.9968635670708818e-15,
+   "correction": "Bonferroni (4 comparisons)",
+   "effect": {
+    "name": "dz",
+    "value": -3.594393975316637
+   },
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_200ms"
+   ],
+   "n": 25,
+   "n_unit": "participants",
+   "conditions": {
+    "measure": "qoe",
+    "added_latency": 200
+   },
+   "note": "Bonferroni-adjusted p = 0.000000; dz = mean(b - a) / SD(b - a)"
+  },
+  "qoe_p_bonferroni_0_vs_200": {
+   "kind": "test",
+   "value": 7.987454268283527e-15,
+   "source": "analysis/analyze.py:paired_tests",
+   "p": 7.987454268283527e-15,
+   "test": "paired t-test",
+   "stat_name": "t",
+   "correction": "Bonferroni (4 comparisons)",
+   "note": "Bonferroni-adjusted p stored as value",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_200ms"
+   ]
+  },
+  "qoe_diff_0_to_200": {
+   "kind": "comparison",
+   "value": -1.8600000000000003,
+   "source": "analysis/analyze.py:changes",
+   "unit": "1-5",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_200ms"
+   ],
+   "formula": "b - a",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "qoe_pct_change_0_to_200": {
+   "kind": "comparison",
+   "value": -42.20877458396368,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_200ms"
+   ],
+   "formula": "(b - a) / a * 100"
+  },
+  "qoe_pct_change_abs_0_to_200": {
+   "kind": "comparison",
+   "value": 42.20877458396368,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_200ms"
+   ],
+   "formula": "abs((b - a) / a * 100)",
+   "note": "positive number for 'lower' wording"
+  },
+  "qoe_n_sig_baseline": {
+   "kind": "count",
+   "value": 4.0,
+   "source": "analysis/analyze.py:paired_tests",
+   "n": 4,
+   "n_unit": "comparisons",
+   "note": "contrasts with raw p below 0.05 / 4"
+  },
+  "score_paired_0_vs_50": {
+   "kind": "test",
+   "value": -8.93415416151853,
+   "source": "analysis/analyze.py:paired_tests",
+   "test": "paired t-test",
+   "stat_name": "t",
+   "df": 24,
+   "p": 4.233587682118274e-09,
+   "correction": "Bonferroni (4 comparisons)",
+   "effect": {
+    "name": "dz",
+    "value": -1.7868308323037059
+   },
+   "of": [
+    "score_mean_0ms",
+    "score_mean_50ms"
+   ],
+   "n": 25,
+   "n_unit": "participants",
+   "conditions": {
+    "measure": "score",
+    "added_latency": 50
+   },
+   "note": "Bonferroni-adjusted p = 0.000000; dz = mean(b - a) / SD(b - a)"
+  },
+  "score_p_bonferroni_0_vs_50": {
+   "kind": "test",
+   "value": 1.6934350728473097e-08,
+   "source": "analysis/analyze.py:paired_tests",
+   "p": 1.6934350728473097e-08,
+   "test": "paired t-test",
+   "stat_name": "t",
+   "correction": "Bonferroni (4 comparisons)",
+   "note": "Bonferroni-adjusted p stored as value",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_50ms"
+   ]
+  },
+  "score_diff_0_to_50": {
+   "kind": "comparison",
+   "value": -46.85333333333334,
+   "source": "analysis/analyze.py:changes",
+   "unit": "points",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_50ms"
+   ],
+   "formula": "b - a",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "score_pct_change_0_to_50": {
+   "kind": "comparison",
+   "value": -10.48767384945979,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_50ms"
+   ],
+   "formula": "(b - a) / a * 100"
+  },
+  "score_pct_change_abs_0_to_50": {
+   "kind": "comparison",
+   "value": 10.48767384945979,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_50ms"
+   ],
+   "formula": "abs((b - a) / a * 100)",
+   "note": "positive number for 'lower' wording"
+  },
+  "score_paired_0_vs_100": {
+   "kind": "test",
+   "value": -20.181557860991397,
+   "source": "analysis/analyze.py:paired_tests",
+   "test": "paired t-test",
+   "stat_name": "t",
+   "df": 24,
+   "p": 1.458826884700044e-16,
+   "correction": "Bonferroni (4 comparisons)",
+   "effect": {
+    "name": "dz",
+    "value": -4.03631157219828
+   },
+   "of": [
+    "score_mean_0ms",
+    "score_mean_100ms"
+   ],
+   "n": 25,
+   "n_unit": "participants",
+   "conditions": {
+    "measure": "score",
+    "added_latency": 100
+   },
+   "note": "Bonferroni-adjusted p = 0.000000; dz = mean(b - a) / SD(b - a)"
+  },
+  "score_p_bonferroni_0_vs_100": {
+   "kind": "test",
+   "value": 5.835307538800176e-16,
+   "source": "analysis/analyze.py:paired_tests",
+   "p": 5.835307538800176e-16,
+   "test": "paired t-test",
+   "stat_name": "t",
+   "correction": "Bonferroni (4 comparisons)",
+   "note": "Bonferroni-adjusted p stored as value",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_100ms"
+   ]
+  },
+  "score_diff_0_to_100": {
+   "kind": "comparison",
+   "value": -95.17333333333332,
+   "source": "analysis/analyze.py:changes",
+   "unit": "points",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_100ms"
+   ],
+   "formula": "b - a",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "score_pct_change_0_to_100": {
+   "kind": "comparison",
+   "value": -21.303647107980677,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_100ms"
+   ],
+   "formula": "(b - a) / a * 100"
+  },
+  "score_pct_change_abs_0_to_100": {
+   "kind": "comparison",
+   "value": 21.303647107980677,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_100ms"
+   ],
+   "formula": "abs((b - a) / a * 100)",
+   "note": "positive number for 'lower' wording"
+  },
+  "score_paired_0_vs_150": {
+   "kind": "test",
+   "value": -25.311969960040347,
+   "source": "analysis/analyze.py:paired_tests",
+   "test": "paired t-test",
+   "stat_name": "t",
+   "df": 24,
+   "p": 8.048838614171394e-19,
+   "correction": "Bonferroni (4 comparisons)",
+   "effect": {
+    "name": "dz",
+    "value": -5.062393992008069
+   },
+   "of": [
+    "score_mean_0ms",
+    "score_mean_150ms"
+   ],
+   "n": 25,
+   "n_unit": "participants",
+   "conditions": {
+    "measure": "score",
+    "added_latency": 150
+   },
+   "note": "Bonferroni-adjusted p = 0.000000; dz = mean(b - a) / SD(b - a)"
+  },
+  "score_p_bonferroni_0_vs_150": {
+   "kind": "test",
+   "value": 3.2195354456685576e-18,
+   "source": "analysis/analyze.py:paired_tests",
+   "p": 3.2195354456685576e-18,
+   "test": "paired t-test",
+   "stat_name": "t",
+   "correction": "Bonferroni (4 comparisons)",
+   "note": "Bonferroni-adjusted p stored as value",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_150ms"
+   ]
+  },
+  "score_diff_0_to_150": {
+   "kind": "comparison",
+   "value": -134.82666666666668,
+   "source": "analysis/analyze.py:changes",
+   "unit": "points",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_150ms"
+   ],
+   "formula": "b - a",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "score_pct_change_0_to_150": {
+   "kind": "comparison",
+   "value": -30.17966931295887,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_150ms"
+   ],
+   "formula": "(b - a) / a * 100"
+  },
+  "score_pct_change_abs_0_to_150": {
+   "kind": "comparison",
+   "value": 30.17966931295887,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_150ms"
+   ],
+   "formula": "abs((b - a) / a * 100)",
+   "note": "positive number for 'lower' wording"
+  },
+  "score_paired_0_vs_200": {
+   "kind": "test",
+   "value": -25.110610059197658,
+   "source": "analysis/analyze.py:paired_tests",
+   "test": "paired t-test",
+   "stat_name": "t",
+   "df": 24,
+   "p": 9.68431077666095e-19,
+   "correction": "Bonferroni (4 comparisons)",
+   "effect": {
+    "name": "dz",
+    "value": -5.0221220118395316
+   },
+   "of": [
+    "score_mean_0ms",
+    "score_mean_200ms"
+   ],
+   "n": 25,
+   "n_unit": "participants",
+   "conditions": {
+    "measure": "score",
+    "added_latency": 200
+   },
+   "note": "Bonferroni-adjusted p = 0.000000; dz = mean(b - a) / SD(b - a)"
+  },
+  "score_p_bonferroni_0_vs_200": {
+   "kind": "test",
+   "value": 3.87372431066438e-18,
+   "source": "analysis/analyze.py:paired_tests",
+   "p": 3.87372431066438e-18,
+   "test": "paired t-test",
+   "stat_name": "t",
+   "correction": "Bonferroni (4 comparisons)",
+   "note": "Bonferroni-adjusted p stored as value",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_200ms"
+   ]
+  },
+  "score_diff_0_to_200": {
+   "kind": "comparison",
+   "value": -163.76000000000002,
+   "source": "analysis/analyze.py:changes",
+   "unit": "points",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_200ms"
+   ],
+   "formula": "b - a",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "score_pct_change_0_to_200": {
+   "kind": "comparison",
+   "value": -36.65612129170894,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_200ms"
+   ],
+   "formula": "(b - a) / a * 100"
+  },
+  "score_pct_change_abs_0_to_200": {
+   "kind": "comparison",
+   "value": 36.65612129170894,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_200ms"
+   ],
+   "formula": "abs((b - a) / a * 100)",
+   "note": "positive number for 'lower' wording"
+  },
+  "score_n_sig_baseline": {
+   "kind": "count",
+   "value": 4.0,
+   "source": "analysis/analyze.py:paired_tests",
+   "n": 4,
+   "n_unit": "comparisons",
+   "note": "contrasts with raw p below 0.05 / 4"
+  },
+  "accuracy_paired_0_vs_50": {
+   "kind": "test",
+   "value": -4.667195768514156,
+   "source": "analysis/analyze.py:paired_tests",
+   "test": "paired t-test",
+   "stat_name": "t",
+   "df": 24,
+   "p": 9.67929548804255e-05,
+   "correction": "Bonferroni (4 comparisons)",
+   "effect": {
+    "name": "dz",
+    "value": -0.9334391537028311
+   },
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_50ms"
+   ],
+   "n": 25,
+   "n_unit": "participants",
+   "conditions": {
+    "measure": "accuracy",
+    "added_latency": 50
+   },
+   "note": "Bonferroni-adjusted p = 0.000387; dz = mean(b - a) / SD(b - a)"
+  },
+  "accuracy_p_bonferroni_0_vs_50": {
+   "kind": "test",
+   "value": 0.000387171819521702,
+   "source": "analysis/analyze.py:paired_tests",
+   "p": 0.000387171819521702,
+   "test": "paired t-test",
+   "stat_name": "t",
+   "correction": "Bonferroni (4 comparisons)",
+   "note": "Bonferroni-adjusted p stored as value",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_50ms"
+   ]
+  },
+  "accuracy_diff_0_to_50": {
+   "kind": "comparison",
+   "value": -3.6988528122431523,
+   "source": "analysis/analyze.py:changes",
+   "unit": "percentage points",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_50ms"
+   ],
+   "formula": "b - a",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "accuracy_pct_change_0_to_50": {
+   "kind": "comparison",
+   "value": -4.704685286516994,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_50ms"
+   ],
+   "formula": "(b - a) / a * 100"
+  },
+  "accuracy_pct_change_abs_0_to_50": {
+   "kind": "comparison",
+   "value": 4.704685286516994,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_50ms"
+   ],
+   "formula": "abs((b - a) / a * 100)",
+   "note": "positive number for 'lower' wording"
+  },
+  "accuracy_paired_0_vs_100": {
+   "kind": "test",
+   "value": -6.899901322678644,
+   "source": "analysis/analyze.py:paired_tests",
+   "test": "paired t-test",
+   "stat_name": "t",
+   "df": 24,
+   "p": 3.897865384080127e-07,
+   "correction": "Bonferroni (4 comparisons)",
+   "effect": {
+    "name": "dz",
+    "value": -1.3799802645357289
+   },
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_100ms"
+   ],
+   "n": 25,
+   "n_unit": "participants",
+   "conditions": {
+    "measure": "accuracy",
+    "added_latency": 100
+   },
+   "note": "Bonferroni-adjusted p = 0.000002; dz = mean(b - a) / SD(b - a)"
+  },
+  "accuracy_p_bonferroni_0_vs_100": {
+   "kind": "test",
+   "value": 1.5591461536320507e-06,
+   "source": "analysis/analyze.py:paired_tests",
+   "p": 1.5591461536320507e-06,
+   "test": "paired t-test",
+   "stat_name": "t",
+   "correction": "Bonferroni (4 comparisons)",
+   "note": "Bonferroni-adjusted p stored as value",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_100ms"
+   ]
+  },
+  "accuracy_diff_0_to_100": {
+   "kind": "comparison",
+   "value": -5.91984879072796,
+   "source": "analysis/analyze.py:changes",
+   "unit": "percentage points",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_100ms"
+   ],
+   "formula": "b - a",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "accuracy_pct_change_0_to_100": {
+   "kind": "comparison",
+   "value": -7.529638760416938,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_100ms"
+   ],
+   "formula": "(b - a) / a * 100"
+  },
+  "accuracy_pct_change_abs_0_to_100": {
+   "kind": "comparison",
+   "value": 7.529638760416938,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_100ms"
+   ],
+   "formula": "abs((b - a) / a * 100)",
+   "note": "positive number for 'lower' wording"
+  },
+  "accuracy_paired_0_vs_150": {
+   "kind": "test",
+   "value": -10.664217810210918,
+   "source": "analysis/analyze.py:paired_tests",
+   "test": "paired t-test",
+   "stat_name": "t",
+   "df": 24,
+   "p": 1.3797148634310468e-10,
+   "correction": "Bonferroni (4 comparisons)",
+   "effect": {
+    "name": "dz",
+    "value": -2.1328435620421837
+   },
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_150ms"
+   ],
+   "n": 25,
+   "n_unit": "participants",
+   "conditions": {
+    "measure": "accuracy",
+    "added_latency": 150
+   },
+   "note": "Bonferroni-adjusted p = 0.000000; dz = mean(b - a) / SD(b - a)"
+  },
+  "accuracy_p_bonferroni_0_vs_150": {
+   "kind": "test",
+   "value": 5.518859453724187e-10,
+   "source": "analysis/analyze.py:paired_tests",
+   "p": 5.518859453724187e-10,
+   "test": "paired t-test",
+   "stat_name": "t",
+   "correction": "Bonferroni (4 comparisons)",
+   "note": "Bonferroni-adjusted p stored as value",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_150ms"
+   ]
+  },
+  "accuracy_diff_0_to_150": {
+   "kind": "comparison",
+   "value": -8.605615495247239,
+   "source": "analysis/analyze.py:changes",
+   "unit": "percentage points",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_150ms"
+   ],
+   "formula": "b - a",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "accuracy_pct_change_0_to_150": {
+   "kind": "comparison",
+   "value": -10.945748494750003,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_150ms"
+   ],
+   "formula": "(b - a) / a * 100"
+  },
+  "accuracy_pct_change_abs_0_to_150": {
+   "kind": "comparison",
+   "value": 10.945748494750003,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_150ms"
+   ],
+   "formula": "abs((b - a) / a * 100)",
+   "note": "positive number for 'lower' wording"
+  },
+  "accuracy_paired_0_vs_200": {
+   "kind": "test",
+   "value": -18.648136469161155,
+   "source": "analysis/analyze.py:paired_tests",
+   "test": "paired t-test",
+   "stat_name": "t",
+   "df": 24,
+   "p": 8.712423421218887e-16,
+   "correction": "Bonferroni (4 comparisons)",
+   "effect": {
+    "name": "dz",
+    "value": -3.7296272938322304
+   },
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_200ms"
+   ],
+   "n": 25,
+   "n_unit": "participants",
+   "conditions": {
+    "measure": "accuracy",
+    "added_latency": 200
+   },
+   "note": "Bonferroni-adjusted p = 0.000000; dz = mean(b - a) / SD(b - a)"
+  },
+  "accuracy_p_bonferroni_0_vs_200": {
+   "kind": "test",
+   "value": 3.484969368487555e-15,
+   "source": "analysis/analyze.py:paired_tests",
+   "p": 3.484969368487555e-15,
+   "test": "paired t-test",
+   "stat_name": "t",
+   "correction": "Bonferroni (4 comparisons)",
+   "note": "Bonferroni-adjusted p stored as value",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_200ms"
+   ]
+  },
+  "accuracy_diff_0_to_200": {
+   "kind": "comparison",
+   "value": -9.873375446810915,
+   "source": "analysis/analyze.py:changes",
+   "unit": "percentage points",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_200ms"
+   ],
+   "formula": "b - a",
+   "n": 25,
+   "n_unit": "participants"
+  },
+  "accuracy_pct_change_0_to_200": {
+   "kind": "comparison",
+   "value": -12.558251585225783,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_200ms"
+   ],
+   "formula": "(b - a) / a * 100"
+  },
+  "accuracy_pct_change_abs_0_to_200": {
+   "kind": "comparison",
+   "value": 12.558251585225783,
+   "source": "analysis/analyze.py:changes",
+   "unit": "%",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_200ms"
+   ],
+   "formula": "abs((b - a) / a * 100)",
+   "note": "positive number for 'lower' wording"
+  },
+  "accuracy_n_sig_baseline": {
+   "kind": "count",
+   "value": 4.0,
+   "source": "analysis/analyze.py:paired_tests",
+   "n": 4,
+   "n_unit": "comparisons",
+   "note": "contrasts with raw p below 0.05 / 4"
+  },
+  "qoe_step_abs_0_to_50": {
+   "kind": "comparison",
+   "value": 0.45999999999999996,
+   "source": "analysis/analyze.py:changes",
+   "unit": "1-5",
+   "of": [
+    "qoe_mean_0ms",
+    "qoe_mean_50ms"
+   ],
+   "formula": "abs(b - a)",
+   "note": "size of the drop between adjacent levels"
+  },
+  "qoe_step_abs_50_to_100": {
+   "kind": "comparison",
+   "value": 0.5066666666666664,
+   "source": "analysis/analyze.py:changes",
+   "unit": "1-5",
+   "of": [
+    "qoe_mean_50ms",
+    "qoe_mean_100ms"
+   ],
+   "formula": "abs(b - a)",
+   "note": "size of the drop between adjacent levels"
+  },
+  "qoe_step_abs_100_to_150": {
+   "kind": "comparison",
+   "value": 0.3733333333333331,
+   "source": "analysis/analyze.py:changes",
+   "unit": "1-5",
+   "of": [
+    "qoe_mean_100ms",
+    "qoe_mean_150ms"
+   ],
+   "formula": "abs(b - a)",
+   "note": "size of the drop between adjacent levels"
+  },
+  "qoe_step_abs_150_to_200": {
+   "kind": "comparison",
+   "value": 0.52,
+   "source": "analysis/analyze.py:changes",
+   "unit": "1-5",
+   "of": [
+    "qoe_mean_150ms",
+    "qoe_mean_200ms"
+   ],
+   "formula": "abs(b - a)",
+   "note": "size of the drop between adjacent levels"
+  },
+  "score_step_abs_0_to_50": {
+   "kind": "comparison",
+   "value": 46.853333333333296,
+   "source": "analysis/analyze.py:changes",
+   "unit": "points",
+   "of": [
+    "score_mean_0ms",
+    "score_mean_50ms"
+   ],
+   "formula": "abs(b - a)",
+   "note": "size of the drop between adjacent levels"
+  },
+  "score_step_abs_50_to_100": {
+   "kind": "comparison",
+   "value": 48.32000000000011,
+   "source": "analysis/analyze.py:changes",
+   "unit": "points",
+   "of": [
+    "score_mean_50ms",
+    "score_mean_100ms"
+   ],
+   "formula": "abs(b - a)",
+   "note": "size of the drop between adjacent levels"
+  },
+  "score_step_abs_100_to_150": {
+   "kind": "comparison",
+   "value": 39.65333333333325,
+   "source": "analysis/analyze.py:changes",
+   "unit": "points",
+   "of": [
+    "score_mean_100ms",
+    "score_mean_150ms"
+   ],
+   "formula": "abs(b - a)",
+   "note": "size of the drop between adjacent levels"
+  },
+  "score_step_abs_150_to_200": {
+   "kind": "comparison",
+   "value": 28.933333333333337,
+   "source": "analysis/analyze.py:changes",
+   "unit": "points",
+   "of": [
+    "score_mean_150ms",
+    "score_mean_200ms"
+   ],
+   "formula": "abs(b - a)",
+   "note": "size of the drop between adjacent levels"
+  },
+  "accuracy_step_abs_0_to_50": {
+   "kind": "comparison",
+   "value": 3.6988528122431603,
+   "source": "analysis/analyze.py:changes",
+   "unit": "percentage points",
+   "of": [
+    "accuracy_mean_0ms",
+    "accuracy_mean_50ms"
+   ],
+   "formula": "abs(b - a)",
+   "note": "size of the drop between adjacent levels"
+  },
+  "accuracy_step_abs_50_to_100": {
+   "kind": "comparison",
+   "value": 2.220995978484808,
+   "source": "analysis/analyze.py:changes",
+   "unit": "percentage points",
+   "of": [
+    "accuracy_mean_50ms",
+    "accuracy_mean_100ms"
+   ],
+   "formula": "abs(b - a)",
+   "note": "size of the drop between adjacent levels"
+  },
+  "accuracy_step_abs_100_to_150": {
+   "kind": "comparison",
+   "value": 2.6857667045192812,
+   "source": "analysis/analyze.py:changes",
+   "unit": "percentage points",
+   "of": [
+    "accuracy_mean_100ms",
+    "accuracy_mean_150ms"
+   ],
+   "formula": "abs(b - a)",
+   "note": "size of the drop between adjacent levels"
+  },
+  "accuracy_step_abs_150_to_200": {
+   "kind": "comparison",
+   "value": 1.2677599515636757,
+   "source": "analysis/analyze.py:changes",
+   "unit": "percentage points",
+   "of": [
+    "accuracy_mean_150ms",
+    "accuracy_mean_200ms"
+   ],
+   "formula": "abs(b - a)",
+   "note": "size of the drop between adjacent levels"
+  },
+  "qoe_fit_latency": {
+   "kind": "fit",
+   "value": -0.009199999999999996,
+   "source": "analysis/analyze.py:fit_models",
+   "model": "linear",
+   "params": {
+    "slope": -0.009199999999999996,
+    "intercept": 4.401333333333333
+   },
+   "r2": 0.9980964679837655,
+   "p": 3.526771583815349e-05,
+   "n": 5,
+   "n_unit": "conditions",
+   "df": 3,
+   "conditions": {
+    "measure": "qoe"
+   }
+  },
+  "qoe_slope_per_10ms": {
+   "kind": "comparison",
+   "value": -0.09199999999999997,
+   "source": "analysis/analyze.py:fit_models",
+   "unit": "1-5",
+   "of": [
+    "qoe_fit_latency"
+   ],
+   "formula": "slope * 10"
+  },
+  "qoe_slope_per_10ms_abs": {
+   "kind": "comparison",
+   "value": 0.09199999999999997,
+   "source": "analysis/analyze.py:fit_models",
+   "unit": "1-5",
+   "of": [
+    "qoe_fit_latency"
+   ],
+   "formula": "abs(slope * 10)"
+  },
+  "qoe_intercept_latency": {
+   "kind": "fit",
+   "value": 4.401333333333333,
+   "source": "analysis/analyze.py:fit_models",
+   "model": "linear",
+   "n": 5,
+   "n_unit": "conditions",
+   "params": {
+    "intercept": 4.401333333333333
+   },
+   "note": "intercept of the linear fit (value at 0 ms added)"
+  },
+  "score_fit_latency": {
+   "kind": "fit",
+   "value": -0.8309866666666667,
+   "source": "analysis/analyze.py:fit_models",
+   "model": "linear",
+   "params": {
+    "slope": -0.8309866666666667,
+    "intercept": 441.72266666666667
+   },
+   "r2": 0.9909720870520231,
+   "p": 0.00036504823802881436,
+   "n": 5,
+   "n_unit": "conditions",
+   "df": 3,
+   "conditions": {
+    "measure": "score"
+   }
+  },
+  "score_slope_per_10ms": {
+   "kind": "comparison",
+   "value": -8.309866666666666,
+   "source": "analysis/analyze.py:fit_models",
+   "unit": "points",
+   "of": [
+    "score_fit_latency"
+   ],
+   "formula": "slope * 10"
+  },
+  "score_slope_per_10ms_abs": {
+   "kind": "comparison",
+   "value": 8.309866666666666,
+   "source": "analysis/analyze.py:fit_models",
+   "unit": "points",
+   "of": [
+    "score_fit_latency"
+   ],
+   "formula": "abs(slope * 10)"
+  },
+  "score_intercept_latency": {
+   "kind": "fit",
+   "value": 441.72266666666667,
+   "source": "analysis/analyze.py:fit_models",
+   "model": "linear",
+   "n": 5,
+   "n_unit": "conditions",
+   "params": {
+    "intercept": 441.72266666666667
+   },
+   "note": "intercept of the linear fit (value at 0 ms added)"
+  },
+  "accuracy_fit_latency": {
+   "kind": "fit",
+   "value": -0.04930702715325187,
+   "source": "analysis/analyze.py:fit_models",
+   "model": "linear",
+   "params": {
+    "slope": -0.04930702715325187,
+    "intercept": 77.93178571406573
+   },
+   "r2": 0.9744967353434358,
+   "p": 0.0017419611730234705,
+   "n": 5,
+   "n_unit": "conditions",
+   "df": 3,
+   "conditions": {
+    "measure": "accuracy"
+   }
+  },
+  "accuracy_slope_per_10ms": {
+   "kind": "comparison",
+   "value": -0.4930702715325187,
+   "source": "analysis/analyze.py:fit_models",
+   "unit": "percentage points",
+   "of": [
+    "accuracy_fit_latency"
+   ],
+   "formula": "slope * 10"
+  },
+  "accuracy_slope_per_10ms_abs": {
+   "kind": "comparison",
+   "value": 0.4930702715325187,
+   "source": "analysis/analyze.py:fit_models",
+   "unit": "percentage points",
+   "of": [
+    "accuracy_fit_latency"
+   ],
+   "formula": "abs(slope * 10)"
+  },
+  "accuracy_intercept_latency": {
+   "kind": "fit",
+   "value": 77.93178571406573,
+   "source": "analysis/analyze.py:fit_models",
+   "model": "linear",
+   "n": 5,
+   "n_unit": "conditions",
+   "params": {
+    "intercept": 77.93178571406573
+   },
+   "note": "intercept of the linear fit (value at 0 ms added)"
+  }
+ }
+}

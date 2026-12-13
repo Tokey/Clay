@@ -85,7 +85,7 @@ A round handles one level of the list, from the top, and is scored as a whole:
 4. Section and document stats with severity at least 3 (priorities 3 and 4).
 5. Rule warnings (priority 4), then the remaining stats and lexical items.
 
-Do not mix levels in one round: when a round mixes a passage rewrite with rule fixes, the score change cannot be attributed and a bad edit hides behind a good one.
+Do not mix levels in one round: when a round mixes a passage rewrite with rule fixes, the score change cannot be attributed and a bad edit hides behind a good one. The first restyle of a passage (module 06 with exemplars) is round 0 and is scored as a whole; the one-level rule applies from round 1.
 
 ## 5. How to fix each kind of action
 
@@ -173,6 +173,8 @@ Then:
 - Under 1,500 words the report sets `inconclusive: true`; the probability is unreliable. Use the rules and the stat advice, not the score.
 - `sections` scores only section types with at least 150 words; `chunks` need about 500 words.
 - To revise one section alone, score a file with only that section and treat the result as a guide. The paper-level score decides acceptance.
+- On a text under 1,500 words, accept a revision only if the blend rises by at least 0.02 (smaller steps are within the noise of short texts), or a rule or stat item is fixed without lowering it.
+- In an excerpt, the roadmap's semicolons inflate the semicolon rate, and the copy guard removes the fixed roadmap lead-in ("The rest of this paper is organized as follows"). Both are expected: in a whole paper they disappear into the totals. Do not reword the roadmap for an excerpt's score.
 - Abstracts are too short to score alone: check them against module 05 (Section 5: one paragraph, 110-200 words, the move order) and the rules.
 
 ## 10. Revision log

@@ -1,0 +1,7 @@
+\section{Discussion}
+
+Added input latency lowered QoE, score and accuracy in this target-selection game. QoE fell from 4.4 at 0 ms to 2.5 at 200 ms, which is 42\% lower. Score fell from 446.7 to 283.0 points (37\% lower), and accuracy fell from 78.6\% to 68.7\%, a drop of 9.9 percentage points. The paired t-tests of 0 ms against each level were all significant after a Bonferroni correction for 4 comparisons, including 50 ms for every measure. The 0 ms level still carried the 27.8 ms base latency of the testbed, so players at that level did not play with zero delay.
+
+The linear fits through the five means describe the trends well, with $R^2 = 0.998$ for QoE, 0.99 for score and 0.97 for accuracy. The steps between levels were not equal, however. Score dropped 46.9 points from 0 to 50 ms but 28.9 points from 150 to 200 ms. This suggests that the step from 0 to 50 ms cost players more score than the step from 150 to 200 ms, and a straight line may hide that difference. Prior work on target selection under latency may explain the pattern [CITE: prior work on latency and target-selection performance]. The cause in this game is unknown [FACT: cause of the larger early drop in score].
+
+The results suggest that players of this game may be affected by even small amounts of added latency. The smallest level tested, 50 ms, already differed from 0 ms on every measure, and levels between 0 and 50 ms were not tested. Developers of target-selection games should treat 50 ms of added latency as a measurable cost to QoE, score and accuracy.

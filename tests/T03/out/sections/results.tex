@@ -1,0 +1,97 @@
+\section{Results}
+\label{sec:results}
+
+% NOTE: the subsections "Testbed Check" and "Participants and Data Cleaning" would normally sit in Methods
+% (Hardware and Participants); they are kept here so that every number has one home.
+
+\subsection{Testbed Check}
+\label{sec:testbed}
+% Normally in Methods, Hardware part.
+The game ran at 144 f/s (6.9 ms frame time) on a 144 Hz monitor. The end-to-end latency was measured for each of the 373 analyzed rounds with a photodiode-based tool. With no added latency, the measured latency averaged 27.8 ms (SD = 2.3 ms), ranging from 22.4 ms to 32.7 ms. For the 50, 100, 150 and 200 ms levels, the measured means were 78.1 ms, 127.9 ms, 178.1 ms and 227.9 ms, respectively, with standard deviations of 2.2 ms to 2.9 ms across the five levels. After the base latency of 27.8 ms is removed, each mean is within 0.7\% of the level that was added. This shows that the testbed delivered the intended latencies.
+
+\subsection{Participants and Data Cleaning}
+\label{sec:participants}
+% Normally in Methods, Participants and Data Cleaning.
+Twenty-six students were recruited by email, and each session took about 25 minutes. One participant completed 6 of the 15 rounds and never played the 200 ms level, so this session is discarded. Two further rounds have no clicks logged, possibly because the game did not register any input, and these 2 rounds are removed from every analysis. The analysis therefore uses 25 participants and 373 rounds. The average participant age was about 25 years (M = 25.0, SD = 4.4), ranging from 18 to 31 years old, and 18 of them were male, 6 female and 1 non-binary. On average, participants rated their gaming skill as moderate (M = 3.4, SD = 1.0) on a scale from 1 (novice) to 5 (expert) and played 8.9 hours per week (SD = 6.3). Reaction time was not measured.
+
+\subsection{Analysis Method}
+\label{sec:analysis}
+% Normally in Methods, Analysis (or the start of Results in a student paper).
+Each of the three measures is averaged over a participant's rounds at one latency level, which gives one value per participant per level. QoE is the rating on a scale from 1 (bad) to 5 (excellent). Score is the game's score, with 10 points per hit and a loss of 2 points per miss. Accuracy is the hits divided by the clicks of a round, reported as a percent. Graphs show means with 95\% confidence intervals across the 25 participants. For each measure, a one-way within-subjects ANOVA tests the effect of added latency, and four paired t-tests compare 0 ms against each of the other levels. With four comparisons per measure, a Bonferroni correction gives $\alpha$ = 0.0125, which replaces $\alpha$ = 0.05 for these contrasts. Mauchly's test did not reject sphericity for any measure (p = 0.962 for QoE, p = 0.113 for score and p = 0.190 for accuracy), so the uncorrected degrees of freedom are used.
+
+\subsection{Quality of Experience}
+\label{sec:qoe}
+Figure~\ref{fig:qoe} shows QoE against added latency, as means with 95\% confidence intervals. The x-axis is the added latency in ms, and the y-axis is the QoE rating on the 1--5 scale. QoE falls sharply from 4.4 at 0 ms (SD = 0.4) to 2.5 at 200 ms (SD = 0.5), which is 42\% lower, and it falls at every level in between. A one-way within-subjects ANOVA confirmed a strong effect of added latency on QoE, $F(4, 96) = 111.81$, p < 0.001, with a partial eta squared of 0.82. Because QoE is a bounded rating, a Friedman test on the per-participant means was also run, and it agrees, $\chi^2(4) = 88.49$, p < 0.001. Already at 50 ms, QoE is 3.9 (SD = 0.4), noticeably lower than at 0 ms by 10\%, statistically significant for a paired t-test, $t(24) = -4.45$, p < 0.001, with a large effect size (dz = $-$0.89). For these participants and levels, each additional 10 ms lowers the mean rating by about 0.09 points.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/qoe_latency.pdf}
+  \caption{QoE against added latency. Points are mean QoE ratings of 25 participants with 95\% confidence intervals, and the line is a linear fit through the five means (R$^2$ = 0.998).}
+  \label{fig:qoe}
+\end{figure}
+
+\subsection{Performance}
+\label{sec:performance}
+Figure~\ref{fig:performance} shows score and accuracy against added latency, again as means with 95\% confidence intervals. Score falls from 446.7 points at 0 ms to 283.0 points at 200 ms, which is 37\% lower, and a one-way within-subjects ANOVA confirmed a strong effect, $F(4, 96) = 300.48$, p < 0.001, with a partial eta squared of 0.93. The drops shrink at the high end: score falls by 46.9 points between 0 and 50 ms but by 28.9 points between 150 and 200 ms, possibly because the scores approach a floor that the game's rules set for slower players.
+
+Accuracy decreases from 78.6\% at 0 ms to 68.7\% at 200 ms, a gap of 9.9 percentage points, or 13\% relative to the 0 ms mean, and the effect of latency is statistically significant, $F(4, 96) = 59.25$, p < 0.001, with a partial eta squared of 0.71. The steps are smaller than the steps for score, with 3.7 percentage points between 0 and 50 ms and 1.3 percentage points between 150 and 200 ms. Taken together, higher latency lowered both the score and the share of clicks that hit a target, and the rates of change are about 8.3 points and 0.5 percentage points per 10 ms for score and accuracy.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/performance_latency.pdf}
+  \caption{Score and accuracy against added latency. Points are means of 25 participants with 95\% confidence intervals, for score in points (left) and accuracy as a percent of clicks that hit (right).}
+  \label{fig:performance}
+\end{figure}
+
+\subsection{Significance of the Contrasts}
+\label{sec:contrasts}
+Table~\ref{tab:means} lists the means and Table~\ref{tab:contrasts} gives paired t-tests of 0 ms against each added latency for the three measures, 12 tests in all. Paired tests are used because every participant played every level, and the per-participant means give 24 degrees of freedom. With four comparisons per measure, a Bonferroni correction ($\alpha$ = 0.0125) leaves all results, so even the 50 ms level differs from 0 ms for QoE, score and accuracy, and the first level that hurts is the smallest one tested. The effect sizes are large for every contrast, and they are 0.89, 1.79 and 0.93 at 50 ms for QoE, score and accuracy, respectively. The 0 ms level is the only reference, so the tests do not say where the curves stop falling; the adjacent steps in the previous subsection suggest that score and accuracy begin to flatten near 200 ms.
+
+\begin{table}[t]
+  \centering
+  \caption{Means by added latency. Numeric values are means with standard deviations in parentheses, across 25 participants.}
+  \label{tab:means}
+  \begin{tabular}{lccc}
+    \toprule
+    Latency (ms) & QoE (1--5) & Score (points) & Accuracy (\%) \\
+    \midrule
+    0   & 4.4 (0.4) & 446.7 (80.5) & 78.6 (3.5) \\
+    50  & 3.9 (0.4) & 399.9 (75.3) & 74.9 (4.9) \\
+    100 & 3.4 (0.5) & 351.6 (70.1) & 72.7 (5.3) \\
+    150 & 3.1 (0.5) & 311.9 (63.4) & 70.0 (4.6) \\
+    200 & 2.5 (0.5) & 283.0 (56.5) & 68.7 (4.2) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Paired t-tests of 0 ms against each added latency, with 24 degrees of freedom. Mean Diff is the mean at the added latency minus the mean at 0 ms, and dz is the paired effect size. Bold rows survive a Bonferroni correction with four comparisons per measure ($\alpha$ = 0.0125). *** p < 0.001.}
+  \label{tab:contrasts}
+  \begin{tabular}{llrrrrl}
+    \toprule
+    Measure & Pair (ms) & Mean Diff & t & p & dz & Sig. \\
+    \midrule
+    QoE & 0 vs. 50 & \textbf{$-$0.5} & \textbf{$-$4.45} & \textbf{<0.001} & \textbf{$-$0.89} & \textbf{***} \\
+    QoE & 0 vs. 100 & \textbf{$-$1.0} & \textbf{$-$9.85} & \textbf{<0.001} & \textbf{$-$1.97} & \textbf{***} \\
+    QoE & 0 vs. 150 & \textbf{$-$1.3} & \textbf{$-$12.29} & \textbf{<0.001} & \textbf{$-$2.46} & \textbf{***} \\
+    QoE & 0 vs. 200 & \textbf{$-$1.9} & \textbf{$-$17.97} & \textbf{<0.001} & \textbf{$-$3.59} & \textbf{***} \\
+    Score & 0 vs. 50 & \textbf{$-$46.9} & \textbf{$-$8.93} & \textbf{<0.001} & \textbf{$-$1.79} & \textbf{***} \\
+    Score & 0 vs. 100 & \textbf{$-$95.2} & \textbf{$-$20.18} & \textbf{<0.001} & \textbf{$-$4.04} & \textbf{***} \\
+    Score & 0 vs. 150 & \textbf{$-$134.8} & \textbf{$-$25.31} & \textbf{<0.001} & \textbf{$-$5.06} & \textbf{***} \\
+    Score & 0 vs. 200 & \textbf{$-$163.8} & \textbf{$-$25.11} & \textbf{<0.001} & \textbf{$-$5.02} & \textbf{***} \\
+    Accuracy & 0 vs. 50 & \textbf{$-$3.7} & \textbf{$-$4.67} & \textbf{<0.001} & \textbf{$-$0.93} & \textbf{***} \\
+    Accuracy & 0 vs. 100 & \textbf{$-$5.9} & \textbf{$-$6.90} & \textbf{<0.001} & \textbf{$-$1.38} & \textbf{***} \\
+    Accuracy & 0 vs. 150 & \textbf{$-$8.6} & \textbf{$-$10.66} & \textbf{<0.001} & \textbf{$-$2.13} & \textbf{***} \\
+    Accuracy & 0 vs. 200 & \textbf{$-$9.9} & \textbf{$-$18.65} & \textbf{<0.001} & \textbf{$-$3.73} & \textbf{***} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Trend Fits}
+\label{sec:fits}
+A linear model, $y = a + bx$, where $x$ is the added latency in ms, was fit through the five condition means of each measure. The fit through the mean QoE has an R$^2$ of 0.998 and p < 0.001, and it fits the mean values very well (Figure~\ref{fig:qoe}). The fits for score and accuracy have an R$^2$ of 0.99 and 0.97, respectively, with p < 0.001 for score and p = 0.002 for accuracy. Each fit rests on only five points and 3 degrees of freedom, so the p-values are fragile, and the fit says nothing about the curve between the tested levels.
+
+\subsection{Summary}
+\label{sec:summary}
+Added latency lowered QoE, score and accuracy for these 25 participants, and every level from 50 ms up differed from the no-latency level after correction. The ratings fell by 42\% and the score by 37\% over the 200 ms range. The tested range and the 2D target-selection game limit what these results say about other games.

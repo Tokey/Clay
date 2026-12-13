@@ -1,0 +1,55 @@
+\section{Related Work}
+\label{sec:related}
+
+This section summarizes studies related to our work in two areas: latency and games, and target selection with delay.
+
+\subsection{Latency and Games}
+\label{sec:related-latency}
+
+Latency on the Internet is a well-known problem for interactive network games, and its effect on player performance has been studied across classes of games and individual player actions.
+Claypool~\cite{claypool2005effect} designed and conducted user studies that measured the impact of latency on three popular Real-Time Strategy (RTS) games.
+The study found modest statistical correlations between performance and latency for exploration, but very weak correlations for building and combat.
+In contrast, Claypool and Claypool~\cite{claypool2010latency} presented a classification of games based on player control and camera view, built on player actions defined by their precision and deadline requirements.
+
+Claypool et al.~\cite{claypool2015taxonomy} studied a taxonomy for player actions with latency, where actions are defined by their precision, deadline, and impact.
+They analyzed the effects of latency along each dimension through experiments with a custom 2D game.
+This is relevant to our work because our game is also a 2D game built around one player action, selecting a target.
+
+Liu et al.~\cite{liu2021effects} evaluated the impact of network latency on experienced Counter-strike: Global Offensive players in a 25-person user study.
+They found pronounced benefits to accuracy and score for even small reductions in network latency, with subjective opinions on Quality of Experience (QoE) following suit.
+Their additional work~\cite{liu2021comparing} compared local latency and network latency using data from two user studies, and found that local latency had about a 2x higher impact on accuracy, score, and QoE than the same amount of network latency.
+
+Liu and Claypool~\cite{liu2022impact} examined the impact of latency on navigation in a 30-person user study, using a custom hide and seek game that isolates avatar movement.
+They found that latency had pronounced effects on score and seek positioning, with subjective opinions on QoE following suit.
+
+Liu et al.~\cite{liu2022survey} surveyed more than 80 papers on latency compensation, organizing the techniques into a taxonomy with 11 base technique types in four main groups.
+Latency compensation techniques are software-based solutions that ameliorate the negative effects of network latency by manipulating player input or game states.
+While our study does not focus on latency compensation, it is relevant because these techniques seek to reduce the negative effects of latency on players, and our study measures those effects for added input latency.
+
+\subsection{Target Selection with Delay}
+\label{sec:related-target}
+
+Selecting a target is a fundamental game action, and the effect of delay on it has been studied with several input devices.
+Claypool et al.~\cite{claypool2016effects} presented a user study of moving target selection with a mouse over a range of delay and game conditions.
+They found that players were sensitive to delay in all conditions, with particular sensitivity when targets were fast.
+Claypool~\cite{claypool2018game} conducted a bottom-up user study of moving target selection with a game controller thumbstick, with data from over 50 users.
+The study found that target selection time increased exponentially with delay and target speed.
+Across both studies, delay degraded target selection with a mouse and with a thumbstick.
+
+Liu and Claypool~\cite{liu2021game} developed an analytic model for the distributions of elapsed times when selecting a moving target with a mouse with delay, derived from results of prior user studies.
+They validated the model and used it in simulation to explore player performance with different game configurations and delays.
+
+Kundu et al.~\cite{kundu2024interplay} applied a cross-platform game with controlled levels of delay to study how the effect of delay interplays with a device's interaction mode.
+They found that the detrimental effect of delay on performance was worst on a PC compared to VR and a tablet, and best on the tablet.
+QoE was fairly stable across conditions and devices.
+
+Claypool et al.~\cite{claypool2020impact} studied the effects of delay on selecting a moving target with a mouse in a 56-person user study, varying target turn frequency and turn angle.
+They found that both selection time and accuracy degraded with delay.
+However, both selection time and accuracy increased with the frequency and angle of target turns, because turning slowed targets down while making them less predictable.
+They set these results in the context of seven other previously published papers on delay and target selection.
+
+While these works have been instrumental in understanding how delay affects selecting a moving target, they have not dealt with targets that appear one at a time at random screen positions.
+
+Our study examines added input latency from 0 ms to 200 ms in a short 2D game where players click such targets.
+Unlike prior studies that selected moving targets, we isolate latency as the factor of interest and evaluate objective performance (score and accuracy) and subjective QoE.
+We also evaluate whether a small added latency of 50 ms already differs from no added latency.

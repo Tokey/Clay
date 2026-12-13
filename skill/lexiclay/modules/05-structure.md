@@ -1338,7 +1338,7 @@ conclusion:                        # 4 paragraphs, 325 words, last = future work
 2. A paragraph that cannot be filled with study facts is deleted, not padded. The budgets are maxima for moves the study supports (Section 15 names what not to invent).
 3. Section totals to hold: Introduction 500-800; Related Work 700-1,100; Methodology 1,300-1,800; Analysis 600-1,000; Discussion 250-450; Limitations 220-350; Conclusion 300-380 (Section 3.1).
 4. Sentences per paragraph 2-5 (median 3.0-3.5); the procedure paragraph (ME13), the abstract and a numbered procedure are the only exceptions.
-5. Figure and table budget: 12 and 4, placed: game screenshot and level figure in 3.1 (1-2), results figures in 4.2-4.3 (4-6), behavior figure (1-2, opt), introduction figure (0-1). Tables: demographics, conditions or
+5. Figure and table budget: up to 12 and 4 for a full student paper (the corpus median is 13 and 4); for the concise CHI PLAY default, plan about 7-10 figures and 3-4 tables, with several DVs as panels of one figure. Placed: game screenshot and level figure in 3.1 (1-2), results figures in 4.2-4.3 (4-6), behavior figure (1-2, opt), introduction figure (0-1). Tables: demographics, conditions or
    thresholds, hardware latency, statistical tests. Module 04.
 6. Wrapping the outline for a different type: copy the Section 3 sequence for that type, rebuild the paragraph list from the same templates, and adjust only the counts (short paper: halve Related Work, drop
    ME8, merge AN4-AN5 per DV).

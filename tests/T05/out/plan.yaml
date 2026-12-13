@@ -1,0 +1,123 @@
+# plan.yaml: concise CHI PLAY full user-study paper, student voice (module 05, Section 16 template).
+# Study: latency (local, network), latency compensation and target motion in a 3D target selection shooter game, N = 39.
+# Source facts: tests/T05/input facts.md (bundle). Fact refs are the facts.md headings: Game, Testbed, IV (Independent variables),
+# Conditions, Procedure, Measures, Results. results.json keys below are invented names (results.json does not exist yet).
+# Keys with {tech} stand for the four settings: none, selfpred, timewarp, both.
+# Unknowns that need a placeholder in the draft are listed under "gaps" at the end of each affected paragraph note.
+paper:
+  type: full_user_study            # Section 3.1
+  venue: CHI_PLAY
+  first_author_voice: student
+  target_body_words: 4600          # body = Introduction to Conclusion (abstract excluded); see notes.md table
+  figures: 9                       # student median 13 [3-23]; concise paper
+  tables: 3                        # student median 4 [1-6]
+  title: "Impact of Latency and Latency Compensation on Performance and Quality of Experience in 3D Target Selection Games"
+  figure_list:
+    fig1: "Game screenshot: the room, the bot and the player's view (3.1)"
+    fig2: "Testbed and architecture diagram: client, server, EvLag, netem, where each compensation technique acts (3.2)"
+    fig3: "First-hit elapsed time vs total latency, no compensation, mean and 95% CI, linear fit (4.2)"
+    fig4: "First-hit accuracy vs total latency, no compensation, same layout (4.2)"
+    fig5: "First-hit elapsed time vs network latency, one line per compensation setting (4.2)"
+    fig6: "First-hit accuracy vs network latency, one line per compensation setting (4.2)"
+    fig7: "Elapsed time and accuracy at 25 vs 100 ms local latency per compensation setting, two panels (4.2)"
+    fig8: "Elapsed time and accuracy for stationary, normal without jumping and normal target motion, two panels (4.2)"
+    fig9: "QoE vs network latency, one line per compensation setting (4.3)"
+  table_list:
+    tab1: "Experimental conditions: sets A-D, levels, repetitions, rounds (3.3)"
+    tab2: "Participant demographics (4.1)"
+    tab3: "Tests of 25 vs 100 ms local latency per compensation setting for elapsed time, accuracy and QoE (4.2, cited again in 4.3)"
+abstract:                          # 1 paragraph, 150 words, 6 sentences, no cites, no numbers except N
+  - {id: AB1, move: context,   words: 25, sent: 1, t: "5.3 AB1", facts: [Game], results: [], note: "latency in networked shooter games; no numbers"}
+  - {id: AB3, move: gap,       words: 25, sent: 1, t: "5.3 AB3", facts: [Results], results: [], note: "compensation effects together with local latency are unclear"}
+  - {id: AB4, move: aim,       words: 20, sent: 1, t: "5.3 AB4", facts: [IV, Measures], results: []}
+  - {id: AB5, move: method,    words: 35, sent: 1, t: "5.3 AB5", facts: [Game, IV, Conditions, Procedure], results: [participants.n], note: "passive; N in digits"}
+  - {id: AB6, move: finding_1, words: 25, sent: 1, t: "5.3 AB6", facts: [Results], results: [], note: "directional only: performance falls with latency, compensation helps"}
+  - {id: AB7, move: finding_2, words: 20, sent: 1, t: "5.3 AB7", facts: [Results], results: [], note: "directional only: local latency is not addressed by compensation"}
+introduction:                      # 1 heading, no subsections, 7 paragraphs, 605 words, no figure
+  - {id: IN1, move: context_hook,        words: 90,  sent: 3, t: "6.3 IN1", cites: 2, facts: [Game], results: [], note: "gaps: no market or trend fact in facts.md; use [FACT] and [CITE]"}
+  - {id: IN2, move: mechanism_example,   words: 110, sent: 4, t: "6.3 IN2", facts: [Game, Testbed], results: [], note: "why latency hurts aiming; local vs network latency; no intro figure (none needed)"}
+  - {id: IN3, move: second_context,      words: 70,  sent: 3, t: "6.3 IN3", cites: 1, facts: [Game], results: [], note: "latency compensation (self-prediction, time warp) as the remedy, 'However' they do not address local latency"}
+  - {id: IN4, move: gap_stakeholders,    words: 90,  sent: 3, t: "6.3 IN4", facts: [Results], results: [], note: "1) ... 2) ... inline: game developers, players or system designers"}
+  - {id: IN5, move: this_paper,          words: 110, sent: 4, t: "6.3 IN5", facts: [Game, Conditions, Measures], results: [participants.n], note: "game name is unknown: [FACT: game name]; what participants did, what was logged"}
+  - {id: IN6, move: design_preview,      words: 80,  sent: 3, t: "6.3 IN6", facts: [IV, Conditions], results: [], note: "levels in parentheses; no results"}
+  - {id: IN8, move: roadmap,             words: 55,  sent: 1, t: "6.4", sections_named: [2,3,4,5,6,7], facts: [], results: []}
+related_work:                      # 1 signpost + 3 subsections, 12 paragraphs, 790 words (730 without the opt paragraph); all studies from the .bib (no facts supply them)
+  - {id: RW0, move: signpost,   words: 35, sent: 1, t: "7.3 RW0", facts: [], results: []}
+  - subsection: "2.1 Latency and Games"           # 4 paragraphs, 255 words
+    paras:
+      - {id: RW1a, move: topic_two_studies, words: 90, sent: 4, t: "7.3 RW1", cites: 2, facts: [], results: [], note: "latency effects on shooters, from .bib"}
+      - {id: RW2a, move: single_study,      words: 55, sent: 2, t: "7.3 RW2", cites: 1, facts: [], results: []}
+      - {id: RW2b, move: single_study,      words: 50, sent: 2, t: "7.3 RW2", cites: 1, facts: [], results: []}
+      - {id: RW5a, move: model_study,       words: 60, sent: 2, t: "7.3 RW5", cites: 1, opt: true, facts: [], results: [], note: "percent of variance; keep only if the .bib has a QoE or latency model study"}
+  - subsection: "2.2 Latency Compensation"         # 5 paragraphs, 320 words
+    paras:
+      - {id: RW1b, move: topic_two_studies, words: 90, sent: 4, t: "7.3 RW1", cites: 2, facts: [Game], results: [], note: "self-prediction and time warp as techniques"}
+      - {id: RW2c, move: single_study,      words: 55, sent: 2, t: "7.3 RW2", cites: 1, facts: [], results: []}
+      - {id: RW3,  move: own_prior_work,    words: 55, sent: 2, t: "7.4", facts: [Results, Game], results: [], note: "third person or passive: earlier lab study found local and network latency equally harmful without compensation; CS:GO study supplied the bot motion"}
+      - {id: RW4,  move: bridge_technology, words: 70, sent: 3, t: "7.3 RW4", cites: 1, facts: [Game], results: [], note: "how the two techniques work, as in 3.2"}
+      - {id: RW2d, move: single_study,      words: 50, sent: 2, t: "7.3 RW2", cites: 1, facts: [], results: []}
+  - subsection: "2.3 Target Selection with Latency"  # 2 paragraphs, 180 words
+    paras:
+      - {id: RW6,  move: closest_prior,     words: 90, sent: 3, t: "7.3 RW6", cites: 1, facts: [], results: [], note: "closest prior study and its ceiling, from .bib"}
+      - {id: RW7,  move: positioning,       words: 90, sent: 3, t: "7.3 RW7", facts: [IV, Conditions], results: [], note: "last paragraph of the section; differs: local and network latency, both techniques, target motion in one study"}
+methodology:                       # 17 prose paragraphs + 1 list item, 1,390 words
+  - {id: ME0, move: opener, words: 45, sent: 2, t: "8.2", footnote: game_url, facts: [Game, IV, Measures], results: [], note: "gaps: game name and URL unknown"}
+  - subsection: "3.1 Game Description"              # 4 paragraphs, 305 words
+    paras:
+      - {id: ME1, move: identity_engine,   words: 70, sent: 2, t: "8.3 ME1", cites: 1, facts: [Game], results: [], figure: fig1, note: "Unity, shooter-type 3D target selection; fig1 pointer"}
+      - {id: ME2, move: core_loop_rules,   words: 90, sent: 4, t: "8.3 ME2", facts: [Game], results: [], note: "fixed player position in room corner (36 m by 36 m), rotate only, bot cannot shoot back, health bar urgency, round ends on kill or after 40 s"}
+      - {id: ME3, move: spatial_speed,     words: 90, sent: 3, t: "8.3 ME3", facts: [Game], results: [], note: "3 spawn locations, 3 linear paths, direction change every 3.0-8.7 s, jump every 1.4-10.0 s, size 1.6 to 2105 cm2; every parameter a number with a unit"}
+      - {id: ME5, move: weapon,            words: 55, sent: 3, t: "8.3 ME5", facts: [Game], results: [], note: "pistol, unlimited ammunition, 1 shot per 250 ms, 2 hits kill; 50 Hz engine update"}
+  - subsection: "3.2 Modifications for Experiments"  # 3 paragraphs, 320 words
+    paras:
+      - {id: ME7,  move: injected_manipulation, words: 120, sent: 4, t: "8.4 ME7", facts: [Testbed, IV], results: [latency.base_local_ms_mean], figure: fig2, note: "EvLag adds +3, +28, +53, +78 ms local; tc/netem adds 0-150 ms round trip split on uplink and downlink; total local 25-100 ms"}
+      - {id: ME8,  move: architecture_latency,  words: 90,  sent: 4, t: "8.4 ME8", facts: [Game], results: [], note: "authoritative server; without compensation all input goes to the server and the client renders its state; 50 Hz"}
+      - {id: ME8b, move: compensation_techniques, words: 110, sent: 4, t: "8.4 ME8 (extended)", facts: [Game], results: [], note: "self-prediction; time warp with client-computed outcome because a proctor rules out cheating"}
+  - subsection: "3.3 Experimental Configuration"     # 5 prose paragraphs + 1 list item, 320 words
+    paras:
+      - {id: ME9,  move: summary_design,    words: 80, sent: 3, t: "8.5 ME9", facts: [IV, Conditions], results: [], note: "four IV families; not fully crossed; each condition 3 times"}
+      - {id: ME9b, move: conditions_order,  words: 140, sent: 5, t: "8.5 ME9", table: tab1, facts: [Conditions], results: [], note: "sets A-D with levels; 63 + 5 baseline + 1 practice rounds; baselines spread through session to check consistency and fatigue; random shuffle"}
+      - {id: ME10, move: counterbalancing,  words: 35, sent: 2, t: "8.5 ME10", facts: [Conditions], results: [], note: "random shuffle only; no Latin square, so the template's session-ID text is not used"}
+      - {id: ME11, move: questionnaire,     words: 25, sent: 1, t: "8.5 ME11", items: 1, item_words: 20, facts: [Procedure, Measures], results: [], note: "one item: Rate the quality of the previous game round (Excellent to Bad); no acceptability item was collected"}
+      - {id: ME12, move: logs,              words: 40, sent: 2, t: "8.5 ME12", facts: [Game, Measures], results: [], note: "per-frame score, enemy position, reticle-to-avatar and player-to-bot distance; per-shot hit or miss with timestamps"}
+  - subsection: "3.4 User Study Procedure"          # 1 paragraph, 220 words
+    paras:
+      - {id: ME13, move: procedure_chronological, words: 220, sent: 8, t: "8.6", facts: [Procedure], results: [], note: "IRB, screener on FPS experience, recruitment by university email lists, consent, reaction-time test (10 clicks averaged), practice round, 68 rounds with QoE rating after each, demographics questionnaire, about 1 hour, proctor, raffle for a $25 gift card, course credit; gap: scheduling tool unknown"}
+  - subsection: "3.5 Hardware"                      # 3 paragraphs, 180 words
+    paras:
+      - {id: ME14, move: spec_list,          words: 70, sent: 2, t: "8.7 ME14", facts: [Testbed], results: [], note: "server and client PCs, i7-4790K, 16 GB, HD 4600, Ubuntu 20.04, LAN; 25-inch 240 Hz monitor; G502 mouse"}
+      - {id: ME15, move: latency_measure,    words: 60, sent: 3, t: "8.7 ME15", facts: [Testbed], results: [latency.base_local_ms_mean, latency.base_local_ms_sd, latency.base_local_n], note: "1000 f/s camera, 10 measurements; range is not in facts.md"}
+      - {id: ME16, move: adequacy_verdict,   words: 50, sent: 2, t: "8.7 ME16", facts: [Testbed], results: [latency.base_local_ms_mean], note: "low base latency leaves the added levels to dominate; gap: no direct check of the added levels in facts.md"}
+analysis:                          # 1 roadmap + 3 subsections, 12 paragraphs, 880 words
+  - {id: AN0, move: roadmap, words: 25, sent: 1, t: "9.2", facts: [Measures], results: [participants.n], note: "order: demographics, player performance, player experience"}
+  - subsection: "4.1 Demographics"                  # 1 paragraph, 120 words, table tab2
+    paras:
+      - {id: AN1, move: demographics, words: 120, sent: 5, t: "9.3", table: tab2, facts: [Results, Procedure], results: [participants.n, demo.reaction_time_mean_ms, demo.reaction_time_sd_ms, demo.game_hours_week_mean, demo.game_hours_week_sd, demo.expertise_mean, demo.expertise_sd], note: "age and gender are not in facts.md; report only keys that exist in results.json"}
+  - subsection: "4.2 Player Performance"            # 7 paragraphs, 535 words, figs 3-8, tab3; run-in headings for the four IV blocks
+    paras:
+      - {id: AN2a, move: measure_definition, words: 70, sent: 3, t: "9.4 AN2", facts: [Measures, Results], results: [participants.n], note: "elapsed time to first and second hit, accuracy; second hit depends on the 250 ms firing rate, so first hit only afterward; run-in heading Latency Without Compensation"}
+      - {id: AN3a, move: figure_decoding,    words: 70, sent: 3, t: "9.4 AN3", figure: [fig3, fig4], facts: [Results], results: [latency.total_levels_ms], note: "total latency levels 25, 50, 75, 100, 125, 175, 200 ms; axes, mean, 95% CI"}
+      - {id: AN4a, move: trend_and_test,     words: 90, sent: 3, t: "9.4 AN4", facts: [Results], results: [perf.nocomp.acc_first.fit_r2, perf.nocomp.acc_first.fit_p, perf.nocomp.acc_second.fit_r2, perf.nocomp.acc_second.fit_p, perf.nocomp.acc_first.drop_pct_per_100ms, perf.nocomp.acc_second.drop_pct_per_100ms], note: "linear degradation; no numbers beyond fits and per-100 ms drop; elapsed-time fit keys perf.nocomp.elapsed_first.fit_r2 and .fit_p if reported"}
+      - {id: AN6,  move: reuse_layout,       words: 55, sent: 3, t: "9.4 AN6", figure: [fig5, fig6], facts: [Results, Conditions], results: [], note: "same axes as Figures 3 and 4 but network latency on x and one line per compensation setting; run-in heading Latency Compensation"}
+      - {id: AN4b, move: trend_and_test,     words: 90, sent: 3, t: "9.4 AN4", facts: [Results], results: [perf.comp.none.elapsed.fit_r2, perf.comp.none.elapsed.fit_p, perf.comp.selfpred.elapsed.fit_r2, perf.comp.selfpred.elapsed.fit_p, perf.comp.timewarp.elapsed.fit_r2, perf.comp.timewarp.elapsed.fit_p, perf.comp.both.elapsed.fit_r2, perf.comp.both.elapsed.fit_p], note: "each technique alone mitigates about the same; both nearly remove the network effect on elapsed time and accuracy"}
+      - {id: AN5a, move: second_view,        words: 90, sent: 3, t: "9.4 AN5", figure: [fig7], table: tab3, facts: [Results], results: [perf.local100.none.elapsed.p, perf.local100.selfpred.elapsed.p, perf.local100.timewarp.elapsed.p, perf.local100.both.elapsed.p, perf.local100.none.acc.p, perf.local100.selfpred.acc.p, perf.local100.timewarp.acc.p, perf.local100.both.acc.p], note: "25 vs 100 ms local latency at 100 ms network: compensation helps but cannot fix local latency; run-in heading Local Latency"}
+      - {id: AN5b, move: second_view,        words: 70, sent: 3, t: "9.4 AN5", figure: [fig8], facts: [Results, Game], results: [perf.motion.stationary_vs_moving.elapsed_ratio, perf.motion.stationary_vs_moving.acc_ratio, perf.motion.jump.elapsed.p, perf.motion.jump.acc.p], note: "stationary about half the time and twice the accuracy; jumping does not significantly degrade; run-in heading Target Motion"}
+  - subsection: "4.3 Player Experience"             # 3 paragraphs, 200 words, fig9, tab3
+    paras:
+      - {id: AN2c, move: measure_definition, words: 60, sent: 3, t: "9.4 AN2", facts: [Measures, Procedure], results: [qoe.corr_first_elapsed_r], note: "QoE rating 1-5 after each round; correlation with first-hit elapsed time R"}
+      - {id: AN6b, move: reuse_layout,       words: 55, sent: 3, t: "9.4 AN6", figure: [fig9], facts: [Results], results: [], note: "same layout as Figures 5 and 6 with QoE on y"}
+      - {id: AN4c, move: trend_and_test,     words: 85, sent: 3, t: "9.4 AN4", table: tab3, facts: [Results], results: [qoe.comp.both.fit_r2, qoe.comp.both.fit_p, qoe.local100.none.p, qoe.local100.selfpred.p, qoe.local100.timewarp.p, qoe.local100.both.p, qoe.both.mean_25ms, qoe.both.mean_100ms], note: "QoE with both techniques shows no network trend; with local latency only both techniques reach p < 0.05; gap: the 3.25 to 3.75 values in facts.md are ambiguous, check against results.json before writing"}
+discussion:                        # 3 paragraphs, 330 words, no subsections, no citations
+  - {id: DI12, move: finding_and_mechanism,  words: 120, sent: 4, t: "10.3 DI1+DI2", facts: [Results], results: [perf.nocomp.acc_first.drop_pct_per_100ms], note: "main finding in words; mechanism: techniques act on network delay, not local delay (hedged)"}
+  - {id: DI34, move: contrast_qualification, words: 110, sent: 4, t: "10.3 DI3", facts: [Results], results: [qoe.comp.both.fit_p, qoe.local100.both.p, perf.motion.jump.elapsed.p], note: "contrast: both techniques remove the network effect but not the local one; jumping does not matter; qualification: QoE differences are small"}
+  - {id: DI5,  move: recommendation,         words: 100, sent: 3, t: "10.3 DI5", facts: [Results], results: [perf.nocomp.acc_first.drop_pct_per_100ms], note: "for developers: implement both techniques and keep local latency low; no new statistics"}
+limitations:                       # 4 paragraphs, 280 words, no citations
+  - {id: LI1, move: fixed_vs_real,       words: 70, sent: 3, t: "11.3 LI1", facts: [Game, Testbed], results: [], note: "player cannot move, bot cannot shoot back, one room; added latencies are set values on a LAN; gap: whether netem delay had jitter is not in facts.md"}
+  - {id: LI2, move: core_gameplay_only,  words: 70, sent: 3, t: "11.3 LI1+LI2", facts: [Game], results: [], note: "single pistol, one bot with scripted movement from an earlier CS:GO study"}
+  - {id: LI3, move: short_exposure,      words: 70, sent: 3, t: "11.3 LI3", facts: [Procedure, Measures], results: [], note: "about 1 hour, one QoE item per round"}
+  - {id: LI4, move: generalization,      words: 70, sent: 3, t: "11.3 LI4", facts: [Procedure, Conditions], results: [participants.n], note: "university recruits with some FPS familiarity; conditions not fully crossed, so interactions are not tested"}
+conclusion:                        # 4 paragraphs, 325 words, last = future work, no citations, no figures
+  - {id: CO1, move: context,      words: 70,  sent: 3, t: "12.3 CO1", facts: [Game], results: [], note: "mirrors IN1 and the gap of IN4"}
+  - {id: CO2, move: study_recap,  words: 75,  sent: 3, t: "12.3 CO2", facts: [Game, IV, Conditions, Procedure], results: [participants.n], note: "N, rounds, level ranges"}
+  - {id: CO3, move: findings,     words: 100, sent: 4, t: "12.3 CO3", facts: [Results], results: [perf.nocomp.acc_first.drop_pct_per_100ms, perf.nocomp.acc_second.drop_pct_per_100ms], note: "in the order of the Analysis; directional; CO5 implications inside"}
+  - {id: CO6, move: future_work,  words: 80,  sent: 3, t: "12.3 CO6", facts: [], results: [], note: "gap: facts.md names no future work; use [FACT: future directions] or derive only from the Limitations"}

@@ -1,0 +1,92 @@
+\section{Results}
+\label{sec:results}
+
+This section reports the testbed check and the participants, then QoE, score and accuracy against added latency, then the tests that compare each added latency with the baseline, and ends with a short summary.
+
+Each participant's rounds at one latency level were averaged into one value, so every mean, interval and test below rests on 25 participants. Graphs show means with 95\% confidence intervals. Each measure was tested with a one-way within-subjects ANOVA over the five latency levels, followed by paired t-tests of each added latency against the 0 ms baseline, which find the first level that hurts. The 4 baseline contrasts of a measure form one family, and a Bonferroni correction for 4 comparisons lowers the criterion from $\alpha = 0.05$ to $\alpha = 0.0125$. Mauchly's test of sphericity was not significant for any measure ($p > 0.05$), so the ANOVA degrees of freedom are not corrected. Accuracy is the hits divided by the clicks of a round, reported as a percent, and averaged per participant. Score is 10 points per hit minus 2 points per miss.
+
+\subsection{Testbed check}
+% Section placement: Methods (Hardware); the module places the testbed check there or first in the analysis.
+The photodiode-based tool measured the end-to-end latency of every round. At the 0 ms level the measured latency averaged 27.8 ms over 73 rounds (SD = 2.3), ranging from 22.4 ms to 32.7 ms, and this mean is taken as the base latency of the system. Subtracting it from the mean at each added level gives 50.3 ms, 100.1 ms, 150.3 ms and 200.1 ms for the 50 ms, 100 ms, 150 ms and 200 ms levels, at most 0.7\% from the design level. This shows that the testbed delivered the intended latencies.
+
+\subsection{Participants}
+% Section placement: Methods (Participants and data cleaning); the module places demographics and exclusions there.
+Twenty-six university students took part, recruited by email. One session was incomplete, with 6 of the 15 rounds played, and it was discarded. Two further rounds had no clicks, so accuracy is undefined for them, and these 2 rounds are removed from the analysis. This leaves 25 participants and 373 rounds, and a participant's value at a level is the mean of 3 rounds, or of 2 where a round was removed. The average participant age was about 25 years (M = 25.0, SD = 4.4), ranging from 18 to 31 years old, and 18 of them were male, 6 female and 1 non-binary. Participants rated their gaming skill as moderate (M = 3.4, SD = 1.0) on a scale from 1 (novice) to 5 (expert) and played 8.9 hours per week on average (SD = 6.3).
+
+\subsection{Quality of experience}
+Figure~\ref{fig:qoe} shows QoE against added latency, as means with 95\% confidence intervals, and Table~\ref{tab:means} lists the means and standard deviations of all three measures. The x-axis is the added latency in ms, the y-axis is the QoE rating on a scale from 1 (bad) to 5 (excellent), and the line is a linear fit through the five means. QoE falls from 4.4 at 0 ms to 2.5 at 200 ms, which is 42\% lower. Already at 50 ms, QoE is noticeably lower, by 10\%, and between 150 ms and 200 ms it still falls by 17\%, so the curve has not flattened at the highest level. A one-way within-subjects ANOVA shows a significant effect of added latency on QoE, $F(4, 96) = 111.81$, $p < 0.001$, $\eta^2_p = 0.82$. The linear fit has a coefficient of determination (R$^2$) of 0.998 and $p < 0.001$ and fits the mean values very well, with QoE falling by 0.92 points per 100 ms. The fit rests on 5 points and 3 degrees of freedom, so its p value is fragile. Players rate the game lower with every 50 ms of added latency.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/qoe_latency.pdf}
+  \caption{QoE against added latency. Points are the mean rating of 25 participants with 95\% confidence intervals, and the line is a linear fit through the five means.}
+  \label{fig:qoe}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Mean and standard deviation of each measure at each added latency. Numeric values are means with standard deviations in parentheses.}
+  \label{tab:means}
+  \begin{tabular}{lccccc}
+    \toprule
+    & \multicolumn{5}{c}{Added latency (ms)} \\
+    \cmidrule(lr){2-6}
+    Measure & 0 & 50 & 100 & 150 & 200 \\
+    \midrule
+    QoE (1--5) & 4.4 (0.4) & 3.9 (0.4) & 3.4 (0.5) & 3.1 (0.5) & 2.5 (0.5) \\
+    Score (points) & 446.7 (80.5) & 399.9 (75.3) & 351.6 (70.1) & 311.9 (63.4) & 283.0 (56.5) \\
+    Accuracy (\%) & 78.6 (3.5) & 74.9 (4.9) & 72.7 (5.3) & 70.0 (4.6) & 68.7 (4.2) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Score and accuracy}
+Figure~\ref{fig:score} shows the score against added latency, with the same axes and glyphs as Figure~\ref{fig:qoe} and the score in points on the y-axis. The score falls from 446.7 points at 0 ms to 283.0 points at 200 ms, which is 37\% lower. It is 10\% lower already at 50 ms, and the drop between 150 ms and 200 ms is a modest 9.3\%. A one-way within-subjects ANOVA confirmed a strong effect of added latency on score, $F(4, 96) = 300.48$, $p < 0.001$, $\eta^2_p = 0.93$. The linear fit through the five means has an R$^2$ of 0.99 and $p < 0.001$, and the score falls by 83.1 points per 100 ms.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/score_latency.pdf}
+  \caption{Score against added latency. Points are the mean score of 25 participants with 95\% confidence intervals, and the line is a linear fit through the five means.}
+  \label{fig:score}
+\end{figure}
+
+Figure~\ref{fig:accuracy} shows accuracy against added latency in the same form, with accuracy as a percent on the y-axis. Accuracy falls from 78.6\% at 0 ms to 68.7\% at 200 ms, a drop of 9.9 percentage points, or 13\% lower. The first step of 50 ms costs 4.7\%, a slight drop, and the last step from 150 ms to 200 ms costs only 1.8\%, so accuracy levels out at the highest levels. A one-way within-subjects ANOVA shows a significant effect of added latency on accuracy, $F(4, 96) = 59.25$, $p < 0.001$, $\eta^2_p = 0.71$. The linear fit has an R$^2$ of 0.97 and $p = 0.002$ and fits the mean values very well, with accuracy falling by 4.9 percentage points per 100 ms.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/accuracy_latency.pdf}
+  \caption{Accuracy against added latency. Points are the mean accuracy of 25 participants with 95\% confidence intervals, and the line is a linear fit through the five means.}
+  \label{fig:accuracy}
+\end{figure}
+
+\subsection{Significance}
+Table~\ref{tab:contrasts} gives paired t-tests of each added latency against the 0 ms baseline for each of three measures, 4 comparisons per measure and 12 in all. Paired tests are used because every participant played every level. With 4 comparisons per measure, a Bonferroni correction ($\alpha = 0.0125$) leaves all 12 results standing, since every p value is below 0.001, and the smallest effect, 50 ms vs. 0 ms on QoE, is still large, $t(24) = -4.45$, $p < 0.001$, $d_z = -0.89$. The largest effect is the score at 150 ms vs. 0 ms ($d_z = -5.06$). All contrasts share the 0 ms baseline, so they show that the first level, 50 ms, already hurts, and no level in this range brings the curves back to the baseline. These results hold for these participants, this game and these latency levels.
+
+\begin{table}[t]
+  \centering
+  \caption{Paired t-tests of each added latency against the 0 ms baseline. Mean Diff is the mean at the added latency minus the mean at 0 ms, in the unit of the measure, and $d_z$ has the same sign. All 12 p values are below 0.001, so all contrasts remain significant with a Bonferroni correction for 4 comparisons per measure.}
+  \label{tab:contrasts}
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Measure & Pair (ms) & Mean Diff & $t$ & df & $p$ & $d_z$ \\
+    \midrule
+    QoE (1--5) & 0 vs. 50 & $-0.5$ & $-4.45$ & 24 & $<0.001$ & $-0.89$ \\
+    QoE (1--5) & 0 vs. 100 & $-1.0$ & $-9.85$ & 24 & $<0.001$ & $-1.97$ \\
+    QoE (1--5) & 0 vs. 150 & $-1.3$ & $-12.29$ & 24 & $<0.001$ & $-2.46$ \\
+    QoE (1--5) & 0 vs. 200 & $-1.9$ & $-17.97$ & 24 & $<0.001$ & $-3.59$ \\
+    Score (points) & 0 vs. 50 & $-46.9$ & $-8.93$ & 24 & $<0.001$ & $-1.79$ \\
+    Score (points) & 0 vs. 100 & $-95.2$ & $-20.18$ & 24 & $<0.001$ & $-4.04$ \\
+    Score (points) & 0 vs. 150 & $-134.8$ & $-25.31$ & 24 & $<0.001$ & $-5.06$ \\
+    Score (points) & 0 vs. 200 & $-163.8$ & $-25.11$ & 24 & $<0.001$ & $-5.02$ \\
+    Accuracy (percentage points) & 0 vs. 50 & $-3.7$ & $-4.67$ & 24 & $<0.001$ & $-0.93$ \\
+    Accuracy (percentage points) & 0 vs. 100 & $-5.9$ & $-6.90$ & 24 & $<0.001$ & $-1.38$ \\
+    Accuracy (percentage points) & 0 vs. 150 & $-8.6$ & $-10.66$ & 24 & $<0.001$ & $-2.13$ \\
+    Accuracy (percentage points) & 0 vs. 200 & $-9.9$ & $-18.65$ & 24 & $<0.001$ & $-3.73$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Summary}
+Added input latency lowered QoE, score and accuracy at every level tested. From 0 ms to 200 ms, QoE was 42\% lower, the score 37\% lower and accuracy 13\% lower, and each of the 12 baseline contrasts is significant after correction. QoE and score fall steadily, while accuracy levels out above 150 ms.
+% Section placement: Limitations; the module puts the sample and power caveat there.
+The sample of 25 students and the single game limit how far the results extend.

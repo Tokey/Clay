@@ -28,7 +28,7 @@ This file is the router. Read it fully. Read a module only when its stage runs (
    text before it appears.
 6. **Plain, exact prose.** No em dashes, contractions, exclamation marks or second person. No first-person singular. No rhetorical
    questions. No sentence that opens with a label and a colon ("Key finding: ..."). No "novel", "first" or "to the best of our
-   knowledge". Keep "we" at about 2-3 per 1,000 words (student median 2.8; LLM drafts run near 10).
+   knowledge" as claims of novelty ("the first study of"); "first" as an ordinal ("the first round") is fine. Keep "we" at about 2-3 per 1,000 words (student median 2.8; LLM drafts run near 10).
 7. **Shape of the paper.** No numbered research questions, hypotheses or bulleted contribution lists (absent from 10 of 12
    student papers). A full paper's Introduction ends with the roadmap paragraph ("The rest of this paper is organized as
    follows: Section 2 ..."). The abstract is one paragraph of 110-200 words (student mean 147). Intro and abstract are written last.
@@ -82,6 +82,10 @@ too. Prose cites entries by name in the plan; the number check matches them.
 **4 Figures.** `import clayplot as cp; cp.use_style("student")` (or `"advisor"`). Use the chart that module 04's decision table
 gives for the data shape. Save PDF and PNG. Look at the rendered PNG before using it: axis labels with units, ticks at the
 tested levels, 95% CI error bars where means are shown, readable at column width.
+
+**Restyling existing text** (the user's draft, or another model's): treat it as drafting. Read the exemplars of the same section first (hard
+rule 3), rewrite with module 06, then run the module 11 loop on the dev model. In the module tests (sealed model), module 06 alone put 0 or 1 of 4 restyled passages inside the
+genuine band for both authors; with the exemplars and the loop, 3 of 4.
 
 **5 Draft.** Draft in this order: methodology, results, related work, discussion and limitations, conclusion, introduction,
 abstract, title. For each section the prompt holds: its plan rows, the facts and `results.json` entries it may cite, 3-5

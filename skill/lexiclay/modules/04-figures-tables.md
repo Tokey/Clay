@@ -30,9 +30,9 @@ Not here: test choice and CI computation (Module 03), section order and budgets 
 Each rule is detailed later; the section number is in brackets.
 
 - Q1. Plot only data from the study's own files. Never invent, smooth or "illustrate" data points. A screenshot or photo the agent cannot capture becomes a placeholder box with a TODO [9].
-- Q2. A plotted mean carries a 95% confidence interval as capped error bars, and the text names it once per figure ("shown with a 95% confidence interval") [6, 11].
+- Q2. A plotted mean carries a 95% confidence interval as capped error bars, and the text names it once per figure ("shown with a 95% confidence interval") [6, 11]. Exempt: points that are single participants, and the binned means of a scatter (R8); there the caption says what one point is ("Each point is one participant." "Each point is the mean of one tenth of the rounds, ordered by score.").
 - Q3. Numeric independent variable (latency, frame rate, spike magnitude): points at the tested levels joined by lines, IV on the x-axis, DV on the y-axis [3].
-- Q4. Fixed y range: 0-100 for percent, 0-1 for fractions, 1-5 for QoE and other 1-5 ratings, 0 upward for counts, times and scores (below 0 only if scores can be negative) [6].
+- Q4. Fixed y range: 0-100 for percent, 0-1 for fractions, 1-5 for QoE and other 1-5 ratings, 0 upward for counts, times and scores (below 0 only if scores can be negative) [6]. Keep the fixed range even when the effect looks small on it (a 10-point accuracy drop on 0-100): that is the student's habit, and the text gives the size in numbers. Do not zoom the axis to make an effect look larger.
 - Q5. One y-axis per graph. Never two different measures on two y-axes [13].
 - Q6. Every axis label names the measure and its unit or scale: "Spike Magnitude (ms)", "Success Rate (%)", "QoE" [6].
 - Q7. No title inside a plot; the caption is the title. Panel titles are allowed only in small multiples [6].
@@ -98,7 +98,7 @@ Find the row for the data, use the chart and settings, then the clayplot recipe 
 | numeric IV x DV, factor with 5-8 levels (task, setting, study) | small multiples, one panel per level | shared axes, panel titles, panel tint per category | small_multiples (R4) | PLAT26 (2x4), I3D26 (2x4), ATD26 (3 panels) |
 | two crossed factors, both of interest | two small-multiple figures, one per grouping | A: DV vs factor 1, one panel per level of factor 2; B: swapped | small_multiples twice (R5) | I3D26 Figs 3/4; C-Conf-2016_delay-action-ism Figs 4/5 |
 | same DV against two scales of one IV (frame rate and frame time) | left/right pair | shared y; left frame rate, right frame time | new(1, 2, sharey=True) + line_ci twice (R3) | TOMM26, NOSS25 |
-| several DVs for the same conditions | panels (a)-(d), one DV each | subcaption per panel | new(nrows, ncols) + line_ci per panel | PEEK24 Fig 9, TOMM26 Fig 9 |
+| several DVs for the same conditions | panels (a)-(d), one DV each, as LaTeX subfigures | subcaption per panel, a noun phrase ending in a period ("(a) Score." "(b) Accuracy."); the text cites "Figure~3a", never "left" or "right" | new(nrows, ncols) + line_ci per panel, one PDF per panel | PEEK24 Fig 9, TOMM26 Fig 9 |
 | ordered categories (skill low/medium/high; settings ordered by fidelity) | points with CI joined by lines | integer x positions, category tick labels | line_ci on an index column (R5) | TOMM26 Fig 9, I3D26 Fig 4 |
 | unordered categories (game, algorithm, hardware) | bars from zero with CI, or points without lines | advisor sorts bars high to low; never join with lines | grouped_bars, or errorbar(linestyle="none") (R9) | C-Conf-2024_game-load-fdg-24 Figs 7-11; ATD26 Fig 14 |
 | categories x 2 conditions (no spikes / with spikes) | grouped bars | navy + green, second series hatched | grouped_bars (R9) | student contact sheets |
@@ -412,6 +412,8 @@ cp.cdf takes colors from cp.SERIES. If the paper has fixed colors per condition,
 Heavy tails (C-Conf-2015_twitch-tv Fig 2): plot 1 minus the CDF with log x and y, and say so: "shown in its complement (a CCDF) with logscale axes".
 
 R8. Relationship with a least-squares fit (TOMM26 Fig 10, NOSS25 Fig 6)
+
+A trend line through condition means (a line_ci figure plus its fit) uses the same helper: `cp.fit_line(ax, levels, means)` after `cp.line_ci`. Its default legend prints R² with `cp.r2_text` (the `{r2s}` field), which gives a third decimal when two would print 1.00, so the figure and the text agree (module 03, Section 3.5).
 ```python
 b = (df.assign(bin=pd.qcut(df.mouse_deg, 10))
        .groupby("bin", observed=True).agg(x=("mouse_deg", "mean"), y=("qoe", "mean")))   # 10 binned means

@@ -37,7 +37,7 @@ Papers by these authors are usually a combination of two or three types. The pri
 
 | Code | Type | What the paper delivers | Human participants | Typical length and venue (from the bundle) |
 |---|---|---|---|---|
-| U-NET | User study on a network or system condition | Effect of added delay, jitter, latency difference or load on performance and QoE | yes, 23 to 44 in the full reads | full paper, 6 to 10 pages (FDG, MMSys, CHI, ISM) |
+| U-NET | User study on a network or system condition | Effect of added delay, jitter, latency difference or load on performance and QoE, and of techniques that counter them (latency compensation, adaptive delay) as a second factor | yes, 23 to 44 in the full reads | full paper, 6 to 10 pages (FDG, MMSys, CHI, ISM) |
 | U-FPS | Frame-rate or frame-time study | Effect of frame rate, frame-rate variation or injected stutter on performance and QoE | yes, 31 to 44 | full or short (NOSSDAV, QoMEX, FDG, i3D, TOMM) |
 | TEST | Testbed or research game paper | A purpose-built game or harness, its configuration and logging, often a released dataset | optional (illustrative study) | short, about 3 to 4 pages (QoMEX short) |
 | DEMO | Demo paper | A running system that visitors try, plus a one-table summary of the companion paper | no new study | 2 pages (FDG demo) |
@@ -100,7 +100,7 @@ Every full paper in the bundle follows the same chain, even when the paper never
 
 1. Phenomenon. One sentence naming a player-visible effect of a system condition. Student: a frame time spike landing during a critical player interaction (platformer paper), a peeker who sees the defender before being seen (FDG 2024), the smoothness of motion at 7 to 500 f/s. Advisor: delay in a fundamental game action (ISM 2016), frame rate variation with a high average (CHI 2023).
 2. Mechanism. Draw the system path that produces the effect (client-server timeline, render pipeline, bottleneck queue). The TOMM paper opens with a smoothness figure and a latency figure (Fig. 1 and 2), and the 2024 demo opens with a client-server timeline (Fig. 1); 2 of 5 student papers read in full. This figure decides which variable you manipulate.
-3. Gap. State what prior work has not measured, in one of these forms: a missing variable (variation, not only the average), a missing action (navigation, not only aiming), a missing range (above 120 f/s), a missing comparison (across systems, TCP Cubic and BBR), or a missing tool (no ns-3 implementation). The gap sentence is quoted from the Introduction in the plan.
+3. Gap. State what prior work has not measured, in one of these forms: a missing variable (variation, not only the average), a missing action (navigation, not only aiming), a missing range (above 120 f/s), a missing comparison (across systems, TCP Cubic and BBR), or a missing tool (no ns-3 implementation). The gap sentence is quoted from the Introduction in the plan. The gap is a claim about prior work: it needs the .bib (module 08) or a fact the authors gave. Without one, write the gap as [FACT: gap: what prior work has not measured] and do not guess it. The same holds for every context claim in the motivation chain (how popular the games are, who the stakeholders are, where latency comes from): each one gets a [CITE: topic] or [FACT: ...] marker until a source fills it.
 4. Question. Write the question as a goal sentence, not as numbered RQs. In all 9 full reads (5 student, 4 advisor or lab) no paper states numbered RQs; the TOMM, FDG 2026 and CHI papers state a verbatim goal sentence and the thesis states an aim plus three hypotheses. Default: one goal sentence ("This paper presents ...", "Our goal is to assess ...") and let the Results order show the sub-questions. Use numbered hypotheses only for a thesis or when a design is built around a prediction (the thesis H1 to H3).
 5. Design. Choose IVs, levels, DVs, within or between, rounds, practice, order, N, session length, constants (Section 4).
 6. Instrument and validate. Build or choose the game, then verify the manipulation: camera or analyzer for latency, frame-rate standard deviation, spike duration check, iperf saturation check (Section 4.9).
@@ -437,11 +437,11 @@ Write the pilot in one sentence: who, what was tuned, what changed. Student defa
 
 ### 4.11 Analysis and figure plan by type
 
-Fix the figure list during design, so that the study produces what the figures need. Module 04 gives figure rules; module 03 gives tests.
+Fix the figure list during design, so that the study produces what the figures need. Module 04 gives figure rules; module 03 gives tests. Group by question, not by measure: the DVs of one comparison are panels (a)-(c) of one figure, so a study with 4 condition families and 3 DVs has about 4 results figures, not 12. A concise full paper has about 7-10 figures in all (module 05, Section 16.1). Plan only figures whose content follows from facts.md; a system diagram whose content is not in the facts is a [FACT: ...] slot, not a design.
 
 | Type | Figures that follow from the design | Tables |
 |---|---|---|
-| U-NET | line plot of each DV by delay with 95% CI (one line per second factor); CDF or box plot of QoE; bars or two-panel plot for fairness | demographics; levels by condition; hardware |
+| U-NET | line plot of each DV by delay with 95% CI (one line per second factor, DVs as panels of one figure); CDF or box plot of QoE; bars or two-panel plot for fairness. A design that is not fully crossed (condition families A, B, C) gets one figure per family | demographics; levels by condition (the conditions table carries a partly crossed design); hardware |
 | U-FPS (frame rate) | each DV against frame rate and against frame time; behavior vs frame rate; skill groups; overlays against prior studies | demographics; pairwise tests with effect sizes; cross-study summary |
 | U-FPS (spikes) | success or kills against spike size, one panel per task or trigger; smoothness against spike size; fraction acceptable per smoothness bin | demographics; R^2 per task; acceptability bins with mean, CI and n |
 | U-FPS (variation) | per-game box plots; QoE against each predictor with fit; fraction acceptable per rating | demographics; games; counter levels; model coefficients |

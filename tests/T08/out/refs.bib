@@ -1,0 +1,97 @@
+% Bibliography for module test T08. Real papers from the Claypool corpus; abstracts in the 'abstract' field.
+
+@article{claypool2005effect,
+  author = {Mark Claypool},
+  title = {The Effect of Latency on User Performance in Real-Time Strategy Games},
+  journal = {Elsevier Computer Networks},
+  year = {2005},
+  abstract = {Latency on the Internet is a well-known problem for interactive applications. The growth in interactive network games brings an increased importance in understanding the effects of latency on user performance. Classes of network games such as First Person Shooters (FPS) and Real-Time Strategy (RTS) differ in their user interaction model and hence susceptibility to latency. While previous work has measured the effects of latency on FPS games, there has been no systematic investigation of the effects of latency on RTS games. In this work, we design and conduct user studies that measure the impact of latency on user performance on three of the most popular RTS games. As a foundation for the research, we separated typical RTS user interactions into the basic components of explore, build and combat, and analyzed each individually. We find modest statistical correlations between user performance and latency for exploration, but very weak correlations for building and combat. Overall, the effect of even very high latency, while noticeable to users, has a negligible effect on the outcome of the game. We attribute this somewhat surprising result to the nature of RTS game play that clearly favors strategy over the real-time aspects.  2005 Elsevier B.V. All rights reserved.}
+}
+
+@inproceedings{claypool2010latency,
+  author = {Mark Claypool and Kajal Claypool},
+  title = {Latency Can Kill: Precision and Deadline in Online Games},
+  booktitle = {Proceedings of the First ACM Multimedia Systems Conference (MMSys)},
+  year = {2010},
+  abstract = {The growth in network capacities and availability has been accompanied by a proliferation of online games. While online games perform well under many network conditions, Internet delays can often degrade online game performance. The precise impact that latency has on online gameplay depends upon the game type and the actions within the game. While the effects of latency on specific games has been studied, knowledge about the effects of latency on classes of games and about the effects of latency on different player actions is lacking. This paper presents a broad, perspectivebased classification of games based on player control and camera view. The foundation of the game classification are player actions, each of which is defined by its precision and deadline requirements. Experiments with controlled amount of precision, deadline and latency support the classification. This classification of games should prove useful for game designers, network engineers and game players themselves as they build and play on tomorrow’s networks.}
+}
+
+@inproceedings{claypool2015taxonomy,
+  author = {Mark Claypool and Tianhe Wang and McIntyre Watts},
+  title = {A Taxonomy for Player Actions with Latency in Network Games},
+  booktitle = {Proceedings of the 25th ACM International Workshop on Network and Operating Systems Support for Digital Audio and Video (NOSSDAV)},
+  year = {2015},
+  abstract = {The degradation of player performance in network games with latency is well documented. However, quantifying the effects of latency on player individual actions is an unmet challenge. Under constrained bitrate conditions, player actions delayed on the client add additional latency, so network game developers need tools to help prioritize the sending of player actions. This paper presents a taxonomy for player actions with latency in network games, where player actions are defined by their precision, deadline \& impact. The effects of latency along each dimension of the taxonomy are analyzed through extensive experiments with a custom 2d game. Efficacy of the taxonomy in game development is illustrated by experiments that show improved player performance when prioritizing player actions based on their expected impact derived from the taxonomy dimensions.}
+}
+
+@inproceedings{claypool2016effects,
+  author = {Mark Claypool and Ragnhild Eg and Kjetil Raaen},
+  title = {The Effects of Delay on Game Actions: Moving Target Selection with a Mouse},
+  booktitle = {Proceedings of the ACM Annual Symposium on Computer-Human Interaction in Play (CHI PLAY)},
+  year = {2016},
+  abstract = {In modern computer systems, user input, particularly for computer games, is affected by delay from local systems, networks and servers. While general awareness of the degradation effects of delay on player performance and quality of experience are well known, an understanding quantifying how specific player actions are impacted by delay is missing. This work presents a user study that gathers data on player actions for a range of delay and game conditions for the fundamental game action of selecting a moving target with a mouse. Analysis shows player sensitivity to delays in all conditions, with particular sensitivity when targets are fast. From the data, we derive a simple analytic model that is a promising step towards a broadly applicable tool to better understand and compensate for delay in games and interactive applications.}
+}
+
+@article{claypool2018game,
+  author = {Mark Claypool},
+  title = {Game Input with Delay - Moving Target Selection with a Game Controller Thumbstick},
+  journal = {ACM Transactions on Multimedia Computing, Communications, and Applications (TOMM)},
+  year = {2018},
+  abstract = {Hosting interactive video-based services, such as computer games, in the Cloud poses particular challenges given user sensitivity to delay. A better understanding of the impact of delay on player-game interactions can help design cloud systems and games that accommodate delays inherent in cloud systems. Previous top-down studies of delay using full-featured games have helped understand the impact of delay, but often do not generalize or lend themselves to analytic modeling. Bottom-up studies isolating user input and delay can better generalize and be used in models, but have yet to be applied to cloud-hosted computer games. In order to better understand delay impact in cloud-hosted computer games, we conduct a large bottom-up user study centered on a fundamental game interaction—selecting a moving target with user input impeded by delay. Our work builds a custom game that controls both the target speed and input delay and has players select the target using a game controller analog thumbstick. Analysis of data from over 50 users shows target selection time exponentially increases with delay and target speed and is well-fit by an exponential model that includes a delay and target speed interaction term. A comparison with two previous studies, both using a mouse instead of a thumbstick, suggests the model’s relationship between selection time, delay, and target speed holds more broadly, providing a foundation for a potential law explaining moving target selection with delay encountered in cloud-hosted games.}
+}
+
+@article{claypool2020impact,
+  author = {Mark Claypool and Andy Cockburn and Carl Gutwin},
+  title = {The Impact of Motion and Delay on Selecting Game Targets with a Mouse},
+  journal = {ACM Transactions on Multimedia, Computing, Communication and Applications (TOMM)},
+  year = {2020},
+  abstract = {All real-time computer games, particularly networked computer games, have a delay from when a player starts an action (e.g., clicking the mouse) until the game renders the result (e.g., firing a projectile). This delay can degrade both player performance (e.g., reduced game score) and quality of experience (e.g., the game is less fun). While previous work has studied the effects of delay on commercial games and individual game actions, a more detailed understanding is needed of the effects of delay on moving target selection with realistic target motion, a common scenario in many games. This paper presents an in-depth study of the effects of delay on the fundamental game action of selecting a moving target with a mouse while varying two parameters for the target motion – turn frequency and turn angle. We design and implement a custom game where players select moving targets using a mouse, while the game controls both the target motion and input delay. Analysis of data gathered in a 56-person user study shows both target selection time and accuracy degrade with delay. However, both selection time and accuracy increase with the frequency and angle of changes in the target’s movement, because turning slows targets down even while making them less predictable. We set these results in the context of other studies of delay and target selection by comparing our findings to those in seven other previously published papers that investigated the effects of delay on target selection.}
+}
+
+@inproceedings{liu2021game,
+  author = {Shengmei Liu and Mark Claypool},
+  title = {Game Input with Delay - A Model of the Time Distribution for Selecting a Moving Target with a Mouse},
+  booktitle = {Proceedings of the 27th International Conference on MultiMedia Modeling (MMM)},
+  year = {2021},
+  abstract = {Computer game player performance can degrade with delays from both the local system and network. Analytic models and simulations have the potential to enable exploration of player performance with delay as an alternative to time-intensive user studies. This paper presents an analytic model for the distributions of elapsed times for players doing a common game action – selecting a moving target with a mouse with delay – derived from results from prior user studies. We develop and validate our model, then demonstrate the use of our model via simulation, exploring player performance with different game configurations and delays.}
+}
+
+@inproceedings{liu2021effects,
+  author = {Shengmei Liu and Atsuo Kuwahara and James Scovell and Jamie Sherman and Mark Claypool},
+  title = {The Effects of Network Latency on Competitive First-Person Shooter Game Players},
+  booktitle = {Proceedings of the 13th International Conference on Quality of Multimedia Experience (QoMEX)},
+  year = {2021},
+  abstract = {Esports gamers, and competitive gamers more broadly, want low network latency to maximize their chances of winning – in general, the lower the network latency, the less time between a player’s action and the intended outcome. But how much small reductions in network latency benefit competitive players is not known. This paper presents results from a 25-person user study that evaluates the impact of network latency on experienced Counter-strike: Global Offensive players. Analysis of the results shows pronounced benefits to player performance (accuracy and score) for even small reductions in network latency, with subjective opinions on Quality of Experience (QoE) following suit. Latency compensation – a software technique to mitigate the effects of latency – significantly improves player performance and QoE.}
+}
+
+@inproceedings{liu2021comparing,
+  author = {Shengmei Liu and Atsuo Kuwahara and James Scovell and Jamie Sherman and Mark Claypool},
+  title = {Comparing the Effects of Network Latency versus Local Latency on Competitive First Person Shooter Game Players},
+  booktitle = {Proceedings of the ACM Esports and High Performance HCI Workshop (EHPHCI)},
+  year = {2021},
+  abstract = {Competitive gamers, and especially esports gamers, want lower latency to improve their chances of winning. There are two main sources of latency in competitive computer games: local system latency and network latency. While researchers have studied the effects of both, a direct comparison has not been done, especially for competitive gamers and low-end latencies. This paper assesses the effects of local latency and network latency on experienced Counter-strike: Global Offensive players comparing data from two user studies. Analysis of the results shows that local latency has about a 2x higher impact on player performance (accuracy and score) and Quality of Experience (QoE) than does the same amount of network latency.}
+}
+
+@inproceedings{liu2022impact,
+  author = {Shengmei Liu and Mark Claypool},
+  title = {The Impact of Latency on Navigation in a First-Person Perspective Game},
+  booktitle = {Proceedings of the ACM Conference on Human Factors in Computing Systems (CHI)},
+  year = {2022},
+  abstract = {Competitive first-person shooter games are played over a network, where latency can degrade player performance. To better understand latency’s impact, a promising approach is to study how latency affects individual game actions, such as moving and shooting. While target selection (aiming and shooting at an opponent) is fairly well studied, navigation (moving an avatar into position) is not. This paper presents results from a 30-person user study that evaluates the impact of latency on first-person navigation using a custom “hide and seek” game that isolates avatar movement in a manner intended to be similar to movement in a first-person shooter game. Analysis of the results shows latency has pronounced effects on player performance (score and seek positioning), with subjective opinions on Quality of Experience following suit.}
+}
+
+@article{liu2022survey,
+  author = {Shengmei Liu and Xiaokun Xu and Mark Claypool},
+  title = {A Survey and Taxonomy of Latency Compensation Techniques for Network Computer Games},
+  journal = {ACM Computing Surveys},
+  year = {2022},
+  abstract = {Computer games, one of the most popular forms of entertainment in the world, are increasingly online multiplayer, connecting geographically dispersed players in the same virtual world over a network. Network latency between players and the server can decrease responsiveness and increase inconsistency across players, degrading player performance and quality of experience. Latency compensation techniques are software-based solutions that seek to ameliorate the negative effects of network latency by manipulating player input and/or game states in response to network delays. We search, find, and survey more than 80 papers on latency compensation, organizing their latency compensation techniques into a novel taxonomy. Our hierarchical taxonomy has 11 base technique types organized into four main groups. Illustrative examples of each technique are provided, as well as demonstrated use of the techniques in commercial games.}
+}
+
+@inproceedings{kundu2024interplay,
+  author = {Aritra Kundu and Ragnhild Eg and Mark Claypool},
+  title = {The Interplay Between Delay and Device in a Moving Target Selection Game},
+  booktitle = {Proceedings of the IEEE Conference on Games (CoG)},
+  year = {2024},
+  abstract = {Computer games have evolved alongside technologies such as personal computers, touchscreens, and virtual reality (VR). The devices have different interaction modes with distinct affordances, including direct physical control with tablets and immersive experiences in VR. Moreover, games are now easily accessible across devices due to cloud-based streaming. Despite this benefit, the challenge of delay persists and continues to affect both performance and quality of experience in games. The negative impact of delay is well-documented, but less is known about how its effect may interplay with a device’s interaction mode. This study applies a cross-platform game with controlled levels of delay, where players use different interaction modes to select moving targets. The findings highlight how the detrimental effect of delay on player performance degradation varies across devices (worst on a PC compared to VR and a tablet, and best on the tablet) even while the interaction mode mediates the effects of delay (quality of experience is fairly stable across all conditions and devices, with VR the most immersive).}
+}

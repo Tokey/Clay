@@ -222,7 +222,7 @@ Order of content in a study summary, in at most 3 sentences:
 1. Who and what: `{Surname} et al. [N] {verb} {topic}`.
 2. System or game and population, when they matter: the game title ("Battlefield 4", "Valorant"), "skilled esports athletes", "a navigation-focused hide-and-seek game". Name the game or population in 70% of the study sentences that report a number (inferred).
 3. Manipulation: levels or range ("50 Hz to 165 Hz", "120 f/s to 360 f/s", "up to 1 second").
-4. Finding, with the direction and a number when the paper reports one.
+4. Finding, with the direction and a number when the paper reports one. Take the number only from the abstract or text the bib entry supplies; when it gives none, state the direction alone. Every number written here goes into facts.md under "Prior work" with its bib key ("liu2021effects: 25 participants"), so the number check can match it.
 5. Optional implication: one clause, "emphasizing ...", "highlighting ...", "which could potentially lead to ...".
 
 Real, full-detail study sentences:
@@ -285,7 +285,7 @@ Advisor: present tense for the study ("Spjut et al. [19] show ...", "Ou et al. [
 
 ### 3.6 Back-references
 
-After the first sentence about a study, refer to it by "They" or "Their" and drop the bracket: "They found ...", "Their experiments ... showed ...". The bracket is not repeated within the paragraph unless a new study intervenes. After an intervening study, repeat the surname: "Liu and al. [13] study ..." then a later "Their" refers to the nearest subject only.
+After the first sentence about a study, refer to it by "They" or "Their" (for a single author: "The study" or "This work", never "He" or "She") and drop the bracket: "They found ...", "Their experiments ... showed ...". The bracket is not repeated within the paragraph unless a new study intervenes. After an intervening study, repeat the surname: "Liu and al. [13] study ..." then a later "Their" refers to the nearest subject only.
 
 Where the same group appears again later in the same paragraph, use "Their additional work shows ... [16]" or "Their follow-on study [20] measures ..." with a new bracket. Never use `the former` or `the latter`.
 
@@ -561,7 +561,7 @@ Before drafting the section, in this order:
 2. Every bib key cited in Related Work appears at least once in the text (no unused entries cited only to pad).
 3. No sentence contains both a lead author and a number without a `\cite`.
 4. Count of `[CITE:` markers equals the plan's open-citation list.
-5. Count of distinct cited keys in Related Work (student, bundle): 18 to 36 in a 3-area journal section, 14 to 17 in a 3-area conference section, 9 to 12 in a short paper, and 5 to 8 in an advisor tool paper (counts read from the bundle sections, rounded). Fewer than 8 for a user-study paper means the section is too thin; add [CITE:] markers rather than invent.
+5. Count of distinct cited keys in Related Work (student, bundle): 18 to 36 in a 3-area journal section, 14 to 17 in a 3-area conference section, 9 to 12 in a short paper, and 5 to 8 in an advisor tool paper (counts read from the bundle sections, rounded). Fewer than 8 for a user-study paper means the section is too thin; add [CITE:] markers rather than invent. Between 8 and the band's low end, write with what the bib holds and list the gap for the authors (one line in the handoff, not markers in the text); never pad the section with weak citations.
 6. Every study mentioned by name in text matches the entry's first-author surname in the bib.
 
 ### 7.5 What to do with exemplar studies

@@ -1,0 +1,789 @@
+{
+ "source": "../tests/T08/out/related_work.tex",
+ "model": "sealed",
+ "n_words": 784,
+ "n_paragraphs": 12,
+ "rules_file": "H:\\Project Clay\\skill\\lexiclay\\rules\\rules.yaml",
+ "copy_guard": {
+  "max_containment": 0.028,
+  "top_docs": [
+   [
+    "C-Conf-2021_csgo-net-21",
+    0.028
+   ],
+   [
+    "C-Conf-2024_lag-vr-pc-tab-cog-24",
+    0.0182
+   ],
+   [
+    "C-Jour-2005_rts",
+    0.0168
+   ],
+   [
+    "C-Conf-2021_selection-model",
+    0.0154
+   ],
+   [
+    "C-Jour-2022_lag-taxonomy",
+    0.0126
+   ]
+  ],
+  "dropped": [
+   {
+    "para": 0,
+    "sent": 0,
+    "cover": 0.53,
+    "text": "This section summarizes studies related to our work in two areas: latency and games, and target selection with delay."
+   },
+   {
+    "para": 1,
+    "sent": 2,
+    "cover": 0.65,
+    "text": "The study found modest statistical correlations between performance and latency for exploration, but very weak correlations for building and combat."
+   },
+   {
+    "para": 2,
+    "sent": 0,
+    "cover": 0.67,
+    "text": "Claypool et al CITE studied a taxonomy for player actions with latency, where actions are defined by their precision, deadline, and impact."
+   },
+   {
+    "para": 3,
+    "sent": 0,
+    "cover": 0.55,
+    "text": "Liu et al CITE evaluated the impact of network latency on experienced Counter-strike: Global Offensive players in a 25-person user study."
+   },
+   {
+    "para": 3,
+    "sent": 1,
+    "cover": 0.8,
+    "text": "They found pronounced benefits to accuracy and score for even small reductions in network latency, with subjective opinions on Quality of Experience (QoE) following suit."
+   },
+   {
+    "para": 4,
+    "sent": 0,
+    "cover": 0.7,
+    "text": "Liu and Claypool CITE examined the impact of latency on navigation in a 30-person user study, using a custom hide and seek game that isolates avatar movement."
+   },
+   {
+    "para": 5,
+    "sent": 1,
+    "cover": 0.86,
+    "text": "Latency compensation techniques are software-based solutions that ameliorate the negative effects of network latency by manipulating player input or game states."
+   },
+   {
+    "para": 6,
+    "sent": 1,
+    "cover": 0.64,
+    "text": "Claypool et al CITE presented a user study of moving target selection with a mouse over a range of delay and game conditions."
+   },
+   {
+    "para": 7,
+    "sent": 0,
+    "cover": 0.73,
+    "text": "Liu and Claypool CITE developed an analytic model for the distributions of elapsed times when selecting a moving target with a mouse with delay, derived from results of prior user studies."
+   },
+   {
+    "para": 8,
+    "sent": 1,
+    "cover": 0.58,
+    "text": "They found that the detrimental effect of delay on performance was worst on a PC compared to VR and a tablet, and best on the tablet."
+   },
+   {
+    "para": 9,
+    "sent": 0,
+    "cover": 0.55,
+    "text": "Claypool et al CITE studied the effects of delay on selecting a moving target with a mouse in a 56-person user study, varying target turn frequency and turn angle."
+   }
+  ],
+  "status": "ok"
+ },
+ "scores": {
+  "tokey": {
+   "score": 0.9558727266021774,
+   "interval": [
+    0.9558727266021774,
+    0.9558727266021774
+   ],
+   "percentile": 33.3
+  },
+  "claypool": {
+   "score": 0.9953606541106255,
+   "interval": [
+    0.9953606541106255,
+    0.9953606541106255
+   ],
+   "percentile": 96.7
+  },
+  "claypool_first": {
+   "score": 0.9681380241738197,
+   "interval": [
+    0.9681380241738197,
+    0.9681380241738197
+   ],
+   "percentile": 50.0
+  },
+  "blend": {
+   "score": 0.9716678976055566,
+   "interval": [
+    0.9716678976055566,
+    0.9716678976055566
+   ],
+   "percentile": 83.3
+  }
+ },
+ "inconclusive": true,
+ "target": {
+  "blend_ge_95": true,
+  "tokey_ge_90": true,
+  "claypool_ge_90": true,
+  "inside_genuine_band": true,
+  "copy_guard_ok": true,
+  "met": true
+ },
+ "chunks": [
+  {
+   "chunk": 0,
+   "n_words": 521,
+   "sections": [
+    "Latency and Games",
+    "Target Selection with Delay"
+   ],
+   "sec_types": [
+    "related_work"
+   ],
+   "first": "Latency on the Internet is a well-known problem for interactive network games, and its eff",
+   "blend": 0.9716678976055566,
+   "paras": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tokey": 0.9558727266021774,
+   "claypool": 0.9953606541106255,
+   "claypool_first": 0.9681380241738197,
+   "components": {
+    "tokey": {
+     "delta": 0.297,
+     "fw": 0.283,
+     "char": 0.558,
+     "dvma": 0.571,
+     "pos": 0.702,
+     "typ": 0.805,
+     "gi": 0.84,
+     "clf": 0.786,
+     "clfdv": 0.784
+    },
+    "claypool": {
+     "delta": -0.024,
+     "fw": -0.02,
+     "char": 0.549,
+     "dvma": 0.565,
+     "pos": 0.705,
+     "typ": 0.8,
+     "gi": 0.71,
+     "clf": 0.724,
+     "clfdv": 0.684
+    }
+   },
+   "pulls": [
+    {
+     "feature": "tag_vbd_share",
+     "name": "past-tense share of verbs",
+     "z": 3.01,
+     "advice": "Use present tense for what the paper shows and for figures."
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "related_work": {
+   "tokey": 0.9558727266021774,
+   "claypool": 0.9953606541106255,
+   "claypool_first": 0.9681380241738197,
+   "blend": 0.9716678976055566,
+   "n_words": 521
+  }
+ },
+ "findings": [
+  {
+   "rule_id": "VOICE-PERS-002",
+   "severity": "warning",
+   "level": "SHOULD",
+   "message": "'we/our/us' at 10.2 per 1k words.",
+   "suggestion": "Use the study, the game or the participants as the subject; keep 'we' for what the authors did and decided.",
+   "why": "The authors use we/our/us about 4-5 times per 1k words in total; LLM drafts use 10 or more.",
+   "author": "both",
+   "section": "",
+   "sec_type": "",
+   "para": -1,
+   "sent": -1,
+   "match": "",
+   "snippet": "",
+   "src": "",
+   "extra": {
+    "per_1k": 10.2
+   }
+  },
+  {
+   "rule_id": "STRUCT-007",
+   "severity": "info",
+   "level": "SHOULD",
+   "message": "One-sentence paragraph.",
+   "suggestion": "Merge it with its neighbour unless it is the roadmap or a list lead-in.",
+   "why": "One-sentence paragraphs are uncommon outside the roadmap.",
+   "author": "both",
+   "section": "Related Work",
+   "sec_type": "related_work",
+   "para": 0,
+   "sent": -1,
+   "match": "1 sentences",
+   "snippet": "This section summarizes studies related to our work in two areas: latency and games, and target selection with delay.",
+   "src": "related_work.tex:4",
+   "extra": {
+    "value": 1
+   }
+  },
+  {
+   "rule_id": "STRUCT-007",
+   "severity": "info",
+   "level": "SHOULD",
+   "message": "One-sentence paragraph.",
+   "suggestion": "Merge it with its neighbour unless it is the roadmap or a list lead-in.",
+   "why": "One-sentence paragraphs are uncommon outside the roadmap.",
+   "author": "both",
+   "section": "Target Selection with Delay",
+   "sec_type": "related_work",
+   "para": 10,
+   "sent": -1,
+   "match": "1 sentences",
+   "snippet": "While these works have been instrumental in understanding how delay affects selecting a moving target, they have not dealt with targets that appear one at a time at random screen positions.",
+   "src": "related_work.tex:51",
+   "extra": {
+    "value": 1
+   }
+  }
+ ],
+ "advice_doc": [],
+ "advice_sections": {},
+ "doc_features": {
+  "n_words": 784,
+  "n_sents": 34,
+  "sent_len_mean": 23.0588,
+  "sent_len_median": 22.0,
+  "sent_len_sd": 6.9998,
+  "sent_len_cv": 0.3036,
+  "sent_len_p10": 14,
+  "sent_len_p90": 30,
+  "share_long_sents": 0.0588,
+  "share_short_sents": 0.0294,
+  "word_len_mean": 5.1535,
+  "long_word_share": 0.3019,
+  "mattr": 0.6639,
+  "function_word_share": 0.4005,
+  "nominalization_rate": 51.0204,
+  "pos_noun": 33.9552,
+  "pos_verb": 12.8109,
+  "pos_adj": 6.2189,
+  "pos_adv": 1.6169,
+  "pos_pron": 3.8557,
+  "pos_adp": 14.6766,
+  "pos_det": 8.3333,
+  "pos_aux": 2.4876,
+  "pos_cconj": 4.8507,
+  "pos_sconj": 2.2388,
+  "pos_num": 2.1144,
+  "pos_propn": 5.9701,
+  "pos_part": 0.8706,
+  "tag_vbd_share": 0.2927,
+  "tag_vbz_vbp_share": 0.2195,
+  "tag_md_rate": 0.0,
+  "tag_vbg_rate": 26.7857,
+  "tag_jjr_jjs_rate": 6.3776,
+  "passive_share": 0.0882,
+  "subord_per_sent": 1.2647,
+  "relcl_per_sent": 0.2059,
+  "advcl_per_sent": 0.4118,
+  "conj_per_sent": 1.2353,
+  "np_len_mean": 2.065,
+  "cite_rate": 15.3061,
+  "we_rate": 2.551,
+  "our_rate": 7.6531,
+  "i_rate": 0.0,
+  "you_rate": 0.0,
+  "they_rate": 16.5816,
+  "it_rate": 5.102,
+  "this_rate": 6.3776,
+  "modal_rate": 0.0,
+  "negation_rate": 3.8265,
+  "hedge_rate": 3.8265,
+  "booster_rate": 1.2755,
+  "attitude_rate": 0.0,
+  "reporting_verb_rate": 56.1224,
+  "hedge_phrase_rate": 0.0,
+  "booster_phrase_rate": 0.0,
+  "trans_contrast_rate": 7.6531,
+  "trans_addition_rate": 2.551,
+  "trans_consequence_rate": 0.0,
+  "trans_comparison_rate": 0.0,
+  "trans_summary_rate": 0.0,
+  "trans_sequence_rate": 0.0,
+  "trans_elaboration_rate": 1.2755,
+  "trans_example_rate": 0.0,
+  "w_however": 1.2755,
+  "w_thus": 0.0,
+  "w_also": 2.551,
+  "w_therefore": 0.0,
+  "w_overall": 0.0,
+  "w_while": 3.8265,
+  "w_whereas": 0.0,
+  "w_although": 0.0,
+  "w_since": 0.0,
+  "w_so": 0.0,
+  "w_but": 1.2755,
+  "w_and": 47.1939,
+  "w_which": 0.0,
+  "w_that": 14.0306,
+  "w_the": 26.7857,
+  "w_a": 42.0918,
+  "w_of": 30.6122,
+  "w_to": 11.4796,
+  "w_in": 15.3061,
+  "w_for": 8.9286,
+  "w_with": 29.3367,
+  "w_as": 1.2755,
+  "w_by": 3.8265,
+  "w_on": 25.5102,
+  "w_from": 6.3776,
+  "w_at": 2.551,
+  "w_be": 0.0,
+  "w_is": 6.3776,
+  "w_are": 2.551,
+  "w_was": 2.551,
+  "w_were": 2.551,
+  "w_has": 2.551,
+  "w_have": 2.551,
+  "w_had": 2.551,
+  "w_can": 0.0,
+  "w_may": 0.0,
+  "w_would": 0.0,
+  "w_could": 0.0,
+  "w_should": 0.0,
+  "w_will": 0.0,
+  "w_such": 1.2755,
+  "w_each": 1.2755,
+  "w_both": 3.8265,
+  "w_all": 1.2755,
+  "w_more": 1.2755,
+  "w_most": 0.0,
+  "w_only": 0.0,
+  "w_not": 2.551,
+  "w_than": 2.551,
+  "w_then": 0.0,
+  "w_there": 0.0,
+  "w_these": 3.8265,
+  "w_those": 1.2755,
+  "w_very": 1.2755,
+  "w_much": 0.0,
+  "w_many": 0.0,
+  "w_some": 0.0,
+  "w_any": 0.0,
+  "w_other": 1.2755,
+  "w_over": 2.551,
+  "w_under": 0.0,
+  "w_between": 1.2755,
+  "w_about": 1.2755,
+  "w_into": 1.2755,
+  "w_up": 1.2755,
+  "w_out": 0.0,
+  "w_one": 2.551,
+  "w_same": 1.2755,
+  "w_different": 1.2755,
+  "open_det_the": 0.0588,
+  "open_det_this": 0.0588,
+  "open_pron_our": 0.0294,
+  "open_pron_we": 0.0,
+  "open_prep": 0.0588,
+  "open_sub": 0.0588,
+  "open_transition": 0.0294,
+  "open_expletive": 0.0,
+  "open_pron_it": 0.0,
+  "open_noun_subject": 0.0,
+  "open_participle": 0.0294,
+  "open_word_comma": 0.0294,
+  "open_other": 0.7059,
+  "raw_comma": 36.9898,
+  "raw_semicolon": 0.0,
+  "raw_colon": 2.551,
+  "raw_paren": 3.8265,
+  "raw_bracket_cite": 15.3061,
+  "raw_emdash": 0.0,
+  "raw_endash_spaced": 0.0,
+  "raw_endash_range": 0.0,
+  "raw_hyphen_range": 0.0,
+  "raw_spaced_hyphen_dash": 0.0,
+  "raw_hyphenated_words": 7.6531,
+  "raw_question": 0.0,
+  "raw_exclaim": 0.0,
+  "raw_quote_dbl": 0.0,
+  "raw_quote_sgl": 0.0,
+  "raw_slash": 0.0,
+  "raw_ellipsis": 0.0,
+  "raw_possessive": 1.2755,
+  "raw_contraction": 0.0,
+  "raw_percent_sign": 0.0,
+  "raw_percent_word": 0.0,
+  "raw_ampersand": 0.0,
+  "raw_eg": 0.0,
+  "raw_eg_comma": 0.0,
+  "raw_ie": 0.0,
+  "raw_ie_comma": 0.0,
+  "raw_etc": 0.0,
+  "raw_et_al": 7.6531,
+  "raw_vs": 0.0,
+  "raw_versus": 0.0,
+  "raw_via": 0.0,
+  "raw_fig_abbrev": 0.0,
+  "raw_figure_full": 0.0,
+  "raw_table_ref": 0.0,
+  "raw_section_ref": 0.0,
+  "raw_section_ref_lower": 0.0,
+  "raw_oxford_yes": 2.551,
+  "raw_oxford_no": 0.0,
+  "raw_number_digit": 11.4796,
+  "raw_decimal": 0.0,
+  "raw_small_num_word": 8.9286,
+  "raw_small_num_digit": 0.0,
+  "raw_unit_spaced": 3.8265,
+  "raw_unit_attached": 0.0,
+  "raw_ms_abbrev": 3.8265,
+  "raw_milliseconds_word": 0.0,
+  "raw_fps_lower": 0.0,
+  "raw_fps_slash": 0.0,
+  "raw_FPS_upper": 0.0,
+  "raw_hz": 0.0,
+  "raw_acronym_def": 2.551,
+  "raw_acronym": 19.1327,
+  "raw_emoji": 0.0,
+  "raw_bold_inline": 0.0,
+  "raw_curly_quotes": 0.0,
+  "raw_llm_tells": 0.0,
+  "raw_llm_lexical": 0.0,
+  "raw_llm_phrase": 0.0,
+  "raw_llm_structure": 0.0,
+  "raw_llm_transition": 0.0,
+  "raw_roadmap": 0.0,
+  "raw_contrib": 0.0,
+  "raw_rq": 0.0,
+  "raw_this_paper": 0.0,
+  "raw_we_present": 0.0,
+  "raw_in_summary": 0.0,
+  "raw_not_only": 0.0,
+  "raw_such_as": 0.0,
+  "raw_for_example": 0.0,
+  "raw_for_instance": 0.0,
+  "raw_in_order_to": 0.0,
+  "raw_due_to": 0.0,
+  "raw_based_on": 1.2755,
+  "raw_there_is": 0.0,
+  "raw_it_is_adj": 0.0,
+  "raw_participants": 0.0,
+  "raw_players": 15.3061,
+  "raw_users": 11.4796,
+  "eg_comma_share": NaN,
+  "ie_comma_share": NaN,
+  "oxford_share": 1.0,
+  "percent_sign_share": NaN,
+  "fig_abbrev_share": NaN,
+  "unit_spaced_share": 1.0,
+  "small_num_word_share": 1.0,
+  "para_len_mean": 65.3333,
+  "para_len_sd": 26.2879,
+  "para_sents_mean": 2.8333,
+  "one_sent_para_share": 0.1667,
+  "para_first_sent_len": 25.3333,
+  "syllables_per_word": 1.7574,
+  "flesch": 34.7526,
+  "fk_grade": 14.1405
+ },
+ "lexical": {
+  "overused": [
+   {
+    "term": "they",
+    "rate": 13.59,
+    "rate_author": 1.1267,
+    "rate_neg": 1.5541,
+    "profile": "claypool",
+    "score": 5.021
+   },
+   {
+    "term": "found",
+    "rate": 9.71,
+    "rate_author": 0.3459,
+    "rate_neg": 0.5231,
+    "profile": "claypool",
+    "score": 2.584
+   },
+   {
+    "term": "these",
+    "rate": 5.83,
+    "rate_author": 1.5013,
+    "rate_neg": 2.2211,
+    "profile": "claypool",
+    "score": 2.375
+   },
+   {
+    "term": "because",
+    "rate": 5.83,
+    "rate_author": 0.2699,
+    "rate_neg": 0.5957,
+    "profile": "tokey",
+    "score": 1.24
+   },
+   {
+    "term": "been",
+    "rate": 5.83,
+    "rate_author": 0.4948,
+    "rate_neg": 0.8351,
+    "profile": "tokey",
+    "score": 1.119
+   }
+  ],
+  "missing": []
+ },
+ "actions": [
+  {
+   "priority": 4,
+   "kind": "rule",
+   "rule": "VOICE-PERS-002",
+   "level": "SHOULD",
+   "count": 1,
+   "where": "document",
+   "what": "'we/our/us' at 10.2 per 1k words.",
+   "how": "Use the study, the game or the participants as the subject; keep 'we' for what the authors did and decided.",
+   "why": "The authors use we/our/us about 4-5 times per 1k words in total; LLM drafts use 10 or more."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'they' at 13.59/1k words; the authors 1.1267/1k, other texts 1.5541/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'found' at 9.71/1k words; the authors 0.3459/1k, other texts 0.5231/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'these' at 5.83/1k words; the authors 1.5013/1k, other texts 2.2211/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'because' at 5.83/1k words; the authors 0.2699/1k, other texts 0.5957/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 5,
+   "kind": "lexical",
+   "where": "whole document",
+   "what": "'been' at 5.83/1k words; the authors 0.4948/1k, other texts 0.8351/1k.",
+   "how": "Replace or cut it; use the authors' plain wording."
+  },
+  {
+   "priority": 7,
+   "kind": "rule",
+   "rule": "STRUCT-007",
+   "level": "SHOULD",
+   "count": 2,
+   "where": "related_work.tex:4 '1 sentences'; related_work.tex:51 '1 sentences'",
+   "what": "One-sentence paragraph.",
+   "how": "Merge it with its neighbour unless it is the roadmap or a list lead-in.",
+   "why": "One-sentence paragraphs are uncommon outside the roadmap."
+  }
+ ],
+ "paragraphs": [
+  {
+   "i": 0,
+   "heading": "Related Work",
+   "sec_type": "related_work",
+   "src": [
+    "related_work.tex",
+    4
+   ],
+   "sents": [
+    "This section summarizes studies related to our work in two areas: latency and games, and target selection with delay."
+   ]
+  },
+  {
+   "i": 1,
+   "heading": "Latency and Games",
+   "sec_type": "related_work",
+   "src": [
+    "related_work.tex",
+    9
+   ],
+   "sents": [
+    "Latency on the Internet is a well-known problem for interactive network games, and its effect on player performance has been studied across classes of games and individual player actions.",
+    "Claypool CITE designed and conducted user studies that measured the impact of latency on three popular Real-Time Strategy (RTS) games.",
+    "The study found modest statistical correlations between performance and latency for exploration, but very weak correlations for building and combat.",
+    "In contrast, Claypool and Claypool CITE presented a classification of games based on player control and camera view, built on player actions defined by their precision and deadline requirements."
+   ]
+  },
+  {
+   "i": 2,
+   "heading": "Latency and Games",
+   "sec_type": "related_work",
+   "src": [
+    "related_work.tex",
+    14
+   ],
+   "sents": [
+    "Claypool et al CITE studied a taxonomy for player actions with latency, where actions are defined by their precision, deadline, and impact.",
+    "They analyzed the effects of latency along each dimension through experiments with a custom 2D game.",
+    "This is relevant to our work because our game is also a 2D game built around one player action, selecting a target."
+   ]
+  },
+  {
+   "i": 3,
+   "heading": "Latency and Games",
+   "sec_type": "related_work",
+   "src": [
+    "related_work.tex",
+    18
+   ],
+   "sents": [
+    "Liu et al CITE evaluated the impact of network latency on experienced Counter-strike: Global Offensive players in a 25-person user study.",
+    "They found pronounced benefits to accuracy and score for even small reductions in network latency, with subjective opinions on Quality of Experience (QoE) following suit.",
+    "Their additional work CITE compared local latency and network latency using data from two user studies, and found that local latency had about a 2x higher impact on accuracy, score, and QoE than the same amount of network latency."
+   ]
+  },
+  {
+   "i": 4,
+   "heading": "Latency and Games",
+   "sec_type": "related_work",
+   "src": [
+    "related_work.tex",
+    22
+   ],
+   "sents": [
+    "Liu and Claypool CITE examined the impact of latency on navigation in a 30-person user study, using a custom hide and seek game that isolates avatar movement.",
+    "They found that latency had pronounced effects on score and seek positioning, with subjective opinions on QoE following suit."
+   ]
+  },
+  {
+   "i": 5,
+   "heading": "Latency and Games",
+   "sec_type": "related_work",
+   "src": [
+    "related_work.tex",
+    25
+   ],
+   "sents": [
+    "Liu et al CITE surveyed more than 80 papers on latency compensation, organizing the techniques into a taxonomy with 11 base technique types in four main groups.",
+    "Latency compensation techniques are software-based solutions that ameliorate the negative effects of network latency by manipulating player input or game states.",
+    "While our study does not focus on latency compensation, it is relevant because these techniques seek to reduce the negative effects of latency on players, and our study measures those effects for added input latency."
+   ]
+  },
+  {
+   "i": 6,
+   "heading": "Target Selection with Delay",
+   "sec_type": "related_work",
+   "src": [
+    "related_work.tex",
+    32
+   ],
+   "sents": [
+    "Selecting a target is a fundamental game action, and the effect of delay on it has been studied with several input devices.",
+    "Claypool et al CITE presented a user study of moving target selection with a mouse over a range of delay and game conditions.",
+    "They found that players were sensitive to delay in all conditions, with particular sensitivity when targets were fast.",
+    "Claypool CITE conducted a bottom-up user study of moving target selection with a game controller thumbstick, with data from over 50 users.",
+    "The study found that target selection time increased exponentially with delay and target speed.",
+    "Across both studies, delay degraded target selection with a mouse and with a thumbstick."
+   ]
+  },
+  {
+   "i": 7,
+   "heading": "Target Selection with Delay",
+   "sec_type": "related_work",
+   "src": [
+    "related_work.tex",
+    39
+   ],
+   "sents": [
+    "Liu and Claypool CITE developed an analytic model for the distributions of elapsed times when selecting a moving target with a mouse with delay, derived from results of prior user studies.",
+    "They validated the model and used it in simulation to explore player performance with different game configurations and delays."
+   ]
+  },
+  {
+   "i": 8,
+   "heading": "Target Selection with Delay",
+   "sec_type": "related_work",
+   "src": [
+    "related_work.tex",
+    42
+   ],
+   "sents": [
+    "Kundu et al CITE applied a cross-platform game with controlled levels of delay to study how the effect of delay interplays with a device's interaction mode.",
+    "They found that the detrimental effect of delay on performance was worst on a PC compared to VR and a tablet, and best on the tablet.",
+    "QoE was fairly stable across conditions and devices."
+   ]
+  },
+  {
+   "i": 9,
+   "heading": "Target Selection with Delay",
+   "sec_type": "related_work",
+   "src": [
+    "related_work.tex",
+    46
+   ],
+   "sents": [
+    "Claypool et al CITE studied the effects of delay on selecting a moving target with a mouse in a 56-person user study, varying target turn frequency and turn angle.",
+    "They found that both selection time and accuracy degraded with delay.",
+    "However, both selection time and accuracy increased with the frequency and angle of target turns, because turning slowed targets down while making them less predictable.",
+    "They set these results in the context of seven other previously published papers on delay and target selection."
+   ]
+  },
+  {
+   "i": 10,
+   "heading": "Target Selection with Delay",
+   "sec_type": "related_work",
+   "src": [
+    "related_work.tex",
+    51
+   ],
+   "sents": [
+    "While these works have been instrumental in understanding how delay affects selecting a moving target, they have not dealt with targets that appear one at a time at random screen positions."
+   ]
+  },
+  {
+   "i": 11,
+   "heading": "Target Selection with Delay",
+   "sec_type": "related_work",
+   "src": [
+    "related_work.tex",
+    53
+   ],
+   "sents": [
+    "Our study examines added input latency from 0 ms to 200 ms in a short 2D game where players click such targets.",
+    "Unlike prior studies that selected moving targets, we isolate latency as the factor of interest and evaluate objective performance (score and accuracy) and subjective QoE. We also evaluate whether a small added latency of 50 ms already differs from no added latency."
+   ]
+  }
+ ]
+}
