@@ -52,6 +52,7 @@ Evidence: anatomy notes on 27 papers (12 student first-author, 15 advisor first-
    - 5.6 Acceptability and threshold paragraph
    - 5.7 Model paragraph
    - 5.8 Comparison with prior work
+   - 5.9 How many numbers go in the prose
 6. Significance wording and hedging
    - 6.1 When "significant" may appear
    - 6.2 Significant results
@@ -159,9 +160,9 @@ Study types are defined in Module 01. Pick the row, then run the steps it names.
 - Confidence level: 95%, t-based, across participants. Never 90% CIs or standard-error bars (the student uses 95% in 12 of 12 papers).
 - Unit of analysis: one mean per participant per condition (inferred; the S-i3d26 tests have df = N - 1 = 20, and clayplot.summarize averages per participant first).
 - Tests: required for a controlled user study with a Results section; left out of demos (Section 1.3).
-- Test package for each primary DV: an omnibus ANOVA, then planned paired contrasts with a Bonferroni correction, then Cohen's d or dz for each significant contrast. This joins S-spike26, S-fps500 and S-i3d26 into one package (inferred).
+- Inferential statistics are limited (2025-2026 default, see Section 4.4): at most one or two headline tests per paper in the prose, every other test in one table. The full package for a primary DV (an omnibus ANOVA, planned paired contrasts with a Bonferroni correction, Cohen's d or dz for each significant contrast; S-spike26, S-fps500, S-i3d26, inferred) is the 2024 and journal-extension form: use it only for a student user-study paper that needs a contrast family, and put its numbers in a table. Network, tool and system papers and advisor-voice drafts use medians, quartiles, ratios, R² of a fit, 95% confidence intervals and graded words instead.
 - Trend summary: a linear or exponential fit through the condition means, with R².
-- Practical size: relative percent of means or both endpoint values (student); change per 10 ms or per 100 ms (advisor).
+- Practical size: a band word or shape word with the x-axis breakpoints named (2025-2026 student default; Section 5.2); a relative percent of means or both endpoint values only for a threshold or a ratio, rounded with "about"; change per 10 ms or per 100 ms (advisor).
 - Formats follow Section 4; wording follows Section 6.
 
 ## 2. The analysis pipeline
@@ -178,7 +179,7 @@ Compute, for each condition, the achieved mean, SD, minimum and maximum of the m
 - Deviation from target as a percent: "differences are 0.007% for reload 75 ms" (S-timing25, P28)
 - End with what the check rules out: "Mean frame rates stayed between 119.3–119.98 f/s with almost no variance, confirming that only the injected spikes affected smoothness" (S-i3d26, P42), or "This shows the hardware maintained the intended frame rates." (S-nossdav25, P33)
 - System latency, student template: "The input latency of the hardware was measured {k} times, yielding an average of {m} ms, ranging from a low of {lo} ms to a high of {hi} ms with a standard deviation of {sd} ms." (the form of S-peek24 P35, S-spike26 P40, S-thesis P122)
-- System latency, advisor: "an average base latency of 25.2 milliseconds (ms), with a standard deviation of 2.8 milliseconds" (A-csgo21, P31)
+- System latency, advisor (lab 2022-2023 form with milliseconds spelled out; from 2024 write "ms", Section 4.8): "an average base latency of 25.2 milliseconds (ms), with a standard deviation of 2.8 milliseconds" (A-csgo21, P31)
 - Confederate check (advisor; use it when one human opponent plays every participant): regress the opponent's score on participant order and report p, "The p value of the linear regression is 0.54" (A-nav22, P50).
 - Logged end-to-end values. When the logs hold the total latency (base plus added) and the design level is the added part, compare like with like: take the base as the mean at the 0 ms level (or the separate base measurement), subtract it from each level's mean, and report the deviation from the added level. Store the base, the per-level means and the deviations as entries, and say in one clause how the base was taken.
 - results.json: check.{variable}.{level}.mean, .sd, .min, .max; check.latency.mean, .min, .max, .sd with n = trials.
@@ -291,11 +292,11 @@ Rules.
 
 ### 2.7 Step 7: Effect sizes and practical size
 
-Two kinds. A standardized effect says how large the difference is against the spread; a practical effect says what it means in the game's own units. The student uses both (d plus relative percent of means); the advisor uses only the practical one.
+Two kinds. A standardized effect says how large the difference is against the spread; a practical effect says what it means in the game's own units. The student's 2024 papers use both (d plus relative percent of means); the 2025-2026 student papers and the advisor mostly use only the practical one, and print a standardized effect only for the one headline test of a user-study paper (Section 4.4). Compute and store the standardized effect for every tested contrast, but do not print it for every test.
 
 Standardized.
 - Paired contrast: dz = mean of the paired differences / SD of the paired differences (S-i3d26). Independent contrast: Cohen's d with the pooled SD (S-fps500, S-peek24). ANOVA: partial eta squared, eta2p (inferred; no corpus paper reports one). Write it in the ANOVA's statistics, "F(4, 96) = 111.81, p < 0.001, η²p = 0.82" (LaTeX $\eta^2_p$), two decimals, never spelled out as "a partial eta squared of". Bands for its word label (Cohen): 0.01 small, 0.06 medium, 0.14 and above large; a label is optional, since the omnibus effect is rarely the point of the paragraph. Correlation and fits: r or R².
-- Compute for every tested contrast and store it; in the text report it for significant contrasts only, as the corpus does (S-fps500 table shows "-" for the rest).
+- Compute for every tested contrast and store it; print it in a table for significant contrasts (S-fps500 table shows "-" for the rest) and in the prose only for the headline test (Section 4.4).
 - Sign: positive when the second-named condition has the higher mean, and the same sign in text and table (S-i3d26 prints dz negative in the text and positive in Table 5 for one direction; do not copy).
 - Word labels (S-peek24 uses them; S-fps500 and S-i3d26 label rarely): use fixed bands, so labels are checkable. |d| below 0.2 very small; 0.2 to below 0.5 small; 0.5 to below 0.8 medium; 0.8 and above large. These are Cohen's conventions (inferred as the default; S-peek24 labels 0.74 medium and 0.85 large and 0.13 small, which is close but not the same).
 - Form: "The effect size was {label}, with a Cohen's d of {d}." (S-peek24, P50-P51 and P57, d to 2 decimals) or "with a medium effect size (dz= −0.66)" (S-i3d26, P54).
@@ -303,7 +304,7 @@ Standardized.
 
 Practical.
 - Relative percent of means between two levels: (b - a) / a × 100, as a comparison entry (Section 3.4). Student sentence: "is 25% greater than the mean QoE with fixed time delay" (S-atd26, P72).
-- Both endpoints with the unit: "Overall accuracy decreases from 48% at 0 ms to 44% at 675 ms" (S-i3d26, P54); this is the default for the student when a test follows.
+- Both endpoints with the unit: "Overall accuracy decreases from 48% at 0 ms to 44% at 675 ms" (S-i3d26, P54); this is the 2024 student form when a test follows. In 2025-2026 results prose name only the x-axis breakpoints (Section 5.2) and keep the y-values in the figure or table.
 - Slope per unit of the manipulation, as a take-away (advisor): "a decrease in latency by 10 ms improves overall accuracy by 0.8 percent" (A-csgo21, P67); "decreases player QoE by 0.5 points on a 5-point scale" (A-nav22, per 100 ms). Compute the slope times the step (10 ms or 100 ms or one minute) in code.
 - Translate into game terms once per paper: "an equivalent of 5 additional kills or 10 additional assists in a 4 minute game" (A-csgo21, P82). Compute from the scoring rule, not from memory.
 - Fold changes for large ratios: "3-fold", "5x longer" (A-delay16, A-motion20). Use only when the ratio is 2 or more.
@@ -609,12 +610,12 @@ Student form is the default. Where the corpus is inconsistent, this section pick
 | ANOVA | F(df1, df2) = x.xx, p < 0.001 | not reported in prose (A-motion20 table) | S-spike26 P44 |
 | p, exact | p = 0.055 (three decimals, leading zero) | p = 0.002, p = 0.04 | S-fps500 P55; A-cloud14 P41 |
 | p, small | p < 0.001 | p < .001 | S-atd24 P26; A-nav22 P54 |
-| Effect size | Cohen's d or dz, two decimals, label optional | none; slope per 10 or 100 ms | S-peek24; A-csgo21 |
+| Effect size | only for the one headline test of a user-study paper: d or dz, two decimals, word label; otherwise none (2024 form: next to every significant test) | none; slope per 10 or 100 ms | S-peek24; A-csgo21 |
 | R² | R² of 0.93; coefficient of determination (R²) defined once | R² of 0.93 and p < .001 | S-timing25 P42; A-nav22 P54 |
 | Percent | 68%, no space; "percentage points" for gaps | 5 percent (A-csgo21) or 5% | S-fps500 P53; A-csgo21 P9 |
-| Latency, frame time | 75 ms, 26.2 ms | 25.2 milliseconds (ms) | S-spike26; A-csgo21 P31 |
+| Latency, frame time | 75 ms, 26.2 ms | 75 ms, 26.2 ms from 2024 on; 25.2 milliseconds (ms) is the lab's 2022-2023 form | S-spike26; A-csgo21 P31 |
 | Frame rate | 60 f/s; Hz for refresh rate | 60 f/s; Hz for target rate | S-fps500; A-fvar23 P21 |
-| Counts | digits for data, words for design counts | digits for most, "Thirty-three (33) users" | Section 4.9 |
+| Counts | digits for data, words for design counts; headline N may be "Thirty-five (35)" | digits for most, "Thirty-three (33) users" | Section 4.9 |
 | Comparisons | "7 vs. 15 f/s" | same | S-fps500 |
 
 ### 4.2 p-values
@@ -644,8 +645,12 @@ Student form is the default. Where the corpus is inconsistent, this section pick
 
 - Template: "The effect size was {very small|small|medium|large}, with a Cohen's d of {d}." (S-peek24, P50-P51). Bands in Section 2.7.
 - Paired variant: "with a medium effect size (dz= −0.66)" (S-i3d26, P54). Write dz for paired values, d for independent.
-- Report the effect size next to each significant test only. For non-significant tests write nothing about size.
-- Practical size next to the percent: "Overall accuracy decreases from 48% at 0 ms to 44% at 675 ms" (S-i3d26). Take-away per step (advisor): "a decrease in latency by 10 ms improves overall accuracy by 0.8 percent" (A-csgo21, P67).
+- Default (2025-2026 papers): limit inferential statistics in prose. Report at most one or two headline tests per paper, inline right after the figure reading: "A one-way ANOVA confirmed a significant effect of spike magnitude on QoE, F(3, 976) = 6.73, p < 0.001." Put every other test in one table (4.10).
+- Add an effect size (d or dz with a word label) or a Bonferroni note only to that headline test, and only in a user-study paper written in the student voice. The 2024 student papers (S-peek24, S-fps500) printed an effect size next to every significant test; keep that only when the paper is a journal extension built on a contrast family, and say so in the table note.
+- Never add effect sizes, Bonferroni notes, M/SD pairs or p-values to network, tool or system papers or to advisor-voice drafts; use medians, quartiles, ratios, R² of a fit, 95% confidence intervals and graded words instead.
+- Keep "(M = 21.6, SD = 5.5)" for the sample description (age, skill, reaction time), not for outcomes. The abstract, discussion and conclusion carry no statistics.
+- For non-significant tests write nothing about size.
+- Practical size next to the percent, when the percent is the headline (2024-2026 user-study form; otherwise Section 5.2 default): "Overall accuracy decreases from 48% at 0 ms to 44% at 675 ms" (S-i3d26). Take-away per step (advisor): "a decrease in latency by 10 ms improves overall accuracy by 0.8 percent" (A-csgo21, P67).
 - Take-away unit is the one readers recognize: per 10 ms for local latency, per 100 ms for network latency, per minute for load time, per 10k degrees for mouse movement.
 - Word the size without hype: "slightly", "noticeably", "sharply" (S-i3d26); not "huge" or "dramatic" except where the corpus does ("dramatic rise", S-nossdav25, with a number beside it).
 
@@ -685,7 +690,7 @@ Student form is the default. Where the corpus is inconsistent, this section pick
 ### 4.8 Units in results text
 
 - Frame rate: "f/s" with a space ("60 f/s", "7 vs. 15 f/s"); never "fps" (FPS means first-person shooter); Hz for the display or the engine ("240 Hz", "overclocked to 500 Hz"). Axis label "Frame rate (Frames/s)". Give the frame time beside a f/s value when it matters, as computed and rounded: "{f} f/s ({ft} ms frame time)" (S-spike26 P9, P11).
-- Time: "ms" with a space and the unit repeated in lists for the student: "0 ms, 75 ms, 150 ms, and 225 ms". One unit after a list in parentheses is also used: "(0, 75, 150, and 225 ms)" (S-spike26, P5). Axis "Latency (ms)". Advisor spells "milliseconds" in prose and uses "ms" in parentheses and axes.
+- Time: write latency and frame time as a number, a space and "ms" in prose, lists, captions and tables, in the student voice and in the advisor voice for lab papers from 2024 on: "from 0 ms to 200 ms", "75 ms, 225 ms, and 675 ms". Repeat the unit on every item (one unit after a list, "(0, 75, 150, and 225 ms)", S-spike26 P5, is the less common form). Axis "Latency (ms)". Spell "milliseconds" only when you deliberately copy the lab's 2022-2023 user-study style (the older advisor form); then spell it out in running prose and keep "ms" in tables and figures. Example: "Playout adds about 220 ms of delay."
 - Seconds and minutes: spelled out in prose ("75 seconds", "4 minutes"); "s" in tables and axis labels.
 - Degrees: "degrees/s" (S-i3d26, P54); "10k degrees" on slopes.
 - Ranges: en dash for compact "7–90 f/s" and "1–5 scale"; "from X to Y" with the unit on both ends in prose ("from 7 f/s to 500 f/s", S-fps500). Not a hyphen between numbers when typesetting.
@@ -698,7 +703,7 @@ Student form is the default. Where the corpus is inconsistent, this section pick
 
 - Digits for every measured value, statistic, level, sample size and any count with a unit: "44 players", "5 hits", "10 times", "21 participants".
 - Words for small design or structural counts, one to nine, when no unit follows: "two practice rounds", "three categories", "four user studies" (S-fps500, S-timing25). Digits at 10 and above.
-- Sentence-initial numbers are spelled out: "Thirty-two participants", "Twenty-one participants" (S-i3d26, P1); or reword as "A total of 21 participants" (S-i3d26, S-spike26). Advisor: word plus digits "Thirty-three (33) users" (A-fvar23, P36); the student uses this for N in abstract and first mention ("Thirty-five (35)", S-atd26).
+- Sentence-initial numbers are spelled out: "Thirty-two participants", "Twenty-one participants" (S-i3d26, P1); or reword as "A total of 21 participants" (S-i3d26, S-spike26). Headline N: both authors use the paired form, word plus digits, at first mention in the abstract or participants section ("Thirty-three (33) users", A-fvar23, P36; the student's 2024-2026 papers, "Thirty-five (35) participants completed the study.", S-atd26). Pick one form per paper and never write the same count both ways.
 - One form per noun in a paper (S-atd26 writes "all three studies" and "all 3 studies"): decide at the start.
 - Compound modifiers with digits: "44-person user study", "1-minute rounds"; hyphenate every time.
 - Large numbers: no separator up to four digits ("5000 observations"); a comma from five digits ("13,000 rounds", A-motion20). F's df keeps what the code gives.
@@ -742,16 +747,18 @@ Rules.
 
 ### 5.2 The student result paragraph
 
-Move order: (1) point to the figure and name what it plots; (2) describe the axes and glyphs when the figure is new; (3) the trend with numbers from the entries; (4) the test, with statistics; (5) the take-away; (6) a hedged reason when the trend is surprising. Length: 4 to 7 sentences (inferred). Not every paragraph has all moves; the order is fixed.
+Move order: (1) point to the figure and name what it plots; (2) describe the axes and glyphs when the figure is new; (3) the trend, read in words with the x-axis breakpoints named; (4) the test, only for a headline result (Section 4.4); (5) the take-away; (6) a hedged reason when the trend is surprising. Length: 3 to 6 sentences (inferred). Not every paragraph has all moves; the order is fixed.
+
+Default for a results paragraph (the 2025-2026 student habit): read the shape in words and name only the x-axis breakpoints (the condition levels) with spaced units. Do not print y-values (means, scores, percentages, CI bounds); the figure or table carries them. Use a band word or shape word for size: "rises sharply", "flattens", "a slight drop", "nearly linear", "about half". Print one y-value only when the claim itself is a threshold or a ratio, and round it with "about". The advisor prints a few rounded y-values with "about" and a take-away per 10 or 100 ms. Where the two differ, follow the student. Example: "Figure 4 shows player score versus frametime spike magnitude. The x-axis is spike magnitude and the y-axis is score. From the graph, score is mostly flat for spikes up to 75 ms, then drops steadily as spikes grow to 225 ms and 675 ms. This suggests that large spikes hurt timing-critical actions."
 
 Template (slots from results.json):
 - Move 1: Figure {n} shows {measure} against {manipulation} for {condition}, as means with 95% confidence intervals. (S-thesis P178 has "In Figure 18, player accuracy is shown as a mean with a 95% confidence interval.")
 - Move 2: The x-axis is {manipulation} in {unit}; the y-axis is {measure} on {scale or unit}. (first figure only)
-- Move 3: {Measure} {rises|falls} from {value_a} {unit} at {a} to {value_b} {unit} at {b}, {x}% {higher|lower}. {Where it flattens, with the level.}
-- Move 4: {Verdict}, {test}, {stat}({df}) = {stat value}, p = {p}, {effect label} (d = {d}); remains significant with a Bonferroni correction (p = {p_corr}).
+- Move 3: {Measure} {is mostly flat|rises sharply|falls steadily|flattens} from {a} {unit} to {b} {unit}. {Where it flattens, with the level.} (Older 2024 form with y-values: {Measure} {rises|falls} from {value_a} {unit} at {a} to {value_b} {unit} at {b}, {x}% {higher|lower}. Use it only for a threshold or a ratio, rounded with "about".)
+- Move 4 (headline test only): {Verdict}, {test}, {stat}({df}) = {stat value}, p = {p}. (2024 form, student user-study paper: add {effect label} (d = {d}) and "remains significant with a Bonferroni correction (p = {p_corr})" for the headline test only.)
 - Move 5: {What this means for players or designers, one sentence.}
 
-Worked example assembled from the corpus's numbers (S-i3d26, P54): "Overall accuracy decreases from 48% at 0 ms to 44% at 675 ms, statistically significant for paired t-test, t(20) = 3.02, p = .0068," followed by "with a medium effect size (dz= −0.66)" and "and remains significant with a Bonferroni correction (p= .0057)." In this module's formats the same sentence reads: accuracy decreases from 48% at 0 ms to 44% at 675 ms, statistically significant for a paired t-test, t(20) = 3.02, p = 0.007, with a medium effect size (dz = -0.66); the result remains significant with a Bonferroni correction (p = 0.006).
+Older worked example with every statistic, the 2026 user-study form for a headline test, assembled from the corpus's numbers (S-i3d26, P54): "Overall accuracy decreases from 48% at 0 ms to 44% at 675 ms, statistically significant for paired t-test, t(20) = 3.02, p = .0068," followed by "with a medium effect size (dz= −0.66)" and "and remains significant with a Bonferroni correction (p= .0057)." In this module's formats the same sentence reads: accuracy decreases from 48% at 0 ms to 44% at 675 ms, statistically significant for a paired t-test, t(20) = 3.02, p = 0.007, with a medium effect size (dz = -0.66); the result remains significant with a Bonferroni correction (p = 0.006).
 
 More corpus shapes.
 - Trend plus boundary: "30 vs. 45 f/s is close (p = 0.055), and nothing above it has a statistically significant difference." (S-fps500, P55)
@@ -779,7 +786,7 @@ Template: Table {n} gives {test} for the {m} adjacent pairs of frame rates for e
 Corpus sentences: "With 11 comparisons per metric, a Bonferroni correction (α≈0.0045) only drops the 45 vs. 60 f/s QoE result, while the rest still stand." (S-fps500, P55). Boundary: "nothing above it has a statistically significant difference." (S-fps500, P55)
 - Omnibus first, when there is one: F, p, then the contrasts (S-peek24: one-way ANOVA, then t-tests with Bonferroni).
 - Report the number of significant pairs by metric from entries ("significant for 9 of 11 pairs", count computed).
-- Put effect sizes in the table; in prose for the boundary pair and the largest.
+- Put effect sizes in the table, not in the prose (Section 4.4); at most one of them, for the headline pair, may appear in the sentence.
 
 ### 5.5 Demographics paragraph
 
@@ -817,6 +824,26 @@ Order: summary table of prior studies' design and key numbers -> a recap of each
 - State whether the new data fall inside the earlier confidence intervals ("not significantly different" for prior work, S-nossdav25; Section 6.1).
 - Wording for others' results uses the same significance forms: "not significantly different", "significantly deteriorated" (S-fps500, prior work). Tests of a prior study's numbers need its data; without them use "reported".
 - Citations to the earlier papers follow Module 08. The numbers of prior studies go in facts.md with their source.
+
+### 5.9 How many numbers go in the prose
+
+The results text carries the reading of each figure and the key values; the tables and figures carry the rest. Measured on the authors' papers (numbers per 100 words, median and 5th-95th percentile):
+
+| Section | Student | Advisor |
+|---|---|---|
+| Results | 6.3 [4.1-8.6] | 4.3 [2.3-7.8] |
+| Methodology | 5.3 [2.0-7.0] | 3.9 [0.9-6.1] |
+| Introduction | 2.3 [0.3-4.6] | 1.8 [0.5-4.0] |
+| Related work | 2.5 [1.5-3.1] | 1.9 [0.4-4.5] |
+| Discussion | 3.4 [1.0-6.4] | 1.2 [0.2-4.5] |
+| Conclusion | 2.6 [0.8-5.6] | 1.5 [0.2-4.4] |
+| Whole paper | 3.9 [2.7-4.6] | 3.1 [1.3-4.4] |
+
+1. A results paragraph gives the trend in words with the x-axis breakpoints named, then at most one value that carries the claim (a threshold or a ratio, rounded with "about"), and the test only for a headline result. The medians in the table above come from all student papers; the 2025-2026 results sections sit below the student median because they keep y-values in figures and tables. A results section at 14 numbers per 100 words is a table written as sentences.
+2. Put the full set (every mean with its interval, every pairwise test, every n) in a table and point to it: "Table 3 gives the test results." The text then names only what is significant and how large it is.
+3. Do not repeat a number that the same paragraph already gave in another form (the mean, then the difference, then the percent change): choose the one the claim needs.
+4. The discussion, limitations and conclusion restate findings in words with one or two anchoring values each ("about 100 ms", "about 20% lower"), not the statistics.
+5. Rule VOICE-REG-001 flags a paper above 5.0 numbers per 100 words; ClayValuator's register table shows the value per section.
 
 ## 6. Significance wording and hedging
 
@@ -918,10 +945,10 @@ Pipeline
 4. One value per participant per condition; n and its unit given wherever a statistic appears (2.4).
 5. Descriptives: mean, SD, 95% t-based CI; no 90% CI, no standard-error bars (2.5).
 6. Demographics paragraph with N, age M, SD and range, gender, skill, reaction time (2.5, 5.5).
-7. Tests chosen by design; Welch for unpaired; family size stated; Bonferroni alpha or corrected p stated (2.6).
+7. Tests chosen by design; Welch for unpaired; family size stated; when a correction is used, its alpha or corrected p stated, in the table note (2.6, 4.4).
 8. Omnibus test before contrasts when there are 3 or more levels (2.6).
-9. Effect size stored for every tested contrast, reported for significant ones, same sign in text and table (2.7).
-10. Practical size: both endpoints or relative percent (student); slope per 10 ms or 100 ms (advisor) (2.7).
+9. Effect size stored for every tested contrast, printed in a table for significant ones and in the prose only for the headline test of a student user-study paper, same sign in text and table (2.7, 4.4).
+10. Practical size: band or shape word with the x breakpoints named (student); a rounded y-value only for a threshold or ratio; slope per 10 ms or 100 ms (advisor) (2.7, 5.2).
 11. Fits through condition means with n points, R² to two decimals, and a pooled fit when pooling (2.8).
 12. Thresholds computed by a stated rule: knee, acceptability at QoE 3.5, JND with CI (2.9).
 13. Secondary analyses in order: secondary measures, behavior, groups, per-game, prior work (2.10).
@@ -938,7 +965,7 @@ Formats
 20. 95% confidence intervals stated once per figure or for all figures; no CI numbers in running text (4.6).
 21. p exact to three decimals with a leading zero, or p < 0.001; alpha stated (4.2).
 22. t(df) = x.xx, F(df1, df2) = x.xx with all df; Welch df one decimal (4.3).
-23. Effect size sentence: label plus d or dz to two decimals (4.4).
+23. Effect size sentence, only if the paper has a headline test to attach it to: label plus d or dz to two decimals (4.4).
 24. R² two decimals, R² defined once, adjusted R² for multiple predictors (4.5).
 25. No space before %; "percentage points" for differences of percents; fold changes only 2 or more (4.7).
 26. f/s never fps; ms with a space; frame time beside f/s when it matters; "vs." in pairs (4.8).

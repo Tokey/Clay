@@ -12,6 +12,8 @@ from functools import lru_cache
 
 import numpy as np
 
+from .features import norm_typo
+
 MODELS = {"sd": "StyleDistance/styledistance", "we": "AnnaWegmann/Style-Embedding"}
 
 
@@ -27,7 +29,7 @@ def get_model(key: str):
 def windows(sents: list[dict], max_words: int = 110) -> list[str]:
     out, cur, n = [], [], 0
     for s in sents:
-        t = s["text"].replace(" CITE", " [1]").replace("CITE", "[1]")
+        t = norm_typo(s["text"]).replace(" CITE", " [1]").replace("CITE", "[1]")
         if cur and n + s["n"] > max_words:
             out.append(" ".join(cur))
             cur, n = [], 0

@@ -7,7 +7,7 @@ export const meta = {
 // limit before any file was finished. Now each writer reads one bundle of at most 90 KB built by scripts/make_module_inputs.py,
 // runs on Sonnet at medium effort, and a 1-agent pilot comes before the rest (two at a time).
 // Run: Workflow({scriptPath: 'workflows/skill-modules-wave1.js', args: {modules: ['05-structure']}})
-const P = 'H:\\Project Clay'
+const P = 'H:\\Project Clay\\Clay'
 const SK = `${P}\\skill\\lexiclay`
 const IN = `${P}\\analysis\\module_inputs`
 const COMMON = `You are writing ONE module of "LexiClay", a skill that lets an LLM agent write complete research papers exactly the way two

@@ -39,7 +39,8 @@ EMB_KEYS = ["sd", "we"]
 COMPONENTS = BASE_COMPONENTS  # kept for backward compatibility; use components_for(chunks)
 
 # interpretable features used by typicality/classifier (rates and shares; no absolute sizes)
-EXCLUDE_FEATS = {"n_words", "n_sents"}
+# raw_curly_quotes depends on the file format (PDF versus LaTeX or Markdown source), not on the writer
+EXCLUDE_FEATS = {"n_words", "n_sents", "raw_curly_quotes"}
 
 
 def components_for(chunks) -> list[str]:
@@ -246,24 +247,58 @@ class ProfileModel:
 
 
 class Stacker:
-    def __init__(self, comps=BASE_COMPONENTS):
+    """Stacked logistic regression over the component scores, with non-negative weights.
+
+    A plain logistic regression gave negative weights to good similarity components (collinear inputs and
+    few positive work families), so a higher similarity could lower the score, and adding weak components
+    (the style embeddings, for the student profile) made the stacked score worse than its best input.
+    Non-negative weights (Breiman 1996, stacked regressions) with an L2 penalty keep every component
+    monotone: it either raises the score or is ignored. nonneg=False gives the old unconstrained fit."""
+
+    def __init__(self, comps=BASE_COMPONENTS, l2=0.01, nonneg=True):
         self.comps = list(comps)
+        self.l2 = l2
+        self.nonneg = nonneg
 
     def _X(self, scores):
         return np.column_stack([scores[c] for c in self.comps])
 
     def fit(self, scores, y):
         X = self._X(scores)
+        y = np.asarray(y, dtype=float)
         self.scaler = StandardScaler().fit(X)
-        self.lr = LogisticRegression(C=1.0, class_weight="balanced", max_iter=2000)
-        self.lr.fit(self.scaler.transform(X), y)
+        Z = self.scaler.transform(X)
+        if not self.nonneg:
+            self.lr = LogisticRegression(C=1.0, class_weight="balanced", max_iter=2000)
+            self.lr.fit(Z, y)
+            self.coef_, self.intercept_ = self.lr.coef_.ravel(), float(self.lr.intercept_[0])
+            return self
+        from scipy.optimize import minimize
+        # class-balanced log loss
+        sw = np.where(y == 1, len(y) / (2 * max(y.sum(), 1)), len(y) / (2 * max((1 - y).sum(), 1)))
+        tot = sw.sum()
+
+        def loss(p):
+            w, b = p[:-1], p[-1]
+            m = Z @ w + b
+            g = sw * (1.0 / (1.0 + np.exp(-m)) - y)
+            return (float((sw * (np.logaddexp(0, m) - y * m)).sum() / tot + self.l2 * (w @ w)),
+                    np.append(Z.T @ g / tot + 2 * self.l2 * w, g.sum() / tot))
+
+        r = minimize(loss, np.zeros(Z.shape[1] + 1), jac=True, method="L-BFGS-B",
+                     bounds=[(0, None)] * Z.shape[1] + [(None, None)])
+        self.coef_, self.intercept_ = r.x[:-1], float(r.x[-1])
         return self
 
     def predict(self, scores):
-        return self.lr.predict_proba(self.scaler.transform(self._X(scores)))[:, 1]
+        Z = self.scaler.transform(self._X(scores))
+        if getattr(self, "coef_", None) is None:  # models saved before the non-negative stacker
+            return self.lr.predict_proba(Z)[:, 1]
+        return 1.0 / (1.0 + np.exp(-(Z @ self.coef_ + self.intercept_)))
 
     def weights(self):
-        return dict(zip(self.comps, self.lr.coef_.ravel().round(3).tolist()))
+        w = self.coef_ if getattr(self, "coef_", None) is not None else self.lr.coef_.ravel()
+        return dict(zip(self.comps, np.asarray(w).round(3).tolist()))
 
 
 def work_folds(chunks, k=5, seed=7, key="work_id"):

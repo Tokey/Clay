@@ -1,6 +1,6 @@
 """Parse generated texts (Markdown or LaTeX) into the corpus format, with the copy guard applied.
 
-    python -I scripts/ingest_generated.py "H:/Project Clay" validation/generated/dev [validation/generated/sealed ...]
+    python -I scripts/ingest_generated.py "H:/Project Clay/Clay" validation/generated/dev [validation/generated/sealed ...]
 
 For every <dir>/<group>/<name>.md (or .tex) writes <dir>/<group>/<name>.pkl: the parsed document after
 removing sentences copied from the corpus (copyguard.guard), with "work_id" set to the work the text was

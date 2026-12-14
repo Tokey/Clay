@@ -1,6 +1,6 @@
 """Briefs for generating LLM negative texts (topic- and content-matched to genuine works).
 
-    python -I scripts/make_briefs.py "H:/Project Clay"
+    python -I scripts/make_briefs.py "H:/Project Clay/Clay"
 
 For each selected genuine work writes validation/briefs/<key>.md with the title, venue/year, abstract,
 section headings and figure/table captions (study notes, not text to copy), and

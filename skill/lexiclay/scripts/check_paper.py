@@ -45,14 +45,20 @@ def gather_tex(main: Path) -> list[tuple[Path, str]]:
         t = strip_comments(read(p))
         out.append((p, t))
         for m in re.finditer(r"\\(?:input|include)\{([^}]+)\}", t):
-            q = (p.parent / m.group(1))
-            visit(q if q.suffix == ".tex" else q.with_suffix(".tex"))
+            # LaTeX resolves \input against the main file's folder; fall back to the including file's folder
+            for base in (main.parent, p.parent):
+                q = base / m.group(1)
+                q = q if q.suffix == ".tex" else q.with_suffix(".tex")
+                if q.exists():
+                    visit(q)
+                    break
     visit(main)
     return out
 
 
 def body_text(tex: str) -> str:
     """Remove commands whose arguments are not prose (labels, refs, cites, includes, environments' names, URLs)."""
+    tex = re.sub(r"\\begin\{CCSXML\}.*?\\end\{CCSXML\}", " ", tex, flags=re.S)   # ACM concept ids are not numbers
     t = re.sub(r"\\(?:label|ref|autoref|cref|Cref|eqref|cite[tp]?|citep|citet|citeauthor|includegraphics|input|include|"
                r"bibliography|bibliographystyle|url|href|begin|end|usepackage|documentclass|setcopyright|acmConference|"
                r"acmYear|acmDOI|acmISBN|acmPrice|acmBooktitle|acmVolume|acmNumber|acmArticle|acmMonth|ccsdesc|"

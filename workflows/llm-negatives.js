@@ -3,7 +3,7 @@ export const meta = {
   description: 'Generate topic- and content-matched LLM negative texts (generic and imitation conditions) for evaluator training and sealed testing',
   phases: [ { title: 'Generate', detail: 'each agent writes 2-3 short papers from study notes into validation/generated/' } ],
 }
-const P = 'H:\\Project Clay'
+const P = 'H:\\Project Clay\\Clay'
 const plan = args.plan
 const VENUES = ['an ACM conference (e.g., CHI PLAY or MMSys)', 'an IEEE conference (e.g., QoMEX)', 'an ACM/IEEE venue on games and networking']
 

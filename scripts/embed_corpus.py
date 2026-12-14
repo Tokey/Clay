@@ -1,6 +1,6 @@
 """Cache style embeddings for every corpus chunk (and for generated-text folders).
 
-    python -I scripts/embed_corpus.py "H:/Project Clay" [--extra validation/generated] [--force]
+    python -I scripts/embed_corpus.py "H:/Project Clay/Clay" [--extra validation/generated] [--force]
 
 Writes corpus/emb/<key>/<doc_id>.npy (one row per make_chunks() chunk, same order as data.load_chunks),
 and <extra>/_emb/<key>/<doc_id>.npy for generated folders laid out as <extra>/<group>/<doc_id>.pkl.

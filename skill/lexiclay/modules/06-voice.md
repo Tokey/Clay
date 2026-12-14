@@ -9,7 +9,7 @@ Basis: 15 student documents, 99 advisor and lab documents (2012 on), 285 other-r
 ## Contents
 
 1. How to read the numbers, and the source key
-2. The measured profile (targets and bands)
+2. The measured profile (targets and bands; 2.7 register by section)
 3. How sentences open
 4. Transitions and connectives
 5. Punctuation
@@ -164,6 +164,146 @@ Rules:
 3. Numeric brackets are sorted and comma-joined: "[3, 4, 8, 14, 16]" (spikes26). The ACM-style author-year bracket repeats the name: "Klein et al. [Klein et al. 2023]" (i3d26). Use the style of the target venue (module 09).
 4. "et al." appears 2.2 times per 1k in the student's text because each prior study opens with an author name. Open with the surname: see 3.3.
 5. Give each claim one citation: i3d26 uses one author-year citation per claim in its context paragraph.
+
+### 2.7 Register by section
+
+Median and 5th-95th percentile of each author's own papers, per section (the bands ClayValuator's advice uses;
+`evaluator/models/advice_calib.json`). S = student, A = advisor and lab. "n/a": too few sections of that type to give a band.
+A value outside BOTH bands is a register error, whatever the score says.
+
+**Word length**
+
+| Section | Student | Advisor |
+|---|---|---|
+| Whole paper | 5.15 [4.88-5.34] | 5.08 [4.83-5.50] |
+| Abstract | n/a | 5.06 [4.93-5.48] |
+| Introduction | 5.40 [4.95-5.71] | 5.27 [4.98-5.76] |
+| Related work | 5.30 [5.04-5.53] | 5.13 [4.84-5.56] |
+| Methodology | 4.94 [4.68-5.19] | 4.92 [4.68-5.35] |
+| Results | 5.00 [4.82-5.19] | 4.89 [4.69-5.33] |
+| Discussion | 4.99 [4.66-5.60] | 5.10 [4.76-5.47] |
+| Limitations | n/a | 5.23 [4.91-5.34] |
+| Conclusion | 5.39 [5.07-5.71] | 5.25 [4.94-5.75] |
+
+**Flesch**
+
+| Section | Student | Advisor |
+|---|---|---|
+| Whole paper | 41 [37-53] | 39 [28-48] |
+| Abstract | n/a | 39 [27-44] |
+| Introduction | 28 [19-37] | 29 [15-42] |
+| Related work | 32 [29-40] | 36 [23-47] |
+| Methodology | 48 [42-60] | 44 [32-55] |
+| Results | 45 [41-48] | 44 [33-54] |
+| Discussion | 39 [27-50] | 34 [26-44] |
+| Limitations | n/a | 35 [32-43] |
+| Conclusion | 30 [25-45] | 31 [18-43] |
+
+**Nominalizations per 1k**
+
+| Section | Student | Advisor |
+|---|---|---|
+| Whole paper | 47 [40-57] | 49 [28-80] |
+| Abstract | n/a | 43 [32-69] |
+| Introduction | 50 [24-80] | 56 [29-94] |
+| Related work | 66 [54-82] | 48 [25-83] |
+| Methodology | 39 [30-52] | 39 [23-79] |
+| Results | 46 [28-60] | 44 [25-66] |
+| Discussion | 47 [41-70] | 47 [16-69] |
+| Limitations | n/a | 53 [36-66] |
+| Conclusion | 55 [37-76] | 53 [30-98] |
+
+**Numbers per 100 words**
+
+| Section | Student | Advisor |
+|---|---|---|
+| Whole paper | 3.9 [2.7-4.6] | 3.1 [1.3-4.4] |
+| Abstract | n/a | 2.5 [0.8-5.1] |
+| Introduction | 2.3 [0.3-4.6] | 1.8 [0.5-4.0] |
+| Related work | 2.5 [1.5-3.1] | 1.9 [0.4-4.5] |
+| Methodology | 5.3 [2.0-7.0] | 3.9 [0.9-6.1] |
+| Results | 6.3 [4.1-8.6] | 4.3 [2.3-7.8] |
+| Discussion | 3.4 [1.0-6.4] | 1.2 [0.2-4.5] |
+| Limitations | n/a | 1.1 [0.1-2.3] |
+| Conclusion | 2.6 [0.8-5.6] | 1.5 [0.2-4.4] |
+
+**Past-tense share**
+
+| Section | Student | Advisor |
+|---|---|---|
+| Whole paper | 0.17 [0.06-0.23] | 0.07 [0.02-0.20] |
+| Abstract | n/a | 0.03 [0.00-0.24] |
+| Introduction | 0.09 [0.03-0.27] | 0.03 [0.00-0.12] |
+| Related work | 0.33 [0.02-0.45] | 0.04 [0.00-0.30] |
+| Methodology | 0.21 [0.02-0.29] | 0.11 [0.01-0.33] |
+| Results | 0.20 [0.07-0.26] | 0.07 [0.01-0.25] |
+| Discussion | 0.06 [0.00-0.36] | 0.03 [0.00-0.20] |
+| Limitations | n/a | 0.08 [0.04-0.14] |
+| Conclusion | 0.07 [0.00-0.18] | 0.04 [0.00-0.14] |
+
+**Passive share**
+
+| Section | Student | Advisor |
+|---|---|---|
+| Whole paper | 0.23 [0.17-0.35] | 0.25 [0.14-0.39] |
+| Abstract | n/a | 0.26 [0.11-0.37] |
+| Introduction | 0.20 [0.13-0.36] | 0.24 [0.12-0.38] |
+| Related work | 0.13 [0.06-0.23] | 0.18 [0.05-0.43] |
+| Methodology | 0.37 [0.23-0.50] | 0.30 [0.12-0.52] |
+| Results | 0.11 [0.05-0.19] | 0.18 [0.08-0.37] |
+| Discussion | 0.17 [0.14-0.20] | 0.26 [0.16-0.55] |
+| Limitations | n/a | 0.18 [0.07-0.29] |
+| Conclusion | 0.24 [0.03-0.31] | 0.17 [0.00-0.43] |
+
+**Sentence length**
+
+| Section | Student | Advisor |
+|---|---|---|
+| Whole paper | 19 [16-24] | 22 [17-26] |
+| Abstract | n/a | 24 [20-35] |
+| Introduction | 26 [23-34] | 26 [20-33] |
+| Related work | 24 [20-26] | 23 [19-28] |
+| Methodology | 18 [15-22] | 22 [17-27] |
+| Results | 21 [16-27] | 22 [18-27] |
+| Discussion | 28 [20-37] | 27 [22-31] |
+| Limitations | n/a | 23 [23-26] |
+| Conclusion | 26 [15-34] | 25 [20-32] |
+
+**we per 1k**
+
+| Section | Student | Advisor |
+|---|---|---|
+| Whole paper | 3.3 [1.3-4.0] | 2.8 [0.0-13.8] |
+| Abstract | n/a | 0.5 [0.0-4.1] |
+| Introduction | 3.0 [0.0-6.7] | 1.7 [0.0-9.4] |
+| Related work | 0.0 [0.0-4.7] | 0.0 [0.0-8.2] |
+| Methodology | 1.6 [0.0-3.0] | 3.4 [0.0-20.9] |
+| Results | 2.6 [0.0-7.0] | 3.3 [0.0-12.5] |
+| Discussion | 1.8 [0.0-5.3] | 0.0 [0.0-7.6] |
+| Limitations | n/a | 0.0 [0.0-8.3] |
+| Conclusion | 2.7 [0.0-5.9] | 1.6 [0.0-15.0] |
+
+**Citations per 1k**
+
+| Section | Student | Advisor |
+|---|---|---|
+| Whole paper | 4.7 [1.4-8.0] | 4.4 [0.0-11.0] |
+| Abstract | n/a | 0.5 [0.0-9.2] |
+| Introduction | 5.9 [3.6-17.6] | 8.4 [0.0-25.6] |
+| Related work | 19.1 [13.5-26.5] | 13.9 [0.0-32.9] |
+| Methodology | 0.0 [0.0-1.7] | 1.7 [0.0-7.5] |
+| Results | 0.0 [0.0-2.6] | 1.4 [0.0-8.2] |
+| Discussion | 0.0 [0.0-3.3] | 2.9 [0.0-12.3] |
+| Limitations | n/a | 6.5 [0.6-12.9] |
+| Conclusion | 0.0 [0.0-14.4] | 0.0 [0.0-7.0] |
+
+How to read it:
+
+1. The register is academic and steady across the paper. Introductions and conclusions are the densest (Flesch about 28-31, sentences of about 26 words); methodology and results are the easiest (Flesch about 44-48). No section of either author has a median Flesch above 48.
+2. A draft written to "plain words" advice overshoots. One draft written with this skill measured 4.50 letters per word, Flesch 61, 19 nominalizations per 1k words and 7.9 numbers per 100 words: outside every paper of both authors, and beyond the LLM imitation drafts (4.9 letters, Flesch 52-53, 33-37 nominalizations, 5.1-5.2 numbers). The stricter evaluator model penalized it; the advice said nothing, because it had no message for prose that is too simple.
+3. Numbers: about 4-6 per 100 words in Results, 4-5 in Methodology, and 1-3 everywhere else (the student's discussions run a little higher). A results paragraph states the trend in words with the x-axis breakpoints, one anchoring value only for a threshold or a ratio, and the test for the headline result; the full set of means, intervals and tests belongs in a table.
+4. Tense is where the two authors differ most. The advisor's sections are almost all present tense (past-tense share 0.03-0.11); the student uses the past for related work (0.33), methodology (0.21) and results (0.20). When the advisor score lags, move the results and related-work verbs toward the present where the sentence states what a figure shows or what a study finds; keep the past for what participants did.
+5. Use the bands when ClayValuator reports a `stat-advisor` or `stat-student` item (module 11, Section 5.6): the "aim for" range is the overlap of the two columns.
 
 ## 3. How sentences open
 
@@ -325,7 +465,7 @@ Rules:
 1. About 7 in 10 small numbers (1-9) are digits for both authors, so Other-style `write numbers under ten as words` is wrong here. Use digits with a unit or a measured quantity ("5 hits to destroy", `3 practice rounds`, "10 times", "4 and 8 counters", "11 comparisons", "11 games"), and words in running counts of people or things when they are not measured: "three areas", "two questions", "two practice rounds" (spikes26 P6), "eight distinct navigation-based tasks".
 2. A sentence never begins with a digit. Open with a spelled-out count: "Thirty-one participants completed ..." (spikes26 P1), "Twenty-one participants completed ..." (i3d26 P1). Otherwise move the number inside: "A total of 31 players participated in the study." (spikes26 P37); "A total of 31 participants played 32 rounds of the modified game" (spikes26 P63).
 3. The abstract spells out the participant count and carries no other numbers (spikes26, i3d26, qomex25 abstracts: no citations, no statistics).
-4. Advisor emphasis form for headline counts: "Thirty-three (33) users were recruited and participated in total." (chi23 P36); "four (4)". Student default: spelled out at the start of a sentence in the abstract, digits in the body. The paired form "Thirty-three (33)" is the advisor's, use only if writing as the advisor.
+4. Headline N: the advisor writes "Thirty-three (33) users were recruited and participated in total." (chi23 P36); "four (4)". The student also uses the paired form at first mention in the abstract or participants section ("Thirty-five (35) participants completed the study."), as in the 2024-2026 papers. Otherwise spell out a count at the start of a sentence or write "A total of 31 players ...". Pick one form per paper and never write the same count both ways.
 5. Decimal digits: statistics use 2 decimals for F and means (F(3, 976) = 6.73), 3 decimals for p when small ("p = .0068" in i3d26; "p = 0.055" in fps500), R2 with 2 decimals (R2 0.99) and level counts in plain digits. Percent rounded in readings: "about 20%", "48% at 0 ms to 44% at 675 ms".
 6. Read approximate values with "about": "about 21 years", "about 50 ms", "about 30 minutes", "about 20 short game rounds". Student: "about" 1.34 per 1k; advisor 1.79.
 7. Leading zero: write p < 0.001, p = 0.03 (NUM-STAT-001, doc share 7.7% student, 10.5% advisor, 42.9% LLM drafts). Exception in the bundle: i3d26 wrote "p = .0068" in its inline paired t-test; ClayValuator's rule prefers the leading zero, so write 0.0068 unless the venue style (APA-like) says otherwise (inferred).
@@ -339,7 +479,7 @@ Rules:
 | Frame rate | 60 f/s, 500 f/s, 7 f/s | 60 fps, 60 FPS, 60 frames/sec | NUM-UNIT-001 (error); fps_slash and "f/s" in all student papers |
 | Refresh rate | 120 Hz, 500 Hz | 120 hertz in specs | fps500 P44 "overclocked to 500 Hz" |
 | Frame time and spike length | 16.6 ms, 225 ms, 675 ms | 16.6msec, 225 ms. | NUM-UNIT-002; student ms_abbrev 3.19 per 1k |
-| Time in prose, advisor | milliseconds spelled out | | advisor: "17.7 milliseconds with a standard deviation of 2.3 milliseconds" (chi23 P20) |
+| Time in prose, both voices | 75 ms, 225 ms, 675 ms (number, space, ms; unit repeated on each item) | "milliseconds" spelled out, except when copying the lab's 2022-2023 user-study style | student 2025-2026 and lab 2024 onward use spaced ms; the 2022-2023 advisor form is "17.7 milliseconds with a standard deviation of 2.3 milliseconds" (chi23 P20) |
 | Percent | 25%, 95% confidence interval | 25 percent | NUM-UNIT-003; percent_sign_share 1.0 |
 | Genre abbreviation | FPS = first-person shooter | FPS for frame rate | student raw_FPS_upper 6.69 per 1k, all genre uses |
 | Resolution | 1920x1080 pixels | | fps500 P44 |
@@ -356,7 +496,7 @@ Rules:
 5. Pair names: `7 vs. 15 f/s`, `30 vs. 45 f/s`, `45 vs. 60 f/s` with "vs." and a period (fps500 P55). "versus" is spelled out in captions and prose: student 0.535 per 1k, advisor 0.286; "vs" (no period) is 0 at the median. Caption pattern: `{DV} versus {IV} for each {IV2}.` (i3d26).
 6. Condition labels with a unit in the axis: "Spike Magnitude (ms)"; tables carry units in parentheses in the header (qomex25). Prose lists the levels: "0 ms, 225 ms, 675 ms" (i3d26 P46), each with its unit.
 7. Use "x" form for multiples: "5x longer", "a 3-fold increase" (ism16).
-8. Latency and delay: "milliseconds" spelled out in the 2016 advisor paper ("At the extreme delay (500 milliseconds)") and in the 2023 lab paper (milliseconds in prose, ms in specs); in the student's papers always "ms".
+8. Latency and delay: write a number, a space and "ms" in prose, lists, captions and tables, in the student voice and in the advisor voice for lab papers from 2024 on: "from 0 ms to 200 ms", "75 ms, 225 ms, and 675 ms". Repeat the unit on every item. Spell "milliseconds" only when you deliberately copy the lab's 2022-2023 user-study style (older: the 2016 paper, "At the extreme delay (500 milliseconds)", and the 2023 paper, milliseconds in prose and ms in specs); then keep "ms" in tables and figures. Spell out seconds and minutes for durations. Where student and advisor differ, the student default "ms" wins. Example: "Playout adds about 220 ms of delay."
 9. Acronyms: define at first use, in parentheses after the full term: "quality of experience (QoE)", "institutional review board (IRB)", "Mean Opinion Score (MOS)" (chi23 P30). Student rate 1.6 per 1k. Define once in the abstract and again once in the introduction (spikes26 convention: "defined at first use in both the abstract and the intro").
 10. Participants: M and SD in parentheses: student "(M = 21.6, SD = 5.5)", with spaces (fps500 P48); advisor "M=3.9, SD=1.1" without spaces (chi23). Tables show "x.xx (y.yy)" or "mean (SD)". Use "(µ = 20.4, σ = 2.7)" only in the qomex25 style.
 11. Statistics inline follow module 03: "t(20) = 3.02, p = .0068", "F(3, 976) = 6.73, p < 0.001", "(p = 0.055)", with italic F and p.
@@ -379,7 +519,7 @@ Student signature words and bigrams: player, players, round, each round, the rou
 Advisor signature words: game, games, round, times, about, person, rate, start, performance, player, range, "a range of", size, "than", "but", figure, provide, sent, run, "the game", "first person", "future work", "loss".
 
 What these mean for drafting:
-1. Name the thing by the game's own nouns. Subjects are players, rounds, the game, the study, spikes, frame rate, performance, experience. The student's "player" rate is 16.4 per 1k, advisor 3.8, Other 0.19. Write player for the person in the game, user for the person in a study design or system view, participant for the study sample.
+1. Name the thing by the game's own nouns. Subjects are players, rounds, the game, the study, spikes, frame rate, performance, experience. The student's "player" rate is 16.4 per 1k, advisor 3.8, Other 0.19. Write player for the person in the game, user for the person in a study design or system view, participant for the study sample. In network, protocol and tool papers (no human subjects), never write "players" or "participants": name the actor the system has ("senders", "receivers", "clients", "servers", "endpoints", "hosts", "flows", or the mechanism itself as the subject), and use "users" only for end users of an application. Example: "The sender exits slow start when the delivery rate stops growing" (not "The player exits ..."). In a lab user-study paper, "users" is the lab's noun and "players" is the student's noun; follow the student's.
 2. Participant terms (per 1k, Student / Advisor / Other): players 16.4 / 3.83 / 0.185; users 4.71 / 2.55 / 1.31; participants 3.19 / 0.189 / 0. Student default: players for gameplay and results, participants for recruitment and the sample size, users in cross-study comparisons and when matching a prior paper ("all users averaged across all rounds", fps500 P50). Advisor default: users ("Thirty-three (33) users", chi23 P36), with participants only for the headline N and recruitment (ism16 rule: "participants" kept for the headline N and recruitment). The student states the interchange openly (`players, participants and users used interchangeably`, spikes26 analysis).
 3. Say "round" for a unit of play, "session" for a visit by one participant ("Each session lasted about 30 minutes", i3d26 P36), "condition" for a level of the manipulated factor, "task" for navigation or aiming objectives, trial does not appear in the bundle excerpts.
 4. Say "quality of experience (QoE)" and "player experience"; call the rating by what it measures ("visual smoothness", "visual quality"). Both are signature terms.
@@ -517,7 +657,7 @@ Patterns (student):
 - Task contrast: "From Figure 5, tasks requiring more precise timing (e.g., Small Gap, Medium Platform) are affected by frametime spikes more so than tasks that do not." (spikes26 P44)
 
 Rules:
-1. Give an endpoint number for every trend sentence: at least one value with a unit in each reading sentence.
+1. Read the shape in words and name only the x-axis breakpoints (the condition levels) with spaced units; do not print y-values (means, scores, percentages, CI bounds), because the figure or table carries them. Use a band word or shape word for size: "rises sharply", "flattens", "a slight drop", "nearly linear", "about half". Print one y-value only when the claim itself is a threshold or a ratio, and round it with "about". Student: this is the 2025-2026 habit. Advisor: prints a few rounded y-values with "about" and a take-away per 10 or 100 ms. Where the two differ, follow the student. The examples above that carry a y-value (the 2024 student form) are for a threshold or a ratio only.
 2. Round for readings ("about 20%", "about 50 ms"), exact in tables.
 3. Compare with "than" (advisor signature): "Overall, accuracy is less sensitive to configurations than score." (i3d26 P54).
 4. Name the variable that dominates: "Performance was instead dominated by frametime spike magnitudes." (i3d26 P57); "visual smoothness is dominated by frametime spikes" (i3d26 P49).
@@ -548,8 +688,8 @@ Rules:
 
 ### 8.5 Future work, implications and closers
 
-- `Future work could {verb} ...`, `Other future work could {verb} ...`, `Another approach is to ...` (spikes26 P65). One paragraph, three sentences.
-- Advisor: "Our future work is to investigate frame rate variation caused by other system configurations" (chi23 P71) then "Other future work could apply the same methodology ...".
+- Close with impersonal modal future work in both voices: "Future work could {verb} {object}." One sentence per idea, each tied to the limitation it follows, then optionally "Other future work could {verb} ..." or "Another approach is to ..." (spikes26 P65). One paragraph, three sentences. Example: "Future work could study how the same spikes affect other genres, such as racing games, where input timing is less abrupt."
+- Do not write "Our future work is to ..." or "Future work is to ..."; those are the lab's 2022-2023 forms (chi23 P71, "Our future work is to investigate frame rate variation caused by other system configurations", then "Other future work could apply the same methodology ...") and the newest papers list them as a mistake. If the venue wants a plan, write "Our ongoing work involves ..." instead.
 - Implications: "These results can inform game developers and game system developers (e.g., cloud gaming platforms) of performance targets..." (spikes26 P64); "Such studies can further inform design choices for both game developers and competitive players." (i3d26 P69).
 - Conclusion: result sentence in present tense: "The results show a separation between ..."; "Our study results show that increasing frame rates does help player performance up to a point" (fps500 P91).
 
@@ -610,21 +750,21 @@ When the two differ, write as the student. Column "Advisor" is for papers the ad
 | "FPS" per 1k | 6.7 (genre) | 0 | 6.2 |
 | Frame rate unit | f/s | f/s (rates), Hz (targets and refresh) | 6.2 |
 | Decimals per 1k | 5.9 | 3.7 | 6.1 |
-| Headline N | "Thirty-one participants" (sentence start) | "Thirty-three (33) users" | 6.1 |
+| Headline N | "Thirty-five (35) participants" at first mention, or "Thirty-one participants" (sentence start) | "Thirty-three (33) users" | 6.1 |
 | Person noun | players (16.4 per 1k) | users (players 3.8 per 1k) | 7.1 |
 | Descriptives | (M = 21.6, SD = 5.5) | M=3.9, SD=1.1 (no spaces) | 6.2 |
-| Effect sizes | dz with Bonferroni check in i3d26 | none ("no effect sizes", chi23) | 8 |
+| Effect sizes | only for one headline test of a user-study paper (dz with Bonferroni check in i3d26) | none ("no effect sizes", chi23) | 8 |
 | Caption style | fragment with final period (i3d26), or title-like noun phrase (fps500) | 2-9-word sentence-case noun phrase with no final period | module 04 |
 | "e.g." per 1k | 1.45 | 1.47 | 5.1 |
 | "versus" per 1k | 0.54 | 0.29 | 6.2 |
 | Prose hyphen range | en dash "0–75 ms" | hyphen "18-26 years old" | 6.2 |
 | Definition before use | inside the figure paragraph | a separate definition sentence before the figure paragraph | 3.3 |
-| Time units in prose | ms | milliseconds spelled out | 6.2 |
-| Conclusion future work | "Future work could ..." (3 sentences) | "Our future work is to ... Other future work could ..." | 8.5 |
+| Time units in prose | ms | ms (lab 2024 onward); "milliseconds" spelled out is the lab's 2022-2023 form | 6.2 |
+| Conclusion future work | "Future work could ..." (3 sentences) | "Future work could ..." (the lab's 2022-2023 form "Our future work is to ... Other future work could ..." is retired) | 8.5 |
 | Roadmap | one sentence, semicolon-joined, `Section N concludes the paper` or "summarizes our conclusions and suggests possible future work" | same, "Section 7 summarizes our conclusions and possible future work." | qomex25, chi23 |
 | Method sentence about authors' design | "we designed and executed a user study" | "We assess the effects of ... via a user study" | i3d26, chi23 P15 |
 
-Shared by both: no "I" or "you", no contractions, no em dashes, e.g. and i.e. with commas, f/s for frame rate, 95% confidence intervals, "From the graph, ..." readings, Discussion without citations, limitations as a separate section, `Section N describes` roadmaps.
+Shared by both: no "I" or "you", no contractions, no em dashes, e.g. and i.e. with commas, f/s for frame rate, 95% confidence intervals, "From the graph, ..." readings, Discussion without citations, future work tied to the limitation it follows, `Section N describes` roadmaps.
 
 ## 10. Constructed before/after pairs
 

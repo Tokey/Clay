@@ -18,17 +18,25 @@ FEATURE_ADVICE = {
                     "Even out sentence lengths: avoid mixing very long and very short sentences.",
                     "Vary sentence length a little more (some 10-word sentences among 20-word ones)."),
     "share_long_sents": ("share of sentences over 35 words", "",
-                         "Break up sentences longer than 35 words.", ""),
+                         "Break up sentences longer than 35 words.",
+                         "Let a few sentences run long (a list of conditions, a result with its qualification); "
+                         "the authors do not keep every sentence short."),
     "share_short_sents": ("share of sentences under 10 words", "",
                           "Merge fragments and very short sentences into their neighbours.",
                           "Use an occasional short sentence for a key point."),
     "word_len_mean": ("average word length", "letters",
                       "Prefer plain, short words (use, show, help) over long Latinate ones (utilize, demonstrate, facilitate).",
-                      "Use the field's technical terms where they apply."),
+                      "The words are shorter than the authors' (about 5.0 letters on average): the text is over-simplified. "
+                      "Keep the field's terms and the authors' ordinary academic words (performance, significantly, "
+                      "participants, evaluation, experience); do not swap every long word for a short one."),
     "long_word_share": ("share of long words (7+ letters)", "",
-                        "Replace long abstract words with plain ones.", ""),
+                        "Replace long abstract words with plain ones.",
+                        "Too few long words: the text is plainer than the authors', where 27-29% of the words have "
+                        "7 or more letters. Write in their academic register, not in simplified English."),
     "nominalization_rate": ("nominalizations (-tion, -ment, -ity) per 1k words", "",
-                            "Turn nominalizations back into verbs ('the evaluation of X' -> 'we evaluated X').", ""),
+                            "Turn nominalizations back into verbs ('the evaluation of X' -> 'we evaluated X').",
+                            "Too few nominalizations: the authors use about 40-50 per 1k words (performance, evaluation, "
+                            "improvement, degradation, selection, interaction). Do not turn every noun phrase into a clause."),
     "passive_share": ("share of passive sentences", "",
                       "Use more active voice with 'we' or the study as subject.",
                       "The authors use the passive for procedure and setup ('Participants were...'); use it there."),
@@ -91,17 +99,29 @@ FEATURE_ADVICE = {
     "para_len_mean": ("average paragraph length", "words", "Split long paragraphs: one idea per paragraph.",
                       "Merge one- or two-sentence paragraphs into fuller ones."),
     "one_sent_para_share": ("one-sentence paragraphs", "", "Avoid one-sentence paragraphs (except the roadmap).", ""),
-    "pos_adj": ("adjectives per 100 tokens", "", "Cut adjectives; prefer numbers and nouns.", ""),
-    "pos_adv": ("adverbs per 100 tokens", "", "Cut adverbs (significantly, highly, notably, effectively).", ""),
+    "pos_adj": ("adjectives per 100 tokens", "", "Cut adjectives; prefer numbers and nouns.",
+                "Too few adjectives: the authors use about 8 per 100 words (higher, lower, significant, average, "
+                "different, overall, subjective). Describe conditions and effects as they do."),
+    "pos_adv": ("adverbs per 100 tokens", "", "Cut adverbs (significantly, highly, notably, effectively).",
+                "Too few adverbs: the authors use about 3 per 100 words (significantly, generally, slightly, also, however)."),
     "pos_noun": ("nouns per 100 tokens", "", "", ""),
     "pos_pron": ("pronouns per 100 tokens", "", "", ""),
-    "pos_num": ("numbers per 100 tokens", "", "", "Give concrete numbers (ms, f/s, participants, %)."),
+    "pos_num": ("numbers per 100 tokens", "",
+                "Too many numbers in the running text. State the key values and leave the rest to the figures and "
+                "tables; the authors write about 3-4 numbers per 100 words overall (more in results, 1-3 in the "
+                "introduction, discussion and conclusion).",
+                "Give concrete numbers (ms, f/s, participants, %)."),
     "cite_rate": ("citations per 1k words", "", "", "Support claims about prior work with citations [N]."),
     "mattr": ("vocabulary variety (MATTR)", "", "Reuse the same term for the same thing; do not cycle synonyms.", ""),
-    "flesch": ("readability (Flesch)", "", "", "Simplify: shorter sentences and plainer words."),
+    "flesch": ("readability (Flesch)", "",
+               "The prose is simpler than the authors' (their Flesch reading ease is about 40). Use their fuller "
+               "sentences and academic vocabulary; do not shorten every word and clause.",
+               "Simplify: shorter sentences and plainer words."),
     "tag_vbd_share": ("past-tense share of verbs", "", "Use present tense for what the paper shows and for figures.",
                       "Use past tense for what was done and found in the study."),
-    "modal_rate": ("modal verbs per 1k words", "", "Use fewer modals (could, may, might, would).", ""),
+    "modal_rate": ("modal verbs per 1k words", "", "Use fewer modals (could, may, might, would).",
+                   "Use modals where the authors do: 'can' for what a system or player can do, 'may' and 'could' "
+                   "for interpretations and future work."),
 }
 
 
@@ -148,6 +168,64 @@ def stat_advice(feats: dict, profile_stats: dict, level="doc", sec_type=None, to
     return items[:top]
 
 
+# paragraph-shape features say nothing about an abstract, which is one paragraph by convention
+PARAGRAPH_FEATS = {"para_len_mean", "one_sent_para_share"}
+
+
+def profile_advice(feats: dict, calib: dict, profile: str, sec_type: str | None = None, top: int = 6,
+                   min_sev: float = 1.0) -> list[dict]:
+    """Advice for ONE profile, used when that profile lags (for example the advisor score is under its target
+    while the student score is fine). The blend-weighted advice hides such gaps: the student's band dominates.
+
+    A feature is reported when it lies outside this profile's 5-95% band (|severity| >= min_sev) and the
+    change would not push the text out of the other profile's band (the other profile's severity is zero or
+    has the same sign, and moving toward this profile's median does not cross the other profile's band)."""
+    from .calibrate import WEIGHTS, severity
+    others = [p for p, _ in WEIGHTS if p != profile]
+    nw = float(feats.get("n_words") or 0)
+    if sec_type and nw < calib.get("min_section_words", 300):
+        return []
+    items = []
+    for f, (name, unit, hi_msg, lo_msg) in FEATURE_ADVICE.items():
+        x = feats.get(f)
+        if x is None or (isinstance(x, float) and math.isnan(x)):
+            continue
+        if sec_type == "abstract" and f in PARAGRAPH_FEATS:
+            continue
+        get = (lambda p: calib["bands"].get(p, {}).get("section", {}).get(sec_type, {}).get(f)) if sec_type else \
+              (lambda p: calib["bands"].get(p, {}).get("doc", {}).get(f))
+        b = get(profile)
+        if not b:
+            continue
+        s = severity(x, b, f, nw)
+        if abs(s) < min_sev:
+            continue
+        msg = hi_msg if s > 0 else lo_msg
+        if not msg:
+            continue
+        safe, notes, lo, hi = True, [], b["p05"], b["p95"]
+        for o in others:
+            bo = get(o)
+            if not bo:
+                continue
+            so = severity(x, bo, f, nw)
+            lo, hi = max(lo, bo["p05"]), min(hi, bo["p95"])
+            # skip when the other author pulls the other way, or when no value fits both authors' bands
+            if so * s < 0 or lo > hi:
+                safe = False
+            notes.append(f"{o} typical {bo['p05']:.2f}-{bo['p95']:.2f}")
+        if not safe:
+            continue
+        detail = (f"{name}: {x:.2f}{(' ' + unit) if unit else ''}; {profile} typical {b['p05']:.2f}-{b['p95']:.2f} "
+                  f"(median {b['p50']:.2f})" + (f"; {', '.join(notes)}" if notes else "") +
+                  f"; aim for {lo:.2f}-{hi:.2f}")
+        items.append(dict(feature=f, name=name, value=x, z=round(s, 2), profile=profile, message=msg, detail=detail,
+                          direction="high" if s > 0 else "low", section=sec_type or "document", band=b,
+                          target_range=[lo, hi]))
+    items.sort(key=lambda d: -abs(d["z"]))
+    return items[:top]
+
+
 def calibrated_advice(feats: dict, calib: dict, sec_type: str | None = None, top: int = 15,
                       threshold: float | None = None) -> list[dict]:
     """Advice from the calibrated 5-95% bands (see calibrate.py).
@@ -165,6 +243,8 @@ def calibrated_advice(feats: dict, calib: dict, sec_type: str | None = None, top
     for f, (name, unit, hi_msg, lo_msg) in FEATURE_ADVICE.items():
         x = feats.get(f)
         if x is None or (isinstance(x, float) and math.isnan(x)):
+            continue
+        if sec_type == "abstract" and f in PARAGRAPH_FEATS:
             continue
         sev, bands = {}, {}
         for prof, _ in WEIGHTS:

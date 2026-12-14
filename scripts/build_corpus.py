@@ -62,6 +62,15 @@ PRIORITY = ["paper-final", "camera", "final", "paper", "paper-preprint", "paper-
             "demo-paper", "draft"]
 
 
+def index_path(pdf):
+    """The PDF path as stored in corpus_index.csv: relative to the project root (forward slashes) when the file
+    is inside it, so that the index does not depend on where the project folder is."""
+    try:
+        return Path(pdf).resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return str(pdf)
+
+
 def split_authors(s):
     s = re.sub(r"\s+", " ", s).strip().rstrip(".")
     s = s.replace(", and ", ", ").replace(" and ", ", ")
@@ -276,7 +285,7 @@ def main():
         w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         for d in sorted(docs, key=lambda d: (d["group"], d["year"], d["doc_id"])):
-            w.writerow(d)
+            w.writerow(dict(d, pdf=index_path(d["pdf"])))
     print("usable by group:", collections.Counter(d["group"] for d in docs if d["usable"]))
     print("words by group:", {g: sum(d["n_words"] for d in docs if d["usable"] and d["group"] == g)
                               for g in sorted({d["group"] for d in docs})})

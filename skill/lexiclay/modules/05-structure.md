@@ -285,6 +285,8 @@ Abstract
 7 Conclusion
 ```
 
+This is the lab's 2022-2023 user-study outline. For lab network and tool papers the default outline is shorter (Section 3.9).
+
 Advisor budget for this type: introduction 6-9 paragraphs / 725-757 words; related work 6-17 / 683-1,418;
 methodology 22-29 / 1,585-2,042; analysis 19-21 / 914-1,694; limitations 4-7 / 269-521; conclusion 2-5 /
 335-762; body 6,059-6,725.
@@ -461,6 +463,15 @@ One student document (thesis, MS). Weak evidence; rules marked (inferred) genera
   ways:"); Related Work as one contrast paragraph per prior study, ordered by data date; Methodology (stream22:
   3.1 System and Game Selection, 3.2 Network Conditions, 3.3 Measurement Testbed, 3.4 Experiments); Analysis
   with one paragraph per figure; "Limitations and Future Work"; "Conclusions".
+- Lab network and tool paper (2022 onward, 8 of 12 have no Discussion; 5 of 12 and 6 of 13 have no separate Limitations
+  section). Default outline: Introduction, Related Work, Method (testbed), Results, Conclusion. Usually do not add a
+  stand-alone Discussion or Limitations section; a short Discussion subsection is acceptable only when results need a
+  separate interpretation step. Hedge causes inline ("likely because", "may be due to", "suggests") while stating the
+  measured result flat, and put caveats in a short closing paragraph that opens "This paper does not ..." or in the
+  conclusion, followed by "Future work could ...". Example closing paragraph: "This paper does not evaluate uplink flows.
+  Future work could extend the experiments to uplink traffic." A user-study paper in the student voice keeps its own
+  Limitations section (Section 11) of short paragraphs, each opening "Our study ..." and chained with However,
+  Additionally, Moreover. For the recipe of a mechanism paper see module 01, Section 3.5.
 - System or simulator paper (bbr18): 2 {Algorithm} as a tutorial (not a related work survey); 3 {Artifact}
   (3.1 code); 4 Validation (4.1-4.5, each replicating a published scenario); 5 Evaluation; 6 Conclusion;
   7 Future Work (its own section, one short paragraph per item).
@@ -479,18 +490,21 @@ words are known.
 ### 4.1 Form
 
 - Length: 12-13 words in 5 of 5 readable titles (fps500-J 13; spikes-P, gfx-i3D, timing-Q, peek-F 12). Plan 10-14.
-- Pattern A (4 of 5): "{Effects | Impact} of {IV} on {DV1} and {DV2} in {genre} Games". Pattern B (1 of 5, timing-Q):
+- Pattern A (4 of 5 readable full titles): "{Effects | Impact} of {IV} on {DV1} and {DV2} in {genre} Games"; keep it for full
+  user-study papers. Pattern B (timing-Q; in the 2025-2026 student set 4 of 7 titles use the same catchphrase-dash-noun-phrase device):
   "{Key phrase} - {Impact} of {Specific IV} in {genre} Games", a short claim, a spaced hyphen, then pattern A.
 - Order inside the title: IV first, then the outcome, then the game genre last. The IV carries the precision
   ("Event-Specific Frametime Spikes", "Frame Rates up to 500 Hz", "Network Latency on the Peekers Advantage").
 - Genre words: "First-Person Shooter Game(s)" (3 of 5; fps500-J writes "First Person"), "Platformer Games" (spikes-P).
   Default: hyphenate First-Person.
 - Spell out QoE: "Quality of Experience" appears in the spikes-P title; no acronym appears in any readable title.
-- Tool, game and demo papers (leadrush-T, laststand-D; titles cut): "{GameName}: A {genre} Game for User Studies ..."
-  with a colon (inferred from the visible opening words). Demo papers open "Demonstration of {X}" (peek-D).
+- Tool, game and demo papers: "{GameName} - A {genre} Game for User Studies of {factor} ..." with a spaced hyphen, not a
+  colon (leadrush-T is titled "Lead Rush - A First-Person Shooter for User Studies and Understanding Effects of Frame Time
+  Spikes"; laststand-D's title is cut off). Demo papers open "Demonstration of {X}" (peek-D).
 - Title Case for ACM and IEEE alike (module 09 for the venue's own rule).
-- Never: a question, a verb phrase, "Towards", "A Study of", "Novel", "Understanding" (0 of 5 readable titles; the
-  last three are inferred bans from absence).
+- Never: a question, a verb phrase, "Towards", "A Study of", "Novel" (0 of 5 readable full-paper titles; the
+  last three are inferred bans from absence). "Understanding" is avoided in full-paper titles but appears inside the
+  tool-paper title of leadrush-T.
 
 ### 4.2 Examples (verbatim titles)
 
@@ -969,7 +983,7 @@ Discussion (Section 10). Moves: 5-opener places the study in a body of work (`Ou
 
 ### 9.9 Advisor differences
 
-Advisor analyses are longer (8 paragraphs [6-34]; nav-CHI22 21 / 1,694 and csgo21 19 / 1,140 for full papers), report tests inline (ANOVA, t-tests, effect sizes), split "Results" and "Analysis" in nav-CHI22 (demographics and a summary table first), and use bullet lists to map findings onto stated goals (motion-J20 Discussion and Conclusion). The student default stands: one section, figure-driven.
+Advisor analyses are longer (8 paragraphs [6-34]; nav-CHI22 21 / 1,694 and csgo21 19 / 1,140 for full papers), report tests inline (ANOVA, t-tests, effect sizes; this is the lab's 2022-2023 user-study form, and the newer papers limit tests to one or two headline results, module 03 Section 4.4), split "Results" and "Analysis" in nav-CHI22 (demographics and a summary table first), and use bullet lists to map findings onto stated goals (motion-J20 Discussion and Conclusion). The student default stands: one section, figure-driven.
 
 
 ---

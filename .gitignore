@@ -20,8 +20,10 @@ analysis/figures/
 # LLM-written negative drafts (regenerate from validation/briefs/ with the plan in validation/briefs/plan.json)
 validation/generated/
 
-# Unpublished study material (kept private until publication)
+# Papers written with the skill live outside this repository, in ../Papers/ (one folder per paper).
+# The line below only guards against a copy placed here by mistake.
 paper/
+Papers/
 
 # Superseded first model (incompatible with the current ClayValuator code)
 evaluator/models/legacy_v1.joblib
@@ -49,3 +51,7 @@ tests/T06c_A/
 tests/T06c_B/
 tests/T06c_score/
 tests/sealed/T06_*
+
+# Deep-read synthesis working files (derived from the workflow journals; hold local paths); score reports of documents
+analysis/anatomy/_synth/
+*.eval.md

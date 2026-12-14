@@ -2,13 +2,13 @@ export const meta = {
   name: 'style-research',
   description: 'Research prior work on stylometry, style imitation, LLM tells, prose linting, academic genre, Claypool advice, CHI PLAY format, skill design',
   phases: [
-    { title: 'Research', detail: '7 researchers, one angle each, write reports to H:/Project Clay/research' },
+    { title: 'Research', detail: '7 researchers, one angle each, write reports to H:/Project Clay/Clay/research' },
     { title: 'Verify', detail: 'one citation/claim checker per report, fixes errors in place' },
     { title: 'Synthesize', detail: 'design recommendations for ruleset, evaluator, validation' },
   ],
 }
 
-const ROOT = 'H:\\Project Clay\\research'
+const ROOT = 'H:\\Project Clay\\Clay\\research'
 const CONTEXT = `
 PROJECT CONTEXT (read carefully):
 We are building three things for a games/HCI researcher (a PhD student at WPI, advised by Prof. Mark Claypool):

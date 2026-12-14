@@ -87,6 +87,16 @@ def _mk(rule, p, pi, si=-1, match="", snippet="", **extra):
                    snippet=snippet[:240], src=_src(p), extra=extra)
 
 
+ROADMAP_RE = re.compile(r"\b(rest|remainder) of (this|the) (paper|article|thesis|work|report)\b|"
+                        r"\b(paper|article|work|thesis) is (organi[sz]ed|structured) as follows\b", re.I)
+
+
+def _is_roadmap(text: str) -> bool:
+    """The roadmap is one long sentence joined by semicolons in both authors' papers; rules marked
+    exempt_roadmap (sentence length, semicolons, one-sentence paragraph) do not apply to it."""
+    return bool(ROADMAP_RE.search(text))
+
+
 def apply_rules(parsed: dict, rules: list[dict]) -> list[Finding]:
     found: list[Finding] = []
     paras = parsed["paragraphs"]
@@ -102,8 +112,11 @@ def apply_rules(parsed: dict, rules: list[dict]) -> list[Finding]:
             if fn:
                 found.extend(fn(parsed, r))
             continue
+        skip_roadmap = bool(r.get("exempt_roadmap"))
         for pi, p in enumerate(paras):
             if secs and p.get("sec_type") not in secs:
+                continue
+            if skip_roadmap and scope == "paragraph" and _is_roadmap(p["raw"]):
                 continue
             if typ in ("existence", "substitution"):
                 for si, s in enumerate(p["sents"]):
@@ -124,6 +137,8 @@ def apply_rules(parsed: dict, rules: list[dict]) -> list[Finding]:
                         found.append(_mk(r, p, pi, -1, r["_rx"].pattern, p["raw"], count=n))
                 elif scope == "sentence":
                     for si, s in enumerate(p["sents"]):
+                        if skip_roadmap and _is_roadmap(s["text"]):
+                            continue
                         n = len(r["_rx"].findall(s["text"]))
                         if "max" in r and n > r["max"]:
                             found.append(_mk(r, p, pi, si, r["_rx"].pattern, s["text"], count=n))
@@ -131,6 +146,8 @@ def apply_rules(parsed: dict, rules: list[dict]) -> list[Finding]:
                 met = r.get("metric")
                 if met == "sentence_words":
                     for si, s in enumerate(p["sents"]):
+                        if skip_roadmap and _is_roadmap(s["text"]):
+                            continue
                         if ("max" in r and s["n"] > r["max"]) or ("min" in r and 0 < s["n"] < r["min"]):
                             f = _mk(r, p, pi, si, f"{s['n']} words", s["text"], value=s["n"])
                             found.append(f)
@@ -139,6 +156,8 @@ def apply_rules(parsed: dict, rules: list[dict]) -> list[Finding]:
                     if ("max" in r and n > r["max"]) or ("min" in r and 0 < n < r["min"]):
                         found.append(_mk(r, p, pi, -1, f"{n} words", p["raw"], value=n))
                 elif met == "paragraph_sentences":
+                    if skip_roadmap and _is_roadmap(p["raw"]):
+                        continue
                     n = len(p["sents"])
                     if ("max" in r and n > r["max"]) or ("min" in r and 0 < n < r["min"]):
                         found.append(_mk(r, p, pi, -1, f"{n} sentences", p["raw"], value=n))
@@ -261,7 +280,30 @@ def check_first_person_balance(parsed, rule):
     return []
 
 
+def check_register(parsed, rule):
+    """Document register against the authors' own range: word length, long words, reading ease, nominalizations,
+    numbers and adjectives. rule["limits"] = {feature: {lo, hi, name, low, high}}: a value under lo gets the
+    "low" advice, over hi the "high" advice. Drafts written to "plain words" rules overshoot: shorter words,
+    fewer nominalizations and far more numbers in the running text than any paper by the authors."""
+    from .features import doc_features
+    df = doc_features(parsed)
+    out = []
+    for f, lim in (rule.get("limits") or {}).items():
+        x = df.get(f)
+        if x is None or x != x:
+            continue
+        side = "low" if x < lim["lo"] else "high" if x > lim["hi"] else None
+        if not side or not lim.get(side):
+            continue
+        fd = _doc_finding(rule, f"{lim.get('name', f)}: {x:.2f}; the authors' papers lie between {lim['lo']:.2f} and {lim['hi']:.2f}.",
+                          feature=f, value=round(float(x), 3), lo=lim["lo"], hi=lim["hi"])
+        fd.suggestion = lim[side]
+        out.append(fd)
+    return out
+
+
 STRUCTURE_CHECKS = {
+    "register": check_register,
     "roadmap": check_roadmap,
     "sections_present": check_sections_present,
     "abstract_length": check_abstract_length,

@@ -27,12 +27,14 @@ from pathlib import Path
 import numpy as np
 
 from .data import PROFILE_GROUPS, chunk_record
-from .diagnose import FEATURE_ADVICE, calibrated_advice, stat_advice
+from .diagnose import FEATURE_ADVICE, PARAGRAPH_FEATS, calibrated_advice, stat_advice
 from .features import doc_features, make_chunks, parse_document
 from .ingest import load_document
 from .rules import SEV_ORDER, apply_rules, load_rules
 
 WEIGHTS = (("tokey", 0.6), ("claypool", 0.4))
+TARGETS = {"tokey": 0.90, "claypool": 0.90}  # each author's target (the blend target is 0.95)
+NAMES = {"tokey": "student", "claypool": "advisor"}
 DEFAULT_RULES = ("skill/lexiclay/rules/rules.yaml",)
 
 
@@ -55,6 +57,8 @@ class Evaluator:
         self.calib = json.loads(cp_.read_text(encoding="utf-8")) if cp_.exists() else None
         lp = mdir / "lexical.json"
         self.lex = json.loads(lp.read_text(encoding="utf-8")) if lp.exists() else None
+        hp = mdir / "habits.json"
+        self.habits = json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else None
         self.genuine = self._genuine_scores(self.root / "validation" / "results" / f"doc_scores{sfx}.csv")
         cp = mdir / "copyguard.npz"
         if cp.exists():
@@ -168,7 +172,9 @@ class Evaluator:
                        blend=float(blend_chunks[i]), paras=sorted({l[0] for l in ch["locs"]}),
                        **{p: float(res[p]["prob"][i]) for p in res})
             row["components"] = {p: {c: round(float(v[i]), 3) for c, v in res[p]["comps"].items()} for p in ("tokey", "claypool")}
-            row["pulls"] = self._chunk_pulls(res, i)
+            abs_only = set(ch["sec_types"]) == {"abstract"}
+            row["pulls"] = self._chunk_pulls(res, i, abstract=abs_only)
+            row["pulls_by_profile"] = {p: self._chunk_pulls(res, i, profile=p, abstract=abs_only) for p in ("tokey", "claypool")}
             ch_rows.append(row)
         rep["chunks"] = ch_rows
         # sections
@@ -178,8 +184,18 @@ class Evaluator:
         rep["findings"] = [f.to_dict() for f in findings]
         # statistical advice: document and sections
         df = doc_features(parsed)
+        # a text that is one section (a single file of a paper, an abstract) is compared with that section's
+        # bands, not with the whole-paper bands
+        by_type = {}
+        for p in parsed["paragraphs"]:
+            st = p.get("sec_type") or "other"
+            by_type[st] = by_type.get(st, 0) + sum(x["n"] for x in p["sents"])
+        top_type = max(by_type, key=by_type.get) if by_type else ""
+        only = top_type if (top_type not in ("", "other") and n_words < 3000
+                            and by_type[top_type] >= 0.8 * max(n_words, 1)) else None
+        rep["single_section"] = only
         if self.calib:
-            rep["advice_doc"] = calibrated_advice(df, self.calib, top=18)
+            rep["advice_doc"] = calibrated_advice(df, self.calib, sec_type=only, top=18)
         else:
             rep["advice_doc"] = stat_advice(df, self.stats, level="doc", top=18)
         sec_adv = {}
@@ -195,12 +211,29 @@ class Evaluator:
             if a:
                 sec_adv[st] = a
         rep["advice_sections"] = sec_adv
+        # advice for a lagging author: the document, and each section where that author is under target
+        prof_adv = []
+        if self.calib:
+            from .diagnose import profile_advice
+            for p, t in TARGETS.items():
+                if prof[p]["score"] >= t:
+                    continue
+                prof_adv += profile_advice(df, self.calib, p, sec_type=only, top=6)
+                for st, d in ({} if only else rep["sections"]).items():
+                    if d.get(p, 1.0) < t:
+                        sf = doc_features(parsed, {st})
+                        prof_adv += profile_advice(sf, self.calib, p, sec_type=st, top=3)
+        rep["advice_profile"] = sorted(prof_adv, key=lambda a: -abs(a["z"]))
+        rep["register"] = self._register(parsed, df, only)
         rep["doc_features"] = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in df.items()}
         # lexical advice
         if self.lex:
             from .lexical import advise
             words = " ".join(r["words"] for r in recs)
             rep["lexical"] = advise(words, self.lex)
+        if self.habits:
+            from .habits import table as habit_table
+            rep["habits"] = habit_table(scored, self.habits)
         rep["actions"] = self.actions(rep)
         if with_text:
             rep["paragraphs"] = [dict(i=i, heading=p.get("heading", ""), sec_type=p.get("sec_type", ""),
@@ -208,16 +241,26 @@ class Evaluator:
                                  for i, p in enumerate(parsed["paragraphs"])]
         return rep
 
-    def _chunk_pulls(self, res, i, top=5):
+    def _chunk_pulls(self, res, i, top=5, profile=None, abstract=False):
+        """Features that pull a chunk away from the authors. profile=None: the blend-weighted z (0.6 / 0.4).
+        profile='claypool' (or 'tokey'): that profile's z alone, skipping features where the other profile's
+        z points the other way (fixing them would cost the other author's score)."""
         names = self.M["featurizer"].names
-        zt = res["tokey"]["z"][i]
-        zc = res["claypool"]["z"][i]
-        wz = 0.6 * np.clip(zt, -8, 8) + 0.4 * np.clip(zc, -8, 8)
+        zt = np.clip(res["tokey"]["z"][i], -8, 8)
+        zc = np.clip(res["claypool"]["z"][i], -8, 8)
+        if profile is None:
+            wz, zo = 0.6 * zt + 0.4 * zc, None
+        else:
+            wz, zo = (zc, zt) if profile == "claypool" else (zt, zc)
         order = np.argsort(-np.abs(wz))
         out = []
         for j in order:
             f = names[j]
             if f not in FEATURE_ADVICE or abs(wz[j]) < 3:
+                continue
+            if abstract and f in PARAGRAPH_FEATS:   # an abstract is one paragraph by convention
+                continue
+            if zo is not None and zo[j] * wz[j] < 0 and abs(zo[j]) >= 1.5:
                 continue
             name, unit, hi, lo = FEATURE_ADVICE[f]
             msg = hi if wz[j] > 0 else lo
@@ -227,6 +270,45 @@ class Evaluator:
             if len(out) >= top:
                 break
         return out
+
+    REGISTER_FEATS = (("word_len_mean", "Word length"), ("flesch", "Flesch"), ("nominalization_rate", "Nominalizations/1k"),
+                      ("pos_num", "Numbers/100"), ("tag_vbd_share", "Past-tense share"), ("passive_share", "Passive share"),
+                      ("sent_len_mean", "Sentence length"), ("we_rate", "we/1k"))
+
+    def _register(self, parsed, df, only=None):
+        """Register table: per document and per section, the features that say whether the prose sits in the
+        authors' register, each with a flag when it is outside an author's 5-95% band ('-' below, '+' above;
+        S = student, A = advisor). A row with flags on both authors is a register error."""
+        if not self.calib:
+            return []
+        rows = []
+
+        def row(scope, feats, sec_type):
+            nw = feats.get("n_words") or 0
+            r = dict(scope=scope, n_words=int(nw), features={})
+            for f, _ in self.REGISTER_FEATS:
+                x = feats.get(f)
+                if x is None or (isinstance(x, float) and math.isnan(x)):
+                    continue
+                flag = ""
+                for p, tag in (("tokey", "S"), ("claypool", "A")):
+                    pb = self.calib["bands"].get(p, {})
+                    b = pb.get("section", {}).get(sec_type, {}).get(f) if sec_type else pb.get("doc", {}).get(f)
+                    if b and x < b["p05"]:
+                        flag += "-" + tag
+                    elif b and x > b["p95"]:
+                        flag += "+" + tag
+                r["features"][f] = dict(value=round(float(x), 3), flag=flag)
+            rows.append(r)
+
+        row("document", df, only)
+        for st in (() if only else ("abstract", "introduction", "related_work", "methodology", "results", "discussion",
+                                    "limitations", "conclusion")):
+            ps = [p for p in parsed["paragraphs"] if p.get("sec_type") == st]
+            if sum(s["n"] for p in ps for s in p["sents"]) < 150:
+                continue
+            row(st, doc_features(parsed, {st}), st)
+        return rows
 
     def _section_scores(self, parsed):
         out = {}
@@ -279,16 +361,28 @@ class Evaluator:
             acts.append(dict(priority=pr, kind="rule", rule=rid, level=fs[0]["level"], count=len(fs),
                              where="; ".join(locs) + (" ..." if len(fs) > 6 else ""),
                              what=fs[0]["message"], how=fs[0]["suggestion"], why=fs[0]["why"]))
-        low = sorted(rep["chunks"], key=lambda r: r["blend"])[:4]
+        # low passages: below 0.80 blend, or either author under its target (a passage at student 0.99 and
+        # advisor 0.56 has blend 0.82 and used to go unreported)
+        def lag(r):
+            return max([TARGETS[p] - r[p] for p in TARGETS] + [0.8 - r["blend"], 0.0])
+        low = [r for r in sorted(rep["chunks"], key=lambda r: -lag(r)) if lag(r) > 0][:6]
         for r in low:
-            if r["blend"] >= 0.8:
-                continue
-            tips = "; ".join(f"{p['name']} (z={p['z']:+.1f}): {p['advice']}" for p in r["pulls"][:3]) or \
-                   "no single feature stands out: compare word choice and sentence shapes with the exemplars"
-            acts.append(dict(priority=2, kind="chunk", where=f"{' / '.join(r['sections'][:3])} (paragraphs {r['paras'][0]}-{r['paras'][-1]}), "
-                                                           f"starts '{r['first'][:60]}'",
-                             what=f"Low-scoring passage: blend {r['blend']:.2f} (tokey {r['tokey']:.2f}, claypool {r['claypool']:.2f}).",
-                             how=tips))
+            worst = max(TARGETS, key=lambda p: TARGETS[p] - r[p])
+            focus = worst if r[worst] < TARGETS[worst] else None
+            pulls = (r.get("pulls_by_profile", {}).get(focus) if focus else None) or r["pulls"]
+            tips = "; ".join(f"{p['name']} (z={p['z']:+.1f}): {p['advice']}" for p in pulls[:3]) or \
+                   (f"no single feature stands out: compare word choice and sentence shapes with the "
+                    f"{'advisor ' if focus == 'claypool' else ''}exemplars of the same section")
+            what = f"Low-scoring passage: blend {r['blend']:.2f} (tokey {r['tokey']:.2f}, claypool {r['claypool']:.2f})."
+            if focus:
+                what += f" The {NAMES[focus]} score is under its target of {TARGETS[focus]:.2f}; the advice below is for that profile."
+            acts.append(dict(priority=2, kind="chunk", profile=focus,
+                             where=f"{' / '.join(r['sections'][:3])} (paragraphs {r['paras'][0]}-{r['paras'][-1]}), "
+                                   f"starts '{r['first'][:60]}'",
+                             what=what, how=tips))
+        for a in rep.get("advice_profile", [])[:8]:
+            acts.append(dict(priority=3, kind=f"stat-{NAMES[a['profile']]}", where=a["section"] if a["section"] != "document"
+                             else "whole document", what=a["detail"], how=a["message"]))
         for a in rep["advice_doc"][:10]:
             acts.append(dict(priority=3 if abs(a["z"]) >= 3 else 5, kind="stat", where="whole document",
                              what=a["detail"], how=a["message"], conflict=a["conflict"]))

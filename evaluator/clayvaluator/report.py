@@ -74,6 +74,24 @@ def to_markdown(rep: dict) -> str:
         L += ["", "## Sections", "", "| Section | Words | Blend | Student | Advisor |", "|---|---|---|---|---|"]
         for k, v in rep["sections"].items():
             L.append(f"| {k} | {v['n_words']} | {_pct(v['blend'])} | {_pct(v['tokey'])} | {_pct(v['claypool'])} |")
+    if rep.get("register"):
+        from .score import Evaluator
+        feats = Evaluator.REGISTER_FEATS
+        L += ["", "## Register", "",
+              "Value, then a flag when it is outside an author's 5-95% band: `-` below, `+` above; S = student, A = advisor. "
+              "Flags on both authors mean the prose is outside the authors' register.", "",
+              "| Scope | Words | " + " | ".join(n for _, n in feats) + " |", "|---|---|" + "---|" * len(feats)]
+        for r in rep["register"]:
+            cells = []
+            for f, _ in feats:
+                v = r["features"].get(f)
+                cells.append("" if not v else f"{v['value']:.2f}" + (f" **{v['flag']}**" if v["flag"] else ""))
+            L.append(f"| {r['scope']} | {r['n_words']} | " + " | ".join(cells) + " |")
+    if rep.get("habits"):
+        from .habits import to_markdown as habits_md
+        L += ["", "## Word habits outside the authors' ranges", "",
+              "Uses per 1,000 words against the 10th, 50th and 90th percentile of each author's papers. 'high' and 'low' "
+              "are outside both authors; 'for advisor' or 'for student' is outside that author only.", "", habits_md(rep["habits"])]
     L += ["", "## What to change, in priority order", ""]
     for i, a in enumerate(rep["actions"], 1):
         head = a.get("rule", a["kind"])

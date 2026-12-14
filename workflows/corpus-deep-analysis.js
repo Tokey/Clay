@@ -7,7 +7,7 @@ export const meta = {
   ],
 }
 
-const P = 'H:\\Project Clay'
+const P = 'H:\\Project Clay\\Clay'
 const ANATOMY = (docId, group) => `You are analyzing ONE academic paper to help build an exhaustive "write exactly like these authors" skill
 (prose voice, structure, study-design reasoning, figures, statistics). The paper belongs to group "${group}"
 (tokey_first = the PhD student's own first-author paper; claypool_first = Prof. Mark Claypool first author; claypool_lab = Claypool's student first author, edited by Claypool).

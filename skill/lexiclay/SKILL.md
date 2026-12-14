@@ -1,6 +1,6 @@
 ---
 name: lexiclay
-description: Write a complete research paper (study framing, analysis, figures, LaTeX) in the voice of a games/QoE PhD student and their advisor Mark Claypool, then revise it with the ClayValuator evaluator. Use when asked to plan, draft, rewrite or polish a paper, a section, an abstract, figures or captions "in our style", "like Tokey", "like Claypool", or for a games, latency, frame-rate or QoE user study.
+description: Write a complete research paper (study framing, analysis, figures, LaTeX) in the voice of a games/QoE PhD student and their advisor Mark Claypool, then revise it with the ClayValuator evaluator. Use when asked to plan, draft, rewrite or polish a paper, a section, an abstract, figures or captions "in our style", "like Tokey", "like Claypool", or for a games, latency, frame-rate or QoE user study. Also use when given a PDF to mark where it departs from the authors' style and to suggest rewrites (ClayMark).
 ---
 
 # LexiClay
@@ -26,9 +26,17 @@ This file is the router. Read it fully. Read a module only when its stage runs (
 5. **Units, numbers, references.** "f/s" for frame rate ("FPS" means first-person shooter). Digits with units: "75 ms",
    "500 f/s". "p < 0.05" with the leading zero. "Figure 4" and "Table 2" in running text. Every figure and table is cited in the
    text before it appears.
-6. **Plain, exact prose.** No em dashes, contractions, exclamation marks or second person. No first-person singular. No rhetorical
-   questions. No sentence that opens with a label and a colon ("Key finding: ..."). No "novel", "first" or "to the best of our
-   knowledge" as claims of novelty ("the first study of"); "first" as an ordinal ("the first round") is fine. Keep "we" at about 2-3 per 1,000 words (student median 2.8; LLM drafts run near 10).
+6. **Exact prose in the authors' register.** No em dashes, contractions, exclamation marks or second person. No first-person
+   singular. No rhetorical questions. No sentence that opens with a label and a colon ("Key finding: ..."). No "novel", "first" or
+   "to the best of our knowledge" as claims of novelty ("the first study of"); "first" as an ordinal ("the first round") is fine.
+   Keep "we" at about 2-3 per 1,000 words (student median 2.8; LLM drafts run near 10; the lowest student paper has 0.8).
+   **Do not simplify.** The authors write ordinary academic prose, and a draft that is plainer than theirs fails as surely as an
+   ornate one. Their papers (147 works, 2.5th-97.5th percentile): average word length 4.8-5.5 letters (median 5.1), Flesch reading
+   ease 25-48 (median 39), 27-84 nominalizations per 1,000 words (median 49), 1.3-5.0 numbers per 100 words (median 3.1), 6.3-11.9
+   adjectives per 100 words (median 8.4), passive share 0.13-0.40 (median 0.25). Keep their words (performance, significantly,
+   participants, evaluation, degradation); do not swap every long word for a short one, turn every noun phrase into a clause, or
+   pack every statistic into the running text. The prose names the condition levels (x-axis breakpoints) and the headline test; y-values and the other tests go in figures and tables. Rule VOICE-REG-001
+   checks this; module 06, section 2 has the bands by section.
 7. **Shape of the paper.** No numbered research questions, hypotheses or bulleted contribution lists (absent from 10 of 12
    student papers). A full paper's Introduction ends with the roadmap paragraph ("The rest of this paper is organized as
    follows: Section 2 ..."). The abstract is one paragraph of 110-200 words (student mean 147). Intro and abstract are written last.
@@ -50,6 +58,9 @@ localized revision requests.
 | 7 Check | this file | Deterministic checks, then the rule linter, then ClayValuator |
 | 8 Revise | 11-revise | Localized rewrites until the target is met or the round limit is reached |
 
+A separate task, not a stage: when the user gives a PDF and asks what departs from the authors' style, or asks for a marked
+copy with suggestions, read only `modules/12-mark-pdf.md` and follow it.
+
 Modules (each has its own contents list; read only the sections you need):
 
 | File | Holds |
@@ -64,6 +75,7 @@ Modules (each has its own contents list; read only the sections you need):
 | `modules/09-latex-venues.md` | acmart (CHI PLAY, FDG) and IEEE templates, anonymization, floats, Tectonic, Overleaf |
 | `modules/10-avoid-tells.md` | Words and sentence shapes that do not occur in the authors' papers, each with the authors' replacement |
 | `modules/11-revise.md` | The ClayValuator loop: reading the report, choosing what to rewrite, accepting a revision |
+| `modules/12-mark-pdf.md` | ClayMark: mark where a given PDF departs from the authors, write the suggested rewrites, render the marked PDF |
 
 ## Stage notes
 
@@ -104,13 +116,24 @@ within the 10th-90th band.
 - the review copy shows no author names.
 
 Fix everything it reports before the style pass. Then score with ClayValuator, from the evaluator folder:
-`python -m clayvaluator score <paper_dir>/main.tex --md report.md --html report.html`.
+`python -m clayvaluator score <paper_dir>/main.tex --md report.md --html report.html`. Read the register findings
+(VOICE-REG-001) first: a first draft is far more often too plain and too full of numbers than too ornate (93% of LLM imitation
+drafts break a register limit; 13% of the authors' papers do).
 
 **8 Revise.** Follow module 11. Work from the top of the report: rule errors, then the lowest-scoring passages, then statistical
 deviations. Rewrite only the flagged sentences or passages, using the exemplars of the same move. Keep a revision only if the dev
-score rises and no check breaks. Stop when the target is met (blend at least 0.95, each author at least 0.90, inside the genuine
+score rises and no check breaks. When one author is under 0.90 and the other is not, work on the lagging author: the report gives
+that author's own advice per passage and per section (`stat-advisor` or `stat-student` items), and a revision is kept only if the
+lagging score rises while the other stays at or above 0.90. Stop when the target is met (blend at least 0.95, each author at least 0.90, inside the genuine
 band, copy guard clean) or after 5 rounds, and report the remaining gaps. The final score comes from the sealed model, which the
-loop never sees.
+loop never sees; it is read once.
+
+Tools for a round (module 11 has the details): `exemplars/both_<section>.md` holds passages that score high for both authors
+and is read first; `python -m clayvaluator attribute` gives the sentences and words that lower each author's score;
+the report's word-habit table lists small words (", so", "it", "each", "we") used outside the authors' ranges;
+`python scripts/check_revision.py original.tex revised.tex` checks that no number, citation or label changed. The dev model is
+more lenient than the sealed model for the advisor (0.11 on average), so revise until the advisor score is at least 0.96 on dev
+in every section.
 
 ## Defaults when the user gives no instruction
 
@@ -125,6 +148,6 @@ loop never sees.
 - [ ] `results.json` holds every number in the text; `check_paper.py` passes with no placeholders left.
 - [ ] Every figure was made with clayplot, looked at, cited before it appears, and has a fragment-plus-sentence caption.
 - [ ] Sections follow the plan's moves and stay within the budget bands; the Introduction ends with the roadmap.
-- [ ] The 7 hard rules hold; ClayValuator reports no rule errors.
+- [ ] The 7 hard rules hold; ClayValuator reports no rule errors and no register finding (VOICE-REG-001).
 - [ ] ClayValuator dev score meets the target, then the sealed score is reported as the final number.
 - [ ] The PDF builds with Tectonic; the review copy is anonymous; the Overleaf zip opens and builds.

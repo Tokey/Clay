@@ -106,7 +106,8 @@ def main():
     n_fig = 0
     for d in docs:
         try:
-            pdf = pymupdf.open(d["pdf"])
+            src = Path(d["pdf"])   # the index stores paths relative to the project root
+            pdf = pymupdf.open(src if src.is_absolute() else ROOT / src)
         except Exception as e:  # noqa: BLE001
             print("open failed", d["doc_id"], e)
             continue

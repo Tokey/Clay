@@ -1,0 +1,194 @@
+# Voice: Improving Player Experience and Fairness Using adaptive Time-Delay on First-Person Shooters (T-MS-Thesis-Improving-Player-Experience-and-Fairness-Using-ada)
+tokey_first | 2024 | MS Thesis
+## A. Section by section
+### Abstract
+- Not in the extracted text: only a contents-page line survives (the heading Abstract, a dotted leader and the page number 2) [P1], so no moves, shapes or quotes can be given. [P4]-[P15] is Chapter 1, not the abstract (it carries citations and ends with a chapter roadmap). The closest abstract-like passage is the sizes-and-findings paragraph [P14].
+### Introduction
+- Moves in order (Chapter 1, [P4]-[P15]):
+  - Market opening [P4-P5]: industry growth in dated figures with bracket citations, narrowing to the genre in the last sentence.
+  - Architecture [P6]: one background fact (client-server with an authoritative server).
+  - Term [P7]: defines latency by copula, gives its main cause (distance), then "However" the other causes.
+  - Harm [P8]: what high latency does to the player, ending on competitive disadvantage and lost enjoyment.
+  - Existing technique [P9]: defines time delay, "The basic idea behind this technique", its benefit, then "However" its cost.
+  - Proposal [P10]: "We propose" the new technique, how it differs ("Instead of adding latency"), then the benefit with "can effectively improve".
+  - Aim and risk [P11]: one-line aim, the potential, then "However" the risk that makes a user study necessary.
+  - Questions and approach [P12-P13]: "two primary research areas" stated in prose (no numbered list), one custom game built per question, how the technique is triggered.
+  - Sizes and findings [P14]: N per study, who played, conditions, directional results, one extra "also suggest" finding.
+  - Roadmap [P15]: "This report is structured as follows:" then five separate sentences, one per chapter.
+- Sentence shapes: openers "The video gaming industry has seen", "Latency, is the time it takes", "Time delay is a technique", "We propose adaptive time delay", "The aim of this research", "Thus, we have two primary". Present tense for background and definitions; past for what was built and found ("We built", "improved"). The technique or "players" act in the background; active "we" takes over from [P10], with passive for the mechanism ("Delay was introduced"). Sentences run long (25-45 words) and end in a comma plus an -ing consequence ("making the game less enjoyable"), about 12 such tails in 10 paragraphs (rough). One parenthesis only, "(QoE)". Numbers are market figures and the two Ns, all in digits. Slips not to copy: a comma between subject and verb ("Latency, is"), "effected" for "affected".
+- Templates:
+  - {Technique} is a technique used in {domain} to improve {outcome} by {mechanism}.
+  - However, {technique} has the disadvantage that {cost}, making {experience} less {quality}.
+  - We propose {new technique} as a potential improvement over traditional {technique} techniques in {domain}.
+  - The aim of this research is to evaluate {technique}.
+  - The {study A} user study had {n} users and {study B} user study had {n} users.
+  - Our results also suggest that {manipulation} has the potential to improve {measure} even further compared to {alternative}.
+- Quotes: "Thus, we have two primary research areas to explore." [P12] | "However, this adaptation may feel unnatural to the players, affecting gaming experience." [P11] | "Chapter 5 encapsulates our key discoveries and insights." [P15] | "Analysis of the results show promising results" [P14]
+### Related work
+- Moves in order (Chapter 2, background, [P16]-[P44]):
+  - Definitions [P16-P19]: latency split into local and network, each defined by copula with typical values and a network diagram (Figure 1).
+  - Effects [P20-P23]: two harms (responsiveness, inconsistency), each walked through a concrete scenario tied to a figure ("as shown in Figure 2").
+  - Taxonomy [P24]: "To mitigate these issues", then four classes of compensation techniques taken from one cited source.
+  - One short paragraph per class [P25-P31]: a present-tense definition verb ("offers", "involves", "alters", "indicates"), an example, then a cited percent gain.
+  - Focal technique [P32-P33]: time delay defined and split into two methods.
+  - One block per prior study [P34-P42]: "{Author} et al. {past verb}", what they built, how they tested it, "They found that", bracket citation at the very end.
+  - Gap [P43]: the technique is "widely recognized as an effective means", "However, a significant drawback", then "Our proposed approach seeks to address".
+  - Differentiation [P44]: three contrasts with prior work ("While Paik et al have previously investigated", "Additionally, we propose", "Unlike many other studies", "we developed our own game").
+- Sentence shapes: openers "Paik et al. implemented incoming delay", "Zander et al. used a", "Kaiser et al. utilized a technique", "Savery et al. tested incoming delay", "They found that, when", "Several studies have shown that". Prior studies are told in active past tense with the authors, then "They", as subject (never "this paper" or a bare citation number); definitions are present; known benefits take "can" plus a percent ("can enhance player accuracy by 2% [7]"). No "we" until [P43]-[P44]. Sentences 20-35 words; each prior study gets 3-8 of them. Parentheses hold abbreviations "(RTT)" and asides "(from a network point of view)". Units are mostly unspaced in this chapter ("25ms", "200ms", "250ms"; but "150 ms" in [P31]).
+- Templates:
+  - {Author} et al. implemented {technique} on {platform} and adjusted it based on {factors}.
+  - They found that {finding}. They also suggested that {extension} might yield a better result [{n}].
+  - Studies have shown that this technique can enhance {outcome} by {x}% [{n}].
+  - However, a significant drawback of this approach is its negative impact on {outcome}, which can degrade {experience}.
+  - While {Author} et al have previously investigated {approach} [{n}], our approach considers not only {X}, but also {Y}.
+  - Unlike many other studies that have evaluated {method} using {existing tools}, we developed our own {artifact}.
+- Quotes: "The study found that their implementation of time-delay led to an increase in fairness among players [17]." [P38] | "Our proposed approach seeks to address both fairness and response time concerns" [P43] | "Time delay has been known to help reduce inconsistencies in teleoperation applications as well." [P42]
+### Methodology and system
+- Moves in order (Chapter 3, [P45]-[P166]; the two studies run through the same sequence):
+  - Chapter opener [P45]: "This chapter presents the methodology", naming "3 primary sections" after a colon.
+  - Hypotheses [P46-P52]: three predictions in future tense ("will result in"), each paired with a conceptual sketch ("Figure 6 depicts the hypothesis that").
+  - Why two studies [P53-P55]: risk first, then design ("may be detrimental", "Therefore, we first evaluate"); one study per construct.
+  - Game per study [P56-P64], [P124-P133]: what the game is, the engine, which hypotheses it tests, rules, scoring, controls, on-screen text, a video link.
+  - Latency machinery [P65-P76], [P134-P144]: input-queue simulation, fixed delay, the adaptive trigger (ray casts), activation variants (gradual, instant, keep on/off).
+  - Harness [P77-P99], [P145-P149]: configuration files and log files as bulleted glossaries introduced by "They are:".
+  - Conditions and measures [P100-P108], [P150-P159]: condition groups keyed to a table, round count and length, the two post-round questions quoted as bullets.
+  - People and procedure [P109-P119], [P160-P163]: credit to the team that ran the study, recruitment, consent, demographics survey, reaction test, practice, rounds, session length.
+  - Hardware [P120-P122], [P164-P166]: named parts, monitor refresh rate, and measured input latency (n, mean, low, high, standard deviation).
+- Sentence shapes: openers "Zombiefield is a single player", "A logging system was developed", "Players played fixed length rounds.", "Users were recruited from majors", "To simulate fixed time delay", "In Last Stand, the activation". The game and system are in present ("The server runs", "Zombiefield has"), the procedure in past passive ("were asked", "was measured", "was approved"), with drift inside a sentence ("is a single player game, where player had to survive"). "we" appears only for design choices ("we chose a semi-auto DMR"). Scene-setting openers are common ("In Zombiefield,", "For our study,", "During the study,"). Many 6-12-word declaratives ("The client framerate is uncapped."). Parentheses label things: "(local)", "(networked)", "(within a few seconds)", "(Row 2,3)", "(Yes/No)". Digits even below ten ("3 primary sections", "4 files"). Articles are often dropped ("When player kills any zombie"); do not copy.
+- Templates:
+  - This chapter presents the methodology used to conduct our study, focusing on {n} primary sections: {a}, {b} and {c}.
+  - Figure {n} depicts the hypothesis that {condition A} will provide improved {measure} over {condition B}.
+  - To test our hypothesis, we conducted {n} separate user studies.
+  - {Game} is a {genre} developed with {engine} to study {technique}.
+  - After the round ended, players were asked two questions regarding their experience in that round.
+  - The input latency of the hardware was measured {n} times, yielding an average latency of {x} ms.
+- Quotes: "Our goal with Zombiefield was to test hypothesis 2 and 3." [P56] | "As Zombiefield is a single player game, we had no way of assessing fairness." [P75] | "The user study for Last Stand was approved by the IRB." [P160] | "A logging system was developed to collect performance data in the back end" [P94]
+### Results (analysis)
+- Moves in order (Chapter 4, [P167]-[P193]):
+  - Chapter opener [P167-P168]: "This chapter presents an analysis of user studies", listing four aspects after a colon.
+  - Demographics per study [P169-P171]: N, exclusions, table pointer, how to read the table, age with (M, SD) and range, gender counts, self-rated skill, reaction time.
+  - Experience, study 1 [P172-P174]: a mean-with-interval line plot described at length, a one-sentence reading, then a CDF of the same measure read by line position.
+  - Experience, study 2 [P175]: the same plot "but refer to the Last Stand game", a reading, then "This suggests that".
+  - Fairness [P176-P181]: scope sentence, then accuracy and score as left/right panel pairs (unfair baseline left, technique right), read as "a noticeable difference" against a "small" one.
+  - Variants [P182-P186]: abrupt against smooth per study; the mixed result is hedged and given a mechanism ("This could be attributed to").
+  - Against prior work [P187-P191]: a prior study's plot set beside the paper's own, closing with "Both studies show".
+  - Summary [P192-P193]: findings restated in past tense ("improved", "enhanced"), ending on a "This suggests that" generalization.
+- Sentence shapes: openers "Figure 16 shows the cumulative", "The X axis shows the", "The green line represents fixed", "In Figure 18, player accuracy", "From the graph adaptive time", "This suggests that adaptive time". The figure, axis, line or graph is the subject, in active voice or "is shown"; "we" appears twice only ("we can evaluate fairness", "we had different types"). Present for what a plot shows, past for what players did ("they reported a better QoE"). Sentences 11-27 words. The plot gets more sentences than the finding (in 4.2.1 about 5 to 1). Fronted phrases often lack the comma ("From the graph adaptive", "Based on the results adaptive"). Parentheses carry colors and panels: "(green)", "(blue)", "(left)", "(right)". The only numbers are latency levels and the interval level.
+- Templates:
+  - Figure {n} illustrates {measure} across {levels} for both {condition A} and {condition B}.
+  - The X axis shows {factor}, and the Y axis shows {measure} where a higher score means {meaning}.
+  - The {color} line represents {condition A} and the {color} here represents {condition B}.
+  - From the graph {condition} provides better {measure}, as per the mean values for {range}.
+  - Figure {n} shows results for similar conditions as Figure {m}, but for {measure B} instead of {measure A}.
+  - This suggests that for {higher levels}, {variant A} may be preferable over {variant B}.
+- Quotes: "The plot shows mean QoE value with a 95% confidence interval." [P172] | "However, the difference between the two is less noticeable at 100 ms." [P185] | "Both studies show an increase in fairness as the performance difference diminished." [P191] | "Numeric values are means with standard deviation in parentheses." [P169]
+### Discussion
+- No section with this name. Its work is spread out: interpretation rides at the end of results paragraphs ("This suggests that" [P175], "This could be attributed to" [P186]); 4.5 Comparison with Previous Work [P187-P191] sets the paper's plot beside a prior study's; 4.6 Summary [P192-P193] restates the findings.
+- Template: Our findings related to {construct} in {study} can be directly compared with a study done by {Author} et al. Quote: "Our findings related to fairness in Last Stand can be directly compared with a study done by Zander et al." [P187]
+### Limitations
+- Moves in order (subsection 4.7, one paragraph, [P194]):
+  - Main limit: the scale that was not tested ("more than two players"), then what that implies for commercial game modes.
+  - Simulated conditions: what was simulated and which network effects were left out.
+  - Confound: a skill gap between paired players, "which caused unfairness".
+  - Narrow stimulus: one weapon type, then one map, joined with "Moreover, we also had only one".
+- Sentence shapes: openers "One of the main limitations", "In large commercial game modes", "Network conditions used in both", "In Last Stand, there were", "Our studies used a certain", "Moreover, we also had only". Six sentences at the end of the analysis chapter; each is a plain active admission with "we" plus a negative ("couldn't", "did not implement", "only one"); past tense; no defence of the choice and no pointer to future work. One parenthesis of examples, "(ie. snipers, rocket launchers, throwables, crossbow etc.)". No numbers.
+- Templates:
+  - One of the main limitations of our study is that we couldn't test {technique} in {scenario}.
+  - {Conditions} used in both studies were simulated, and we did not implement {a}, {b} or {c}.
+  - In {study}, there were instances where {confound}, which caused {problem}.
+  - Moreover, we also had only one type of {stimulus} designed which only promoted {behavior}.
+- Quotes: "we did not implement network jitter, packet loss or dynamically changing latency" [P194] | "adaptive time delay might need to be managed differently" [P194]
+### Conclusion and future work
+- Moves in order (Chapter 5, [P195]-[P198]; Chapter 6, [P199]-[P207]):
+  - Problem restated [P195]: one sentence on the harm, then the existing technique and its cost.
+  - Proposal restated [P196]: "We propose" again, in present tense, then "This has the potential to".
+  - Studies recapped [P197-P198]: one passive sentence per study with its N ("A 38 person study was conducted"), then the procedure in two sentences.
+  - Findings [P198]: three directional findings ("suggests that", "show improved fairness", "performs slightly better"), no values.
+  - Future-work bridge [P199-P202]: "promising results", "However, its effectiveness can be further evaluated", then three bulleted horizons (short, medium, long term).
+  - Short and medium term [P203-P205]: each paragraph restates what the studies did, names the weak point, then proposes with "can" or "could".
+  - Long term [P206-P207]: other game genres, then combining with techniques the studies left out.
+- Sentence shapes: openers "Network latency significantly impacts player", "We propose adaptive time delay", "A 38 person study was", "After analyzing the result, we", "In both of our studies,", "Our long-term goal can be". The conclusion mixes present (problem, proposal) with past passive (studies); future work is active "we"/"our" plus a modal ("We can further evaluate", "We could use", "could be combined with"). Sentences range from 7 to 35 words. No statistics, only the two Ns and design values ("over 2 seconds"). No parentheses.
+- Templates:
+  - {Factor} significantly impacts {experience} degrading {quality A} and {quality B} in {domain}.
+  - A {n} person study was conducted with {game} to evaluate {technique} with {manipulation}.
+  - Analysis of our result suggests that {technique} can make {outcome} better for both studies over {baseline}.
+  - After analyzing the result, we found that {variant} performs slightly better than the other techniques, in terms of {measure}.
+  - In future work, this {method} can be further improved by {action}, to {purpose}.
+  - Our long-term goal can be to test the effectiveness of {technique} for other {domains}.
+- Quotes: "Adaptive time delay in both studies showed promising results." [P199] | "Our implementation of adaptive smooth is linear." [P203] | "We did not use any other latency compensation techniques in our studies." [P207] | "figuring out different ways of implementing adaptive time delay effectively could be a possible future work" [P206]
+## B. Results reporting
+- Bringing in a figure, step by step: (1) "Figure N" is the subject of shows/illustrates/compares and names the measure and conditions; (2) the axes; (3) the statistic drawn (mean, 95% interval); (4) colors or left/right panels; (5) a one-sentence reading of direction, sometimes as its own paragraph; (6) "This suggests that" or "indicating that" ties the direction to the construct. Later figures come in by analogy to earlier ones; a table gets one pointer sentence.
+  - Example 1: "Figure 16 shows the cumulative distribution function (CDF) of QoE." then "The green line is mostly to the right throughout the CDF range, which means player experience was better for adaptive time delay" [P174]
+  - Example 2: "In Figure 18, player accuracy is shown as a mean with a 95% confidence interval." then "The X axis is latency and the Y axis is accuracy as percentage." [P178]
+  - By analogy (body sentence extracted among the captions, no P#): "Figure 24 is similar to Figure 23 but with regular time delay enabled." Table: "Table 3 summarizes the demographics of the users analyzed." [P169]
+- Formats used (each quoted once); absent are p-values, test statistics, effect sizes, numeric intervals and any outcome mean in prose:
+  - Descriptives, unspaced, after a rounded value: "The average age was 20 (M=20.2, SD=3.8) years" [P169]; "about 24 years (M=24.6, SD=4.9)" [P170]
+  - Range and counts: "ranging from 17 to 37 years" [P169]; "16 of them were male, 6 were female with 1 non-binary" [P170]; exclusions "3 user sessions were discarded" [P169]
+  - Interval named, never given as values: "mean QoE value with a 95% confidence interval" [P172]; "with 99% confidence interval" for the prior study's plot [P189]
+  - Condition levels with a spaced unit: "0 ms, 50 ms, 100 ms, and 150 ms" (Figure 15 sentence, no P#); "a fixed 200 ms of latency" [P179]; scale anchors "(1 low to 5 high)" [P169]
+  - Apparatus latency in the method: "an average latency of 31.27 ms" and "with a standard deviation of 3.5 ms" [P166]; prior-work gains "player performance by 50% [14]" [P29]
+- Tense, person, hedging: present for the plot ("shows", "represents", "provides"), past for players and for the summary ("reported", "scored", "improved"). Subjects are the figure, the line, "the player with higher latency"; almost no "we". Hedges: "This suggests that", "may be preferable", "may slightly enhance", "could be attributed to", "mostly", "largely unchanged". "significantly" is used without a test ("had significantly lower accuracy").
+- Around a number: before it, the condition is fixed by its level ("In the case where one player had no latency and the other had a fixed 200 ms of latency"); after it, a direction word ("better", "lower", "less noticeable") and an "indicating that" clause. The size of a difference is never stated.
+- Number load: outcome values live only in figures (means with interval bars, one CDF); tables hold conditions and demographics; prose carries figure numbers and latency levels. A typical results sentence has 0 or 1 number; about 10 of roughly 55 sentences in 4.2-4.6 name a latency level (rough). Most number-dense prose sentence: "The average age was 20 (M=20.2, SD=3.8) years, ranging from 17 to 37 years and 36 of them were male with 6 female." [P169]
+## C. Characteristic words
+- 1. "However," as the sentence-initial pivot (about 10 times): "However, its effectiveness can be further evaluated." [P199] || 2. "This suggests that": "This suggests that adaptive time delay enhances the overall player experience." [P175]
+- 3. "has the potential to/of": "has the potential to improve QoE even further" [P14] || 4. "promising results": "Adaptive time delay in both studies showed promising results." [P199]
+- 5. "As a result,": "As a result, client 1 will see the NPC in an older position" [P22] || 6. "By doing so,": "By doing so, both players have a level playing field" [P139]
+- 7. "was achieved by": "This was achieved by doing two separate case studies." [P12] || 8. "on the other hand": "Instant activation, on the other hand, can be used" [P75]
+- 9. sentence-final "as well": "This is true for Last Stand as well" [P203] || 10. "further" with can/to: "to further improve player experience and fairness" [P207]
+- 11. "regarding": "two questions regarding their experience in that round" [P104] || 12. "Afterwards" (no comma): "Afterwards they played 21 rounds with each other" [P163]
+- 13. "enhance": "can enhance player accuracy by 2% [7]" [P26] || 14. "mitigating" / "To mitigate": "mitigating the effect of sudden change in latency" [P75]
+- 15. "indicating that": "indicating that adaptive time delay helps make the game fairer" [P180] || 16. "especially": "especially at the higher latency ranges" [P175]
+- 17. "over" as the comparison word: "improved player QoE over fixed time delay" [P14] || 18. "significantly" with no test: "those with higher latency scored significantly lower" [P181]
+- 19. "slightly": "performs slightly better than the other techniques" [P198] || 20. people nouns in rotation, "players" most often: "Players played fixed length rounds." [P104]; "had 38 users" [P14]; "38 participants completed the study" [P169]
+## D. Against the reference profiles
+- Short sentences (share) | matches student | frequent sentences of 10 words or fewer in the method: "The client framerate is uncapped."; "All 3 have different speed and health."
+- "we" per 1k words | matches advisor | about 33 uses in roughly 9,400 words, about 3.5 per 1k (hand count, rough)
+- "our" per 1k words | matches neither | about 31 uses, about 3.3 per 1k, below both; "our" does not outnumber "we" here (rough)
+- Past-tense verb share | matches student | prior work, procedure and summary are all past ("implemented", "were recruited", "improved"); judged by reading, not counted
+- Related work tense | matches student | "Paik et al. implemented"; "Zander et al. used"; "They found that"
+- Hedges per 1k | matches student | about 55 ("may", "might", "could", "suggest", "potential"), about 6 per 1k, lower than both (rough)
+- Subordinator-initial sentences | matches advisor | about 20 of roughly 470 sentences, about 4% (rough): "As Zombiefield is", "Although the main game had", "When the health reaches zero"
+- Transition-initial sentences | matches neither | above both: about 30 of roughly 470, about 6% (rough); "However," alone about 10
+- "since" per 1k | matches student | zero uses; cause is carried by "As", "due to" and "This is because"
+- "while" per 1k | matches neither | about 9 uses, roughly 1 per 1k, below both
+- Citation rate per 1k | matches student | about 30 bracketed numbers, about 3 per 1k, lower than both; nearly all in chapters 1-2
+- Oxford comma share | matches neither | about 11 of 30 lists, under 40% (rough): "walk, sprint and lean" against "game features, controls, and instructions"
+- Spaced units per 1k | matches neither | about 30, roughly 3 per 1k (an advisor-like rate), but the form is mixed: "26.2 ms", "360 Hz" against "25ms", "60hz"
+- "ms" / "milliseconds" per 1k | matches student | about 33 "ms" against 2 "milliseconds" ("Reaction time is in milliseconds.")
+- Decimals per 1k | matches neither | 15 decimals in the whole text, about 1.6 per 1k; none belongs to an outcome measure
+- Headline N | matches neither | digits only: "had 38 users"; "A total of 23 users participated"; "A 38 person study"
+- Person noun | matches student | "players" for study subjects ("players were asked two questions"); "users" for the Ns and recruitment ("Users were recruited"); "participants" in demographics
+- Descriptives | matches advisor | unspaced: "(M=20.2, SD=3.8)", "(M=24.6, SD=4.9)"
+- Effect sizes | matches advisor | none, and no inferential test anywhere
+- Caption style | matches student | fragment with final period: "Figure 10: Last Stand screenshot."; results captions run 10-17 words
+- Definition before use | matches student | axes, colors and "CDF" are explained inside the figure paragraph, right after "Figure 16 shows"
+- Conclusion future work | matches neither | a separate chapter in three horizons; "We can further evaluate", "could be a possible future work"
+- Roadmap | matches neither | a colon and five sentences: "Chapter 3 details how we conducted both of our user studies."
+- Method sentence about the design | matches student | past-tense "we": "To test our hypothesis, we conducted two separate user studies."
+## E. If a writer with the advisor's habits imitated this paper
+- 1. They would report prior work in present tense with the citation after the name. This paper uses past tense, keeps the authors and then "They" as subject, and puts the bracket number at the end of the block ("might yield a better result [19].").
+- 2. They would write "Thirty-eight (38) users". This paper gives digits only: "The Zombiefield user study had 38 users"; in the conclusion "A 38 person study was conducted".
+- 3. They would say "users" throughout. This paper says "players" for the people in the study ("players were asked two questions", "they reported a better QoE"), "users" for the Ns, "participants" in demographics.
+- 4. They would write a short caption with no final period. Every caption here ends with a period, and results captions name both comparisons and both panels: "Figure 19: Score for no delay versus fixed delay (left) and adaptive time delay versus fixed delay (right)."
+- 5. They would open causal sentences with "Since". This paper never uses "since"; it writes "As" ("As the queue can dynamically take in any latency"), "due to" and "This is because".
+- 6. They would define the measure in its own sentence before the figure paragraph. This paper explains axes, colors and the statistic inside the figure paragraph, straight after "Figure N shows".
+- 7. They would end the conclusion with "Our future work is to ... Other future work could ...". This paper gives future work its own chapter in short, medium and long term; each paragraph restates a study choice, then "We can" or "could".
+- 8. They would write a one-sentence, semicolon-joined roadmap. This paper writes "This report is structured as follows:" and five sentences with a new verb each ("offers", "details", "presents", "encapsulates", "talks about").
+## F. Register and word choice
+- Academic vocabulary (plainer word in brackets):
+  - utilization [use]: "The utilization of time-delay as a latency compensation technique" [P43]; utilized [used]: "Kaiser et al. utilized a technique for implementing time-delay" [P37]; encapsulates [sums up]: "Chapter 5 encapsulates our key discoveries and insights." [P15]
+  - mitigate [reduce]: "To mitigate these issues, various latency compensation techniques are introduced" [P24]; detrimental [harmful]: "Frequent change in latency may be detrimental to player experience." [P53]; dissipating [fading]: "with the delay dissipating after the enemy left" [P102]
+  - replenished [refilled]: "players health and ammo is replenished" [P126]; propagates [sends]: "the server propagates the configs to the clients" [P139]; attributed to [caused by]: "This could be attributed to the adaptive smooth mechanism" [P186]
+  - diminished [shrank]: "as the performance difference diminished" [P191]; evidenced by [shown by]: "as evidenced by the more balanced scores among players" [P181]; persist [continue]: "under the assumption that their current behavior will persist" [P26]
+  - yielding [giving]: "yielding an average latency of 26.2 ms" [P122]; detract from [hurt]: "can cause confusion and detract from the user's" [P23]; preferable over [better than]: "may be preferable over abrupt adaptive time delay" [P185]
+- Nominal style: "The utilization of time-delay as a latency compensation technique" [P43]; "desynchronization between the player's actions and the game's state" [P8]; "inconsistencies and inaccuracies in the game world" [P8]; "a gradual introduction of time-delay as well as an immediate activation" [P44]; "an evaluation of the impact of time delay on the fairness" [P150]; "the incompleteness of the testing play or inactivity during the testing play" [P169]; "Prior to the implementation of local lag or incoming delay" [P42]; "the adjustment of shot timings" [P186]
+- Plain spots: "we couldn't test our technique in scenarios where more than two players are on the map" [P194]; "Finally, chapter 6 talks about possible future work regarding adaptive time delay." [P15]; "We can also try out different weapon types" [P205]
+- Verbs (a), what the study or authors do: evaluate, propose, build, conduct, implement, use, test, simulate, develop, assess. "where we evaluated improvement in player quality of experience (QoE)" [P12]; "We then built a multiplayer first-person shooter game called Last Stand" [P12]; "we conducted two separate user studies" [P53]; "we implemented ways of simulating latency conditions in game" [P135]
+- Verbs (b), what the data show: show, represent, provide, suggest, indicate, improve, enhance, illustrate, compare, report. "The left graph shows that" [P181]; "Smooth adaptive time delay provides the best QoE" [P183]; "Results suggest that adaptive smooth provides better QoE than the other methods." [P203]; "the graph on the right indicates that adaptive time delay improves fairness in gameplay" [P181]
+- One-sentence fingerprint:
+  - "From the graph adaptive time delay provides better QoE, as per the mean values for latencies above 50 ms." [P173]
+  - "As Zombiefield is a single player game, we had no way of assessing fairness." [P75]
+  - "Overall, while adaptive smooth may slightly enhance QoE, it may have reduced game fairness." [P186]
+  - "Gradual or smooth adaptive time delay increases player latency slowly, mitigating the effect of sudden change in latency." [P75]
+  - "Adaptive time delay in both studies showed promising results." [P199]

@@ -30,6 +30,7 @@
   suggestion: Write it out (do not, cannot, it is).
   why: The authors never use contractions.
 - id: VOICE-PUNCT-004
+  exempt_roadmap: true
   level: SHOULD
   severity: warning
   type: occurrence
@@ -297,6 +298,7 @@
   suggestion: Capitalize the main words of every heading.
   why: Both authors use title case for section headings.
 - id: STRUCT-005
+  exempt_roadmap: true
   level: SHOULD
   severity: warning
   type: metric
@@ -317,6 +319,7 @@
   suggestion: Split it at the next idea.
   why: The authors' paragraphs rarely exceed 250 words.
 - id: STRUCT-007
+  exempt_roadmap: true
   level: SHOULD
   severity: info
   type: metric
@@ -333,6 +336,58 @@
   message: One-sentence paragraph.
   suggestion: Merge it with its neighbour unless it is the roadmap or a list lead-in.
   why: One-sentence paragraphs are uncommon outside the roadmap.
+- id: VOICE-REG-001
+  level: SHOULD
+  severity: warning
+  type: structure
+  check: register
+  min_doc_words: 1500
+  limits:
+    word_len_mean:
+      name: Average word length (letters)
+      lo: 4.81
+      hi: 5.54
+      low: 'The words are shorter than in any paper by the authors: the text is over-simplified. Keep the field''s terms and the authors'' ordinary
+        academic words (performance, significantly, participants, evaluation).'
+      high: ''
+    long_word_share:
+      name: Share of words with 7 or more letters
+      lo: 0.25
+      hi: 0.36
+      low: 'Too few long words: write in the authors'' academic register, not in simplified English.'
+      high: ''
+    flesch:
+      name: Flesch reading ease
+      lo: 25.09
+      hi: 48.36
+      low: ''
+      high: The prose is simpler than any paper by the authors (their median is about 39). Use fuller sentences and their academic vocabulary;
+        do not shorten every word and clause.
+    nominalization_rate:
+      name: Nominalizations per 1k words
+      lo: 26.82
+      hi: 83.56
+      low: 'Too few nominalizations (the authors'' median is about 49 per 1k words: performance, evaluation, improvement, degradation). Do not
+        turn every noun phrase into a verb clause.'
+      high: ''
+    pos_num:
+      name: Numbers per 100 words
+      lo: 1.27
+      hi: 5.02
+      low: ''
+      high: Too many numbers in the running text (the authors' median is about 3 per 100 words). State the key values and leave the rest to the
+        figures and tables.
+    pos_adj:
+      name: Adjectives per 100 words
+      lo: 6.25
+      hi: 11.89
+      low: 'Too few adjectives (the authors'' median is about 8 per 100 words: higher, lower, significant, average, different). Describe conditions
+        and effects as they do.'
+      high: ''
+  message: Register outside the authors' range.
+  suggestion: 'Match the authors'' register: neither simplified nor ornate.'
+  why: 'Each limit is the 2.5th or 97.5th percentile of the authors'' own papers (147 works). Drafts written to ''plain words'' rules overshoot:
+    93% of the LLM imitation drafts break at least one of the six limits, against 13% of the authors'' papers.'
 - id: TELL-LEXI-001
   level: MUST
   severity: error

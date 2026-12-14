@@ -1,10 +1,10 @@
 export const meta = {
   name: 'style-research-v2',
   description: 'Lean re-run: research evaluator methods, LLM tells + feedback design, modular paper-writer architecture, figures/Claypool advice/CHI PLAY',
-  phases: [{ title: 'Research', detail: '4 capped researchers, reports written incrementally to H:/Project Clay/research' }],
+  phases: [{ title: 'Research', detail: '4 capped researchers, reports written incrementally to H:/Project Clay/Clay/research' }],
 }
 
-const ROOT = 'H:\\Project Clay\\research'
+const ROOT = 'H:\\Project Clay\\Clay\\research'
 const CONTEXT = `
 PROJECT CONTEXT:
 We are building a modular "paper writer" Claude skill + a Python evaluator for a games/HCI PhD student at WPI and their advisor

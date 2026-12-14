@@ -568,3 +568,145 @@ Checks: no em dashes, no detector talk, and 9 of 10 quotes found.
 | Overall | about 76% |
 
 **Next:** the end-to-end test on Opus.
+
+## 2026-12-13 and 2026-12-14
+
+### Layout (user's decision)
+
+`Clay/` is the repository and holds everything that belongs to Clay. Papers written with it live outside the repository, in a sibling folder `Papers/<paper>/`, and are not published. The end-to-end test paper is called "the private test paper" in every public file.
+
+### End-to-end test, first result
+
+- A complete paper (about 5,000 words, 8 sections, 7 figures, 3 tables) was written with LexiClay from the data of an unpublished user study.
+- The student voice passed on the sealed model, but the advisor voice did not (0.78 against the bar of 0.90), and the blend was under 0.95.
+- **User:** each author must reach 90% on the sealed model, and the evaluator is to be fixed where it misleads.
+
+### Evaluator: format parity (`ingest.py`, `features.py`, `embed.py`, `models.py`)
+
+**Finding.** The authors' papers are parsed from PDFs, while drafts and LLM negatives are parsed from LaTeX or Markdown. The two forms differed in ways that are unrelated to style:
+
+| Difference | Genuine papers (PDF) | Drafts (LaTeX, Markdown) |
+|---|---|---|
+| Curly quotes and apostrophes | 49 per 100,000 characters | 0 |
+| `REF` and `MATH` tokens | 0 | 47 and 58 per 10,000 words |
+| Paragraphs that open "Figure 3 shows ..." | dropped as captions | kept |
+| Line-numbered review manuscripts | one block per line; 2,470 of about 4,900 words lost | not affected |
+
+`raw_curly_quotes` was a model feature. The finding started from a count that seemed to show the authors never use possessives; the count had looked only for straight apostrophes (with curly ones: 1.8 to 2.8 per 1,000 words for all authors).
+
+**Fixes.**
+
+- `norm_typo()` maps curly quotes, primes, the backtick, the minus sign, the en dash and hyphen variants to ASCII, one for one, before the vector features, the character features and the embeddings.
+- `raw_curly_quotes` is excluded from the models.
+- LaTeX ingest renders `\ref` as a number, `\autoref` and `\cref` as "Figure 1", `\cite{a,b}` as "[1, 2]", and inline math as a PDF shows it (`MATH` only for long formulas); `\input` is expanded three levels deep.
+- PDF ingest merges single-line blocks back into paragraphs when at least half of the text blocks are single lines, and treats "Figure 3 shows ..." as body text ("Fig. 3. Title" stays a caption).
+- Mathematical alphanumeric characters are normalized (NFKC).
+
+**Rebuild** (`logs/rebuild_20261214.sh`, exit 0): 506 documents parsed again, copy guard index rebuilt, 1,122 files embedded again, dev and sealed models retrained, profiles, lexical lists, advice calibration and rules rebuilt.
+
+**Check.** The LaTeX and the PDF of the same paper give a word-sequence similarity of 0.984 (digits masked) and the same scores (blend 0.937 and 0.935).
+
+**Validation after the retrain** (held out by work family):
+
+| Model | Student doc AUC | Advisor doc AUC | Blend doc AUC | Blend EER | Blend AUC vs LLM imitation |
+|---|---|---|---|---|---|
+| Dev | 0.992 | 0.983 | 0.994 | 0.012 | 0.763 |
+| Sealed | 0.991 | 0.983 | 0.994 | 0.042 | 0.867 |
+
+### Evaluator: attribution, word habits, gap
+
+- `python -m clayvaluator attribute`: sentence occlusion with the full stacked model (logit of the chunk minus the logit without the sentence), plus per-word contributions of the two character n-gram classifiers. About 20 seconds for a paper.
+- `python -m clayvaluator habits`: builds `models/habits.json`, the rates per 1,000 words of about 35 small word habits, with the 10th, 50th and 90th percentile of the student's first-author papers (19 documents) and of the advisor and lab papers from 2018 on (73 documents). The score report now has a section "Word habits outside the authors' ranges".
+- `python -m clayvaluator gap`: dev score minus sealed score on the same texts. On 10 skill test outputs: +0.047 student, +0.112 advisor, +0.073 blend (`validation/results/gap_tests_20261214.csv`). The gap is +0.016 when the dev advisor score is at least 0.94 and 0.12 to 0.24 for mid-range text. Module 11 now asks for a dev advisor score of at least 0.96 in every section.
+
+### Deep read of all 159 works
+
+- **User:** read all papers closely; where the style changed over time, later papers win.
+- Pilot: 2 works on Opus at max effort (about 292k tokens, 29.9 minutes).
+- A run with one model at max effort for all 159 works ended at the 5-hour usage limit with 3 works done (1.43 million tokens).
+- Tiered run (`workflows/deep-read-tiered.js`): 154 of 154 works, 12.1 million tokens, 32.7 minutes, no failures.
+
+  | Tier | Papers | Works | Model, effort | Input |
+  |---|---|---|---|---|
+  | 1 | Student first-author | 7 | Fable, high | full text, 4 figures |
+  | 2 | 2022 and later | 25 | Sonnet, high | full text, 2 figures |
+  | 3 | 2015 to 2021 | 38 | Sonnet, medium | full text |
+  | 4 | Before 2015 | 84 | Haiku, medium | voice notes only |
+
+- Output: `analysis/anatomy/voice/<doc>.md` for all 159 works and `analysis/anatomy/<doc>.md` for 82 works.
+- Synthesis (11 agents, about 696k tokens, 8.8 minutes): 8 tally agents (Sonnet for the two newest groups, Haiku for the rest) merged the notes into 266 recurring habits; one Sonnet agent compared them with the skill (34 habits already covered, 15 changes proposed); two Sonnet agents tried to refute each change against the notes (5 kept, 5 corrected, 5 dropped).
+- The 10 surviving changes, applied to the modules by one Sonnet agent and reviewed by a second (about 194k tokens, 4.5 minutes; the review fixed 3 problems):
+  - results prose names the x-axis breakpoints and leaves the y-values to figures and tables (module 03);
+  - at most one or two headline tests in the prose, the rest in one table (module 03);
+  - "ms" with a space in both voices for lab papers from 2024 on; spelled-out "milliseconds" is the lab's 2022-2023 form (module 06);
+  - "Future work could ..." in both voices; "Our future work is to ..." is the older lab form (modules 06 and 07);
+  - a recipe for papers that propose a network mechanism (module 01);
+  - actor nouns for papers without human subjects (module 06);
+  - the default outline for lab network and tool papers has no stand-alone Discussion (module 05);
+  - related-work tense for the student: past for findings, present for what a technique does (module 08);
+  - tool and demo titles use a spaced hyphen (module 05);
+  - the paired form of the headline N, "Thirty-five (35) participants", is also the student's (module 06).
+
+### Revision of the private test paper
+
+Scores of the whole paper:
+
+| Text | Model | Student | Advisor | Blend |
+|---|---|---|---|---|
+| First complete draft | sealed (retrained) | 0.976 | 0.749 | 0.885 |
+| First complete draft | dev | 0.987 | 0.862 | 0.937 |
+| After round 1 | dev | 0.980 | 0.939 | 0.964 |
+| After round 2 | dev | 0.971 | 0.963 | 0.968 |
+| After round 2 | sealed, the one read | 0.945 | 0.933 | 0.940 |
+| After round 3 (final text) | dev | 0.982 | 0.962 | 0.974 |
+| After round 3 (final text) | sealed, second read | 0.969 | 0.936 | 0.956 |
+
+- A first attempt (8 writers at max effort) ended at the usage limit with nothing saved (about 668k tokens).
+- **Round 1:** 8 section writers (Fable, high), each followed by a claim checker (Sonnet, medium); 16 of 16 agents finished; about 900k tokens; 10.3 minutes. 7 of 8 sections accepted. The discussion was rejected (student score under 0.90) and the original kept. The checkers restored hedges and removed added words in 4 sections.
+- **Round 2:** 4 writers and 4 checkers on the 4 weakest sections; about 487k tokens; 9 minutes. Method accepted. Results gained advisor voice and lost student voice, so the round 1 and round 2 texts were mixed by paragraph.
+- **Round 3, no model tokens:** a script loads the dev model once and tries paragraph mixes of the two results versions (33 mixes, about 12 minutes). The best mix raised the lowest student chunk from 0.89 to 0.96 with the advisor score unchanged.
+- **Bars at the first sealed read (after round 2):** each author at least 0.90: met (0.945 and 0.933). Blend at least 0.95: missed by 0.010.
+- **Second sealed read (user's approval, "sorry allow all"):** round 3 was chosen on dev only, and the rule is one sealed read, so the permission system blocked the second read until the user allowed it. The final text scores student 0.969, advisor 0.936, blend 0.956 (90% interval 0.944 to 0.968; percentile 66.7 among the authors' papers). `target.met` is true: all three bars, inside the genuine band, copy guard ok. Lowest chunk on sealed: advisor 0.86, student 0.94. Two reads make the sealed score a little less independent; the text between the reads was chosen without it.
+- Mechanical checks on the final text: `check_revision.py` OK for every revised section, `check_paper.py` 0 errors, copy guard ok.
+- Word habits of the first draft outside the authors' ranges: ", so" 3.1 per 1,000 words (authors 0 to 0.4), "it" 5.1 (0.6 to 3.4), "each" 8.2 (advisor 1.8 to 5.2), "we" 0.5 (1.5 to 6.1), numbers in running text 86.5 (21 to 50).
+
+### ClayMark, the PDF marker (`marker/claymark/`, skill module 12)
+
+- **User:** a third module that takes a PDF, marks the parts that deviate from Clay on a new copy of the PDF, and suggests new words, sentences, paragraphs and sections, figures included.
+- `python -m claymark mark <pdf> --out <dir>` writes `marks.json`, `marks.md`, `report.json`, `suggestions.json`, `text/<section>.txt` and `figures/*.png`; the skill (module 12) fills `suggestions.json`; `python -m claymark render <pdf> <dir>` writes the marked PDF with report pages.
+- Marks: sentence (highlight), word (squiggle), rule (underline), paragraph (margin line), section (note), figure and table (dashed box). Defaults: a sentence needs a log-odds effect of at least 0.40; at most 30% of a section; chunks at 0.95 or above are left alone; labels under 6 pt and captions under 6 words are flagged.
+- Tests: the private test paper before revision (37 sentence, 47 word, 4 rule, 7 paragraph, 7 section, 7 figure, 3 table marks; 1 not placed), after round 1 (14 sentence marks) and the final text (3 sentence, 5 word, 2 rule, 1 section marks; 0 not placed); a published two-column lab paper with `--exclude` (91 marks, all on the right lines).
+- Acceptance test: one fresh agent (Sonnet, medium; about 68k tokens) followed module 12 alone, wrote suggestions for 14 sentences, 7 paragraphs and 4 figures and rendered the PDF. It reported 12 problems with the procedure; all were addressed (paragraph numbers from a text index, full rule-mark text, text read out of tables skipped, section text files, figure facts, citation form, working folder).
+- `marker/tests/test_claymark.py`: smoke tests on a PDF built in memory (locate, figure region, annotation); no model needed.
+
+### Skill changes besides the deep-read changes
+
+- `scripts/check_revision.py`: compares an original and a revised LaTeX section (numbers, with an allowance for numbers held by a table; cite keys; labels; refs; inputs; section titles; brace and environment balance; style bans).
+- `scripts/revise_bundle.py --attr`: adds the sentence map and the word-habit table to a writer's bundle.
+- `exemplars/both_<section>.md`: passages that score high for both authors.
+- Module 11: attribution and bundles (Section 2), word habits (5.8), mixing two versions of a section by paragraph (5.9), the claim check by a second agent (6), the dev margin (5.6), one sealed read (8).
+
+### Cost rule (user, 2026-12-14)
+
+"try to save as much token as possible ... delegate easier task to cheaper models." Applied since: mechanical checks are scripts; Fable at high effort only for the hardest writing; Sonnet for mid work; Haiku for old papers and extraction; bundles of about 45 KB; at most 2 scoring runs inside an agent.
+
+### Documents
+
+- The README and `docs/AI_Collaboration/README.md` were written by agents that read the skill first (Fable, high) and checked against a sheet of facts by a second agent (Sonnet, medium). The run took 4 agents, about 446k tokens and 11.2 minutes. Dev scores of the drafts at the second scoring run: README blend 0.366 (student 0.170, advisor 0.660); AI-collaboration page blend 0.344 (student 0.236, advisor 0.506). The scores stay far below a paper's: the topic is software, and the pages hold tables, commands and verbatim prompts. The previous README scored 0.105.
+- Workflow runs since the start: 32, with 27,095,276 subagent tokens. The user wrote 29 prompts. `docs/AI_Collaboration/PROMPTS.md` lists every developer prompt. `docs/index.html` is an illustrated overview with a second view on how AI was used.
+
+**Progress:**
+
+| Part | Done |
+|---|---|
+| Corpus | 100% |
+| Deep read | 100% |
+| Evaluator | 90% |
+| Skill | 92% |
+| PDF marker | 90% |
+| Module tests | 100% |
+| End-to-end test paper | 100% |
+| Docs | 95% |
+| Overall | about 94% |
+
+**Next:** validation plots; hard negatives for the dev model only; rebuilding a held-out published paper end to end.

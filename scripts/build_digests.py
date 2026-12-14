@@ -1,6 +1,6 @@
 """Compact, mechanical digests of the corpus and the anatomies, used as module-writer inputs and as skill content.
 
-    python -I scripts/build_digests.py "H:/Project Clay"
+    python -I scripts/build_digests.py "H:/Project Clay/Clay"
 
 Writes
   analysis/digests/moves_<author>.md            per paper and section: purpose + "[P#] move label | template"

@@ -22,6 +22,14 @@ LIGATURES = {"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\
              "\ufb05": "st", "\ufb06": "st", "\u00ad": ""}
 
 CAPTION_RE = re.compile(r"^\s*(Figure|Fig\.|FIGURE|Table|TABLE)\s*([0-9]+|[IVXL]+)\s*[:.\-—–]?\s*", re.S)
+BODY_START_RE = re.compile(r"^\s*(Figures?|Fig\.|Tables?)\s*([0-9]+|[IVXL]+)(\s*\([a-z]\))?,?\s+[a-z]")
+
+
+def _is_caption(t: str) -> bool:
+    """'Figure 3: Title' and 'Fig. 3. Title' are captions; 'Figure 3 shows the ...' opens a body paragraph."""
+    return bool(CAPTION_RE.match(t)) and not BODY_START_RE.match(t)
+
+
 REF_HEAD_RE = re.compile(r"^\s*((\d+|[IVX]+)\.?\s*)?(references|bibliography|works cited|literature cited)\s*$", re.I)
 ACK_HEAD_RE = re.compile(r"^\s*((\d+|[IVX]+)\.?\s*)?(acknowledge?ments?)\s*$", re.I)
 ABS_HEAD_RE = re.compile(r"^\s*abstract\s*[—–\-:.]?\s*", re.I)
@@ -36,10 +44,15 @@ HEADING_NUM_RE = re.compile(
 UPPER_HEADING_RE = re.compile(r"^[A-Z][A-Z0-9 ,&:\-/']{3,60}$")
 
 
+_MATH_ALNUM_RE = re.compile("[\U0001d400-\U0001d7ff]")
+
+
 def normalize_chars(s: str) -> str:
     for k, v in LIGATURES.items():
         s = s.replace(k, v)
     s = unicodedata.normalize("NFC", s)
+    if _MATH_ALNUM_RE.search(s):  # PDF math italics (U+1D400 block) become plain letters
+        s = _MATH_ALNUM_RE.sub(lambda m: unicodedata.normalize("NFKC", m.group(0)), s)
     s = s.replace("\u2010", "-").replace("\u2011", "-").replace("\u00a0", " ")
     s = s.replace("\u2009", " ").replace("\u202f", " ").replace("\u200b", "")
     return s
@@ -144,6 +157,40 @@ def _is_heading_text(t: str) -> bool:
     return _alpha_ratio(t) > 0.55 or bool(NUM_ONLY_RE.match(t))
 
 
+def _merge_line_blocks(blocks: list[dict]) -> list[dict]:
+    """Rebuild paragraphs when a PDF gives every text line as its own block (line-numbered review
+    manuscripts do). A line joins the paragraph above it when it has the same size and weight, follows
+    closely, is not indented, and the line above runs to the right margin."""
+    text = [b for b in blocks if len(b["raw"]) > 40]
+    if len(text) < 20 or sum(len(b["lines"]) == 1 for b in text) < 0.5 * len(text):
+        return blocks
+    left, right = {}, {}
+    for pno in {b["page"] for b in text}:
+        on = [b for b in text if b["page"] == pno and len(b["lines"]) == 1]
+        if on:
+            left[pno] = collections.Counter(round(b["x0"]) for b in on).most_common(1)[0][0]
+            right[pno] = max(b["x1"] for b in on)
+    out = []
+    for b in blocks:
+        p = out[-1] if out else None
+        if (p is not None and p.get("_ml") and len(b["lines"]) == 1 and p["page"] == b["page"] and b["page"] in left
+                and not re.fullmatch(r"\s*\d{1,3}\s*", b["raw"])):
+            a, z = p["lines"][-1], b["lines"][0]
+            height = max(b["y1"] - b["y0"], 1.0)
+            if (abs(a["size"] - z["size"]) < 0.6 and (a["bold"] >= 0.85) == (z["bold"] >= 0.85)
+                    and -0.5 * height < b["y0"] - p["y1"] < 0.75 * height and b["x0"] <= left[b["page"]] + 3
+                    and p["_x1"] >= right[b["page"]] - 14):
+                p["lines"] = p["lines"] + b["lines"]
+                p["raw"] += "\n" + b["raw"]
+                p["y1"], p["_x1"] = b["y1"], b["x1"]
+                continue
+        nb = dict(b)
+        nb["_ml"] = len(b["lines"]) == 1 and len(b["raw"]) > 40
+        nb["_x1"] = b["x1"]
+        out.append(nb)
+    return out
+
+
 def extract_pdf(path: str | Path, dehyph: Dehyphenator | None = None) -> dict:
     import pymupdf  # local import: heavy
 
@@ -165,7 +212,8 @@ def extract_pdf(path: str | Path, dehyph: Dehyphenator | None = None) -> dict:
             for l in lines:
                 size_hist[round(l["size"], 1)] += l["chars"]
             x0, y0, x1, y1 = b["bbox"]
-            blocks.append(dict(page=pno, y0=y0, y1=y1, h=h, lines=lines, raw=raw))
+            blocks.append(dict(page=pno, x0=x0, x1=x1, y0=y0, y1=y1, h=h, lines=lines, raw=raw))
+    blocks = _merge_line_blocks(blocks)
     if not blocks:
         return dict(title="", abstract="", sections=[], captions=[], acknowledgments="", source=str(path), kind="pdf",
                     n_pages=doc.page_count, scanned=True)
@@ -181,7 +229,7 @@ def extract_pdf(path: str | Path, dehyph: Dehyphenator | None = None) -> dict:
                 or re.fullmatch(r"\s*\d{1,3}\s*", b["raw"]):
             continue
         one = re.sub(r"\s+", " ", b["raw"]).strip()
-        if CAPTION_RE.match(one):
+        if _is_caption(one):
             items.append(("caption", dehyph.text([l["text"] for l in b["lines"]])))
             continue
         # split the block into runs of heading lines and body lines
@@ -359,20 +407,57 @@ LATEX_DROP_ENVS = ("figure", "figure*", "table", "table*", "equation", "equation
                    "CCSXML", "teaserfigure", "displaymath", "eqnarray", "gather", "multline")
 
 
+_MATH_SYMBOLS = {"times": "×", "approx": "≈", "pm": "±", "leq": "≤", "le": "≤", "geq": "≥", "ge": "≥", "neq": "≠",
+                 "sim": "∼", "cdot": "·", "mu": "µ", "alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ",
+                 "Delta": "Δ", "theta": "θ", "lambda": "λ", "eta": "η", "chi": "χ", "sigma": "σ", "tau": "τ",
+                 "rho": "ρ", "pi": "π", "epsilon": "ε", "omega": "ω", "infty": "∞", "rightarrow": "→", "to": "→",
+                 "percent": "%", "ldots": "...", "dots": "...", "ast": "*", "lt": "<", "gt": ">"}
+_REF_WORDS = (("fig", "Figure"), ("tab", "Table"), ("tbl", "Table"), ("sec", "Section"), ("eq", "Equation"),
+              ("alg", "Algorithm"), ("app", "Appendix"))
+
+
+def _math_text(m) -> str:
+    """Inline math as a PDF shows it ('p < .001', 'F(1, 36) = 20.9'); only long formulas become MATH."""
+    t = m.group(1)
+    if t.strip() in ("-", "+", "\\pm"):
+        return " " + {"-": "\u2212", "+": "+", "\\pm": "±"}[t.strip()]
+    if re.search(r"\\(sum|int|prod|begin|left|right|sqrt|lim|binom|over)\b", t) or len(t) > 60:
+        return " MATH "
+    t = re.sub(r"\\[,;:!]|\\ ", " ", t).replace("\\%", "%").replace("~", " ")
+    t = re.sub(r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t)
+    for _ in range(2):
+        t = re.sub(r"\\(text|mathrm|mathit|mathbf|textit|textbf|operatorname|mathcal|hat|bar|tilde|vec)\{([^{}]*)\}", r"\2", t)
+    t = re.sub(r"\\([A-Za-z]+)", lambda k: _MATH_SYMBOLS.get(k.group(1), ""), t)
+    t = re.sub(r"[\^_]\{([^{}]*)\}", r"\1", t)
+    t = re.sub(r"[\^_{}]", "", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _ref_text(m) -> str:
+    """A cross-reference as a PDF shows it: a number, with the word for \\autoref / \\cref."""
+    cmd, label = m.group(1), m.group(2).lower()
+    if cmd in ("autoref", "cref", "Cref"):
+        return next((w for k, w in _REF_WORDS if label.startswith(k)), "Section") + " 1"
+    return "(1)" if cmd == "eqref" else "1"
+
+
 def _strip_latex_inline(s: str) -> str:
     s = re.sub(r"(?<!\\)%.*", "", s)
-    s = re.sub(r"\\(cite|citep|citet|citeauthor|citeyear|nocite)\*?(\[[^\]]*\])*\{[^}]*\}", "[CIT]", s)
-    s = re.sub(r"\\(ref|autoref|cref|Cref|eqref|pageref)\{([^}]*)\}", r"REF", s)
+    s = re.sub(r"\\nocite\*?\{[^}]*\}", "", s)
+    s = re.sub(r"\\(cite|citep|citet|citeauthor|citeyear)\*?(\[[^\]]*\])*\{([^}]*)\}",
+               lambda m: "[" + ", ".join(str(i + 1) for i in range(len(m.group(3).split(",")))) + "]", s)
+    s = re.sub(r"\\(ref|autoref|cref|Cref|eqref|pageref)\{([^}]*)\}", _ref_text, s)
     s = re.sub(r"\\(label|vspace|hspace|setlength|addtolength|index)\*?\{[^}]*\}(\{[^}]*\})?", "", s)
     s = re.sub(r"\\url\{([^}]*)\}", r"\1", s)
     s = re.sub(r"\\href\{[^}]*\}\{([^}]*)\}", r"\1", s)
     s = re.sub(r"\\footnote\{([^{}]*(\{[^{}]*\}[^{}]*)*)\}", "", s)
-    s = re.sub(r"\$[^$]*\$", " MATH ", s)
-    s = re.sub(r"\\\((.*?)\\\)", " MATH ", s)
+    s = re.sub(r"(?<![\\$])\$([^$]+)\$", _math_text, s)
+    s = re.sub(r"\\\((.*?)\\\)", _math_text, s)
+    s = re.sub(r"\\[,;:!]", " ", s)
     for _ in range(3):
         s = re.sub(r"\\(textbf|textit|emph|textsc|texttt|textrm|textsf|underline|mbox|text|uppercase|lowercase|"
                    r"textnormal|bm|mathrm|mathit|small|footnotesize|textsuperscript|textsubscript)\*?\{([^{}]*)\}", r"\2", s)
-    s = s.replace("~", " ").replace("\\&", "&").replace("\\%", "%").replace("\\_", "_").replace("\\#", "#")
+    s = s.replace("~", " ").replace("\\&", "&").replace("\\%", "%").replace("\\_", "_").replace("\\#", "#").replace("\\$", "$")
     s = s.replace("``", "\u201c").replace("''", "\u201d").replace("---", "\u2014").replace("--", "\u2013")
     s = re.sub(r"\\(ldots|dots)\b", "...", s)
     s = re.sub(r"\\[a-zA-Z]+\*?(\[[^\]]*\])?", "", s)
@@ -383,20 +468,22 @@ def _strip_latex_inline(s: str) -> str:
 def extract_latex(path: str | Path) -> dict:
     src = Path(path).read_text(encoding="utf-8", errors="replace")
     lines = src.splitlines()
-    # expand \input / \include of sibling files (one level)
+    # expand \\input / \\include of sibling files (three levels)
     base = Path(path).parent
     out_lines, line_src = [], []
-    for i, ln in enumerate(lines, 1):
-        m = re.match(r"\s*\\(input|include)\{([^}]+)\}", ln)
-        if m:
-            f = base / (m.group(2) if m.group(2).endswith(".tex") else m.group(2) + ".tex")
-            if f.exists():
-                for j, l2 in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-                    out_lines.append(l2)
-                    line_src.append((str(f.name), j))
-                continue
-        out_lines.append(ln)
-        line_src.append((Path(path).name, i))
+
+    def expand(lns, name, depth):
+        for i, ln in enumerate(lns, 1):
+            m = re.match(r"\s*\\(input|include)\{([^}]+)\}", ln)
+            if m and depth < 3:
+                f = base / (m.group(2) if m.group(2).endswith(".tex") else m.group(2) + ".tex")
+                if f.exists():
+                    expand(f.read_text(encoding="utf-8", errors="replace").splitlines(), str(f.name), depth + 1)
+                    continue
+            out_lines.append(ln)
+            line_src.append((name, i))
+
+    expand(lines, Path(path).name, 0)
     title = ""
     m = re.search(r"\\title(\[[^\]]*\])?\{(.+?)\}\s*$", "\n".join(out_lines), re.M | re.S)
     if m:

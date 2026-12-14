@@ -1,6 +1,6 @@
 """Calibrate the statistical advice on the authors' own papers.
 
-    python -m clayvaluator.calibrate --root "H:/Project Clay" [--extra validation/generated/dev ...]
+    python -m clayvaluator.calibrate --root "H:/Project Clay/Clay" [--extra validation/generated/dev ...]
 
 For every interpretable feature (diagnose.FEATURE_ADVICE) and level (whole document, or one
 section type), a profile's band is the 5th-95th percentile of its genuine values. A value outside

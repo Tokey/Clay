@@ -1,6 +1,6 @@
 """Train, validate and save the style models.
 
-    python -m clayvaluator.train --root "H:/Project Clay" [--k 5] [--extra validation/generated/dev] [--tag dev]
+    python -m clayvaluator.train --root "H:/Project Clay/Clay" [--k 5] [--extra validation/generated/dev] [--tag dev]
 
 Validation is leave-families-out: documents are grouped into work families (union-find over 7-gram
 containment >= 0.05, so conference/journal/thesis versions of one study stay together), chunks are
@@ -102,6 +102,23 @@ def assign_families(root: Path, chunks, threshold=0.05):
         c["family"] = find("doc:" + c["doc_id"])
 
 
+def check_embeddings(chunks, allow_missing=False):
+    """The embedding components exist only when EVERY chunk has a cached embedding (models.components_for).
+    A document added without running scripts/embed_corpus.py used to drop all three components silently;
+    stop instead, and name the documents."""
+    from .models import EMB_KEYS
+    for k in EMB_KEYS:
+        have = sum(f"emb_{k}" in c for c in chunks)
+        if 0 < have < len(chunks):
+            missing = sorted({c["doc_id"] for c in chunks if f"emb_{k}" not in c})
+            msg = (f"embedding '{k}' is missing for {len(missing)} documents (e.g. {', '.join(missing[:4])}). "
+                   f"Run scripts/embed_corpus.py with the same --extra folders, or pass --allow-missing-emb "
+                   f"to train without the embedding components.")
+            if not allow_missing:
+                raise SystemExit(msg)
+            print("WARNING:", msg)
+
+
 def topic_probe(chunks, folds, y, k):
     """Topic-shortcut probe: logistic regression on content words only (words outside the general-English
     top-1000 list). If it separates authors from negatives too well, the negatives are not topic-matched."""
@@ -133,12 +150,15 @@ def main(argv=None):
     ap.add_argument("--min-year", type=int, default=2005)
     ap.add_argument("--tag", default="")
     ap.add_argument("--no-probe", action="store_true")
+    ap.add_argument("--allow-missing-emb", action="store_true",
+                    help="train without the embedding components when some documents have no cached embeddings")
     a = ap.parse_args(argv)
     root = Path(a.root)
     sfx = f"_{a.tag}" if a.tag else ""
     t0 = time.time()
     chunks = load_chunks(root, min_year=a.min_year, extra_dirs=[root / e for e in a.extra])
     print(f"{len(chunks)} chunks loaded in {time.time() - t0:.0f}s:", dict(collections.Counter(c["group"] for c in chunks)))
+    check_embeddings(chunks, a.allow_missing_emb)
     assign_families(root, chunks)
     fam_by_group = collections.defaultdict(set)
     for c in chunks:

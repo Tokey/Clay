@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clay project overview</title>
+<meta name="claude:search" content="An illustrated overview of Clay, a toolkit that writes research papers in the style of two authors and measures how close a text is to them. The page explains the writer skill LexiClay, the evaluator ClayValuator and the PDF marker ClayMark, with diagrams, validation charts and score tables. A second view describes how AI agents were used to build the project, with the developer prompts, the workflow runs and their token cost. It reads like a short research paper with a marked-manuscript look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: one reading column of about 68 characters; figures may run wider, like a marked manuscript with ids in the margin */
+  --paper: #f3f5f7; --surface: #ffffff; --ink: #17212c; --muted: #5a6673; --rule: #d6dce2; --accent: #1d4f91;
+  --student: #257de0; --advisor: #f47230; --blend: #00b894; --neutral: #6a7684;
+  --hl-student: rgba(37,125,224,.22); --hl-advisor: rgba(244,114,48,.24); --hl-both: rgba(242,166,0,.30);
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111519; --surface: #191919; --ink: #e8ecf0; --muted: #9aa5b0; --rule: #2d353e; --accent: #86b6f2;
+    --student: #338ced; --advisor: #e76624; --blend: #00a888; --neutral: #8d98a4;
+    --hl-student: rgba(51,140,237,.32); --hl-advisor: rgba(231,102,36,.34); --hl-both: rgba(210,142,5,.36);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111519; --surface: #191919; --ink: #e8ecf0; --muted: #9aa5b0; --rule: #2d353e; --accent: #86b6f2;
+  --student: #338ced; --advisor: #e76624; --blend: #00a888; --neutral: #8d98a4;
+  --hl-student: rgba(51,140,237,.32); --hl-advisor: rgba(231,102,36,.34); --hl-both: rgba(210,142,5,.36);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px 72px; }
+header.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; padding: 22px 0 14px; border-bottom: 1px solid var(--rule); }
+.brand { font: 600 22px/1.2 var(--display); letter-spacing: .01em; }
+.brand small { font: 400 13px var(--mono); color: var(--muted); margin-left: 10px; }
+nav.views { display: flex; gap: 6px; margin-left: auto; }
+nav.views a { font: 600 15px var(--body); text-decoration: none; color: var(--muted); padding: 6px 12px; border: 1px solid transparent; border-radius: 4px; }
+nav.views a[aria-current="page"] { color: var(--ink); border-color: var(--rule); background: var(--surface); }
+h1 { font: 600 clamp(30px, 5vw, 44px)/1.12 var(--display); margin: 44px 0 14px; max-width: 20ch; text-wrap: balance; }
+h2 { font: 600 26px/1.2 var(--display); margin: 56px 0 10px; text-wrap: balance; }
+h3 { font: 600 18px/1.3 var(--body); margin: 26px 0 6px; }
+p, li { max-width: 68ch; }
+p { margin: 0 0 14px; }
+.lede { font-size: 19px; color: var(--ink); }
+.sec-id { font: 500 12px var(--mono); color: var(--muted); display: block; margin-bottom: 4px; letter-spacing: .04em; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+pre { font: 13.5px/1.55 var(--mono); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; overflow-x: auto; max-width: 100%; }
+.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 22px 0 6px; }
+.module { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--neutral); padding: 14px 16px 12px; }
+.module:nth-child(1) { border-left-color: var(--student); } .module:nth-child(2) { border-left-color: var(--blend); } .module:nth-child(3) { border-left-color: var(--advisor); }
+.module h3 { margin: 0 0 2px; font: 600 20px var(--display); }
+.module .path { font: 12.5px var(--mono); color: var(--muted); }
+.module p { font-size: 15.5px; margin: 8px 0 0; }
+figure { margin: 22px 0 26px; }
+figure .panel, .panel { background: var(--surface); border: 1px solid var(--rule); padding: 16px; overflow-x: auto; }
+figcaption { font-size: 14.5px; color: var(--muted); margin-top: 8px; max-width: 78ch; }
+figcaption b { color: var(--ink); font-weight: 600; }
+svg { max-width: 100%; height: auto; display: block; }
+svg text { font-family: var(--body); fill: currentColor; }
+.dia { color: var(--ink); min-width: 700px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; font-size: 13.5px; color: var(--muted); border-bottom-color: var(--ink); white-space: nowrap; }
+td.n, th.n { text-align: right; padding-right: 16px; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); padding: 6px 16px 10px; margin: 16px 0 6px; }
+.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin: 14px 0; }
+.chip { border: 1px solid var(--rule); background: var(--surface); padding: 7px 10px; font-size: 14.5px; }
+.chip b { font: 500 12px var(--mono); color: var(--muted); display: block; }
+.formula { font: 500 16px var(--mono); background: var(--surface); border: 1px solid var(--rule); padding: 12px 16px; display: inline-block; margin: 6px 0 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.chartrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.chart h4 { font: 600 14.5px var(--body); margin: 0 0 6px; }
+.chart svg text { font-size: 12px; }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--paper); font: 13px/1.4 var(--body); padding: 6px 9px; border-radius: 3px; opacity: 0; transition: opacity .1s; z-index: 5; max-width: 260px; }
+/* the marked manuscript */
+.ms { position: relative; background: var(--surface); border: 1px solid var(--rule); padding: 26px 78px 22px 34px; font: 15.5px/1.75 var(--display); min-width: 560px; }
+.ms p { max-width: none; margin: 0 0 12px; position: relative; }
+.ms .s-adv { background: var(--hl-advisor); } .ms .s-stu { background: var(--hl-student); } .ms .s-both { background: var(--hl-both); }
+.ms .w { text-decoration: underline wavy var(--advisor); text-underline-offset: 3px; }
+.ms .r { text-decoration: underline 2px #c23b3b; text-underline-offset: 3px; }
+.ms .para { border-left: 3px solid var(--blend); margin-left: -14px; padding-left: 11px; }
+.ms .id { position: absolute; right: -66px; font: 500 11px var(--mono); color: var(--muted); }
+.ms .fig { border: 1.5px dashed var(--neutral); padding: 10px; margin: 6px 0 4px; position: relative; display: flex; gap: 14px; align-items: flex-end; }
+.ms .fig .bars { display: flex; gap: 6px; align-items: flex-end; height: 64px; }
+.ms .fig .bars span { width: 16px; background: var(--neutral); opacity: .55; border-radius: 2px 2px 0 0; }
+.ms .cap { font-size: 13.5px; color: var(--muted); }
+.ms .label { font: 500 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+.key { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px 20px; font-size: 14.5px; margin: 12px 0 0; padding: 0; list-style: none; }
+.key li { max-width: none; } .key span { padding: 0 4px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border: 1px solid var(--rule); background: var(--surface); margin: 20px 0; }
+.facts div { padding: 12px 16px; border-right: 1px solid var(--rule); }
+.facts b { font: 600 26px/1.1 var(--display); display: block; font-variant-numeric: tabular-nums; }
+.facts span { font-size: 13.5px; color: var(--muted); }
+ol.steps { list-style: none; padding: 0; margin: 18px 0; counter-reset: st; }
+ol.steps li { max-width: none; display: grid; grid-template-columns: 92px 1fr; gap: 4px 18px; padding: 14px 0; border-top: 1px solid var(--rule); }
+ol.steps .when { font: 500 12.5px var(--mono); color: var(--muted); padding-top: 3px; }
+ol.steps h3 { margin: 0 0 4px; } ol.steps p { margin: 0 0 6px; max-width: 72ch; font-size: 16px; }
+blockquote { margin: 6px 0 8px; padding: 6px 12px; border-left: 3px solid var(--advisor); background: var(--surface); font: 14px/1.5 var(--mono); max-width: 76ch; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.two ul { padding-left: 18px; margin: 6px 0; } .two li { margin-bottom: 8px; font-size: 16px; }
+.note { font-size: 14.5px; color: var(--muted); }
+footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+.view[hidden] { display: none; }
+@media (max-width: 560px) { ol.steps li { grid-template-columns: 1fr; } body { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">Clay<small>LexiClay · ClayValuator · ClayMark</small></div>
+  <nav class="views" aria-label="Views">
+    <a href="#overview" data-view="overview">The project</a>
+    <a href="#how-ai-was-used" data-view="how-ai-was-used">How AI was used</a>
+  </nav>
+</header>
+
+<!-- ============================ VIEW 1 ============================ -->
+<main class="view" id="view-overview">
+<h1>Writing papers the way two authors write them</h1>
+<p class="lede">Clay is a toolkit that writes research papers in the voice of two authors, a games and quality-of-experience (QoE) PhD student and their advisor, and measures how close a text is to them. The student's voice has a weight of 0.6 and the advisor's a weight of 0.4.</p>
+<p>Large language models can write a paper, but the text reads like the model and not like the authors. Previous approaches rely on a short style prompt or a few examples, and there is no measure of whether the result is closer to the authors than before. Clay provides both parts: a skill that covers the whole paper, from the design of the study to the captions, and an evaluator that was validated on the authors' own papers and that says where to change what. This page describes the three modules, the evaluation of the evaluator, and a full test on an unpublished paper.</p>
+
+<div class="modules">
+  <div class="module"><h3>LexiClay</h3><div class="path">skill/lexiclay/</div><p>A skill for LLM agents that writes the whole paper: study design, analysis, figures and tables, structure, voice, related work, LaTeX, and the revision loop. It has 11 modules with 11,016 lines, 24 exemplar files and 119 machine-checked rules.</p></div>
+  <div class="module"><h3>ClayValuator</h3><div class="path">evaluator/clayvaluator/</div><p>A stylometric evaluator. It scores a text against each author and the blend, and lists the sentences, words and habits that lower the score. A dev model guides the writing and a sealed model gives the final score.</p></div>
+  <div class="module"><h3>ClayMark</h3><div class="path">marker/claymark/</div><p>A PDF marker. Given a paper as a PDF, it marks the parts that deviate from the two authors on a copy of the PDF and appends report pages with suggested replacements, for text and for figures.</p></div>
+</div>
+
+<h2><span class="sec-id">1 APPROACH</span>From 546 documents to a scored paper</h2>
+<p>Figure 1 depicts the pipeline. The corpus has 546 documents from 482 distinct works: 19 first-author papers by the student, 5 co-authored papers, 64 first-author papers by the advisor, 172 papers from his lab, and 286 papers by other researchers that serve as negative examples. Agents read all 159 distinct works by the two authors closely, and scripts extract about 230 style features per document. The skill and the evaluator are both built from this analysis. A draft is then revised in a loop against the dev model, and the sealed model is read once at the end.</p>
+<figure>
+<div class="panel">
+<svg class="dia" viewBox="0 0 960 318" role="img" aria-label="Pipeline: the corpus feeds a deep read and feature extraction, which produce the LexiClay skill and the ClayValuator models; a draft is revised in a loop against the dev model and read once by the sealed model; a PDF goes through ClayMark to a marked PDF.">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <g fill="none" stroke="currentColor" stroke-width="1.3">
+    <rect x="10" y="62" width="128" height="62"/><rect x="186" y="62" width="150" height="62"/>
+    <rect x="392" y="18" width="150" height="56"/><rect x="392" y="112" width="150" height="56"/>
+    <rect x="600" y="18" width="120" height="56"/><rect x="600" y="112" width="120" height="56"/>
+    <rect x="800" y="112" width="150" height="56"/>
+    <rect x="186" y="240" width="150" height="56"/><rect x="392" y="240" width="150" height="56"/><rect x="600" y="240" width="170" height="56"/>
+    <line x1="138" y1="93" x2="184" y2="93" marker-end="url(#ar)"/>
+    <line x1="336" y1="80" x2="390" y2="50" marker-end="url(#ar)"/><line x1="336" y1="106" x2="390" y2="136" marker-end="url(#ar)"/>
+    <line x1="542" y1="46" x2="598" y2="46" marker-end="url(#ar)"/>
+    <line x1="660" y1="74" x2="660" y2="110" marker-end="url(#ar)"/>
+    <line x1="598" y1="150" x2="544" y2="150" marker-end="url(#ar)"/>
+    <path d="M544 128 C 570 128, 572 128, 598 128" marker-end="url(#ar)"/>
+    <line x1="720" y1="140" x2="798" y2="140" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+    <line x1="336" y1="268" x2="390" y2="268" marker-end="url(#ar)"/><line x1="542" y1="268" x2="598" y2="268" marker-end="url(#ar)"/>
+    <line x1="467" y1="168" x2="467" y2="238" marker-end="url(#ar)" stroke-dasharray="2 4"/>
+  </g>
+  <rect x="392" y="18" width="5" height="56" fill="#257de0"/><rect x="392" y="112" width="5" height="56" fill="#00b894"/><rect x="392" y="240" width="5" height="56" fill="#f47230"/>
+  <g font-size="13.5" text-anchor="middle">
+    <text x="74" y="88" font-weight="600">Corpus</text><text x="74" y="106" font-size="12">546 documents</text>
+    <text x="261" y="88" font-weight="600">Deep read, features</text><text x="261" y="106" font-size="12">159 works, 230 features</text>
+    <text x="469" y="42" font-weight="600">LexiClay</text><text x="469" y="60" font-size="12">modules, exemplars, rules</text>
+    <text x="469" y="136" font-weight="600">ClayValuator, dev</text><text x="469" y="154" font-size="12">scores and advice</text>
+    <text x="660" y="42" font-weight="600">Draft</text><text x="660" y="60" font-size="12">LaTeX and figures</text>
+    <text x="660" y="136" font-weight="600">Revise loop</text><text x="660" y="154" font-size="12">at most 5 rounds</text>
+    <text x="875" y="136" font-weight="600">ClayValuator, sealed</text><text x="875" y="154" font-size="12">final score</text>
+    <text x="261" y="264" font-weight="600">Any paper PDF</text><text x="261" y="282" font-size="12">draft or published</text>
+    <text x="469" y="264" font-weight="600">ClayMark</text><text x="469" y="282" font-size="12">marks and figure checks</text>
+    <text x="685" y="264" font-weight="600">Marked PDF</text><text x="685" y="282" font-size="12">with suggested rewrites</text>
+  </g>
+  <g font-size="11.5" text-anchor="middle" opacity=".8">
+    <text x="571" y="38">writes</text><text x="571" y="122">revision</text><text x="571" y="166">advice</text><text x="759" y="132">read once</text><text x="506" y="208">scores chunks</text><text x="694" y="96">score</text>
+  </g>
+</svg>
+</div>
+<figcaption><b>Figure 1.</b> The Clay pipeline. The skill writes the draft, the dev model guides the revision, and the sealed model is read once after the loop ends. ClayMark applies the same evaluator to a PDF.</figcaption>
+</figure>
+
+<h2><span class="sec-id">2 EVALUATOR</span>How ClayValuator scores a text</h2>
+<p>The evaluator divides the text into chunks of about 500 words. Each chunk receives 12 component scores, and a stacker with non-negative weights combines them into one probability for every author profile. The score for a document is the mean over the chunks, and the blend is computed as follows.</p>
+<div class="formula">blend = 0.6 × student + 0.4 × advisor</div>
+<div class="chips" aria-label="The 12 components">
+  <div class="chip"><b>delta</b>Burrows' delta</div><div class="chip"><b>fw</b>Function words</div><div class="chip"><b>char</b>Character n-grams</div><div class="chip"><b>dvma</b>N-grams, content masked</div>
+  <div class="chip"><b>pos</b>Part-of-speech patterns</div><div class="chip"><b>typ</b>Typography</div><div class="chip"><b>gi</b>General impostors</div><div class="chip"><b>clf</b>Linear classifier</div>
+  <div class="chip"><b>clfdv</b>Classifier, masked</div><div class="chip"><b>emb_sd, emb_we</b>Sentence embeddings (2)</div><div class="chip"><b>clfemb</b>Classifier on embeddings</div><div class="chip"><b>copy guard</b>Hashed 7-word runs</div>
+</div>
+<p>A copy guard removes sentences that repeat 7-word sequences from the authors' own papers, thus a draft cannot pass by copying. In addition to the scores, the report lists rule findings, a register table (word length, reading ease, nominalizations, numbers, passive share), the sentences and words that lower each author's score, and a table of small word habits (", so", "it", "each", "we") that lie outside the authors' ranges.</p>
+
+<h3>Validation</h3>
+<p>Both models were validated on documents held out by work family. Table 1 shows the area under the ROC curve (AUC) for whole documents, and Figure 2 depicts the blend AUC against the three groups of negative examples. The x-axis is the AUC from 0.5 (chance) to 1.0, with separate markers for the dev and the sealed model. From the graph, papers by other researchers and generic LLM drafts are separated nearly perfectly, while drafts written by an LLM that was instructed to imitate the authors remain the hard case, with an AUC of 0.76 for the dev model and 0.87 for the sealed model.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Model</th><th class="n">Student AUC</th><th class="n">Advisor AUC</th><th class="n">Blend AUC</th><th class="n">Blend EER</th><th class="n">Blend AUC, LLM imitation</th></tr></thead>
+<tbody><tr><td>Dev</td><td class="n">0.992</td><td class="n">0.983</td><td class="n">0.994</td><td class="n">0.012</td><td class="n">0.763</td></tr>
+<tr><td>Sealed</td><td class="n">0.991</td><td class="n">0.983</td><td class="n">0.994</td><td class="n">0.042</td><td class="n">0.867</td></tr></tbody></table></div>
+<p class="note"><b>Table 1.</b> Document-level validation of the two models (2026-12-14), held out by work family.</p>
+<figure>
+<div class="panel chart"><div class="legend"><span><i style="background:transparent;border:2px solid var(--neutral);border-radius:50%"></i>Dev model</span><span><i style="background:var(--neutral);border-radius:50%"></i>Sealed model</span></div><div id="c-auc"></div></div>
+<figcaption><b>Figure 2.</b> Blend AUC versus group of negative examples. LLM imitation drafts are the hardest group for both models.</figcaption>
+</figure>
+
+<h3>The format-parity fix</h3>
+<p>The authors' papers reach the evaluator as PDFs, while drafts and LLM-written negatives arrive as LaTeX or Markdown. The two forms differed in ways that are unrelated to style, and the model had learned them. Table 2 lists the four differences. After the fixes, all 506 usable documents were parsed again and both models were retrained. The LaTeX and the PDF of the same paper then provide nearly the same word sequence (a similarity of 0.984) and the same score (a blend of 0.937 versus 0.935).</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Difference</th><th>Authors' papers (PDF)</th><th>Drafts (LaTeX, Markdown)</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Quotes and apostrophes</td><td>49 curly marks per 100,000 characters</td><td>0</td><td>Typography is normalized before every feature; the curly-quote feature is excluded</td></tr>
+<tr><td>References and inline math</td><td>"Figure 3", "p &lt; 0.05"</td><td>47 <code>REF</code> and 58 <code>MATH</code> tokens per 10,000 words</td><td>LaTeX is rendered as a PDF shows it</td></tr>
+<tr><td>"Figure 3 shows ..." paragraphs</td><td>Dropped as captions</td><td>Kept</td><td>Such a paragraph counts as body text; "Fig. 3. Title" is a caption</td></tr>
+<tr><td>Line-numbered manuscripts</td><td>One block per line; 2,470 of about 4,900 words lost</td><td>Not affected</td><td>Single-line blocks are merged back into paragraphs</td></tr>
+</tbody></table></div>
+<p class="note"><b>Table 2.</b> Differences between the two input forms that the first models had learned, and the fixes.</p>
+
+<h2><span class="sec-id">3 MARKER</span>ClayMark: marking a PDF</h2>
+<p>ClayMark runs the evaluator on a PDF and writes the result onto a copy of the same PDF. A sentence is marked only if removing it raises the log-odds of the chunk by at least 0.40, at most 30% of the sentences of a section are marked, and chunks that score 0.95 or above are left alone. The skill then writes a suggested replacement for every mark, and the marked PDF ends with report pages that list each mark with the original text and the suggestion. Figure 3 illustrates the marks on example text.</p>
+<figure>
+<div class="panel" style="padding:0;border:0;background:transparent">
+<div class="ms">
+  <div class="label">Example text, not from a real paper</div>
+  <p>Figure 4 depicts the mean score versus frame rate. <span class="s-adv">Interestingly, the <span class="w">data</span> reveals a <span class="w">striking</span> jump in score once the frame rate goes up.</span><span class="id" style="top:26px">S12 · S12w</span> From the graph, the score increases with frame rate, with a diminishing benefit above 120 f/s.</p>
+  <p class="para"><span class="s-stu">So, it is clear that each of the players did better, and it shows that it matters.</span> The difference between 30 f/s and 60 f/s is <span class="r">p &lt; .05</span> for accuracy.<span class="id" style="top:2px">P4 · S13</span><span class="id" style="top:30px">R3</span></p>
+  <div class="fig"><div class="bars"><span style="height:22px"></span><span style="height:38px"></span><span style="height:50px"></span><span style="height:58px"></span><span style="height:61px"></span></div><div class="cap">Figure 4. Score.<br>Smallest label: 5 pt. Caption: 2 words.</div><span class="id" style="top:8px">F4</span></div>
+</div>
+</div>
+<ul class="key">
+  <li><span style="background:var(--hl-advisor)">Highlight</span> a sentence that lowers the advisor score</li>
+  <li><span style="background:var(--hl-student)">Highlight</span> a sentence that lowers the student score</li>
+  <li><span style="text-decoration:underline wavy var(--advisor);text-underline-offset:3px">Squiggle</span> the words that count against the author</li>
+  <li><span style="text-decoration:underline 2px #c23b3b;text-underline-offset:3px">Underline</span> a rule finding (here, a missing leading zero)</li>
+  <li><span style="border-left:3px solid var(--blend);padding-left:6px">Margin line</span> a paragraph to restructure</li>
+  <li><span style="border:1.5px dashed var(--neutral)">Dashed box</span> a figure or table with a finding</li>
+</ul>
+<figcaption><b>Figure 3.</b> The six kinds of marks. Each mark has an id in the right margin that ties it to a suggested rewrite on the report pages.</figcaption>
+</figure>
+<p>We tested the marker on the test paper of Section 4 and on a published two-column paper from the lab, which was excluded from the model's reference for the run. For the published paper, all 91 marks were placed on the right lines. A fresh agent that followed only the module's instructions wrote suggestions for 14 sentences, 7 paragraphs and 4 figures and rendered the final PDF; it reported 12 problems with the procedure, which were then fixed.</p>
+
+<h2><span class="sec-id">4 RESULTS</span>A full paper, written and revised</h2>
+<p>To evaluate the whole pipeline, a complete paper of about 5,000 words with 7 figures and 3 tables was written with LexiClay from the data of an unpublished user study. The paper is kept outside the repository, and only the scores are reported here. The targets are a sealed score of at least 0.90 for each author and at least 0.95 for the blend.</p>
+<p>Figure 4 depicts the scores versus the revision stage, with the dev model on the left and the sealed model on the right. The first draft was already close to the student (0.976 on the sealed model) but not to the advisor (0.749). Three rounds of revision increased the advisor score on the dev model from 0.862 to 0.962, while the student score remained above 0.97. At the first sealed read, after round 2, the scores were 0.945 for the student and 0.933 for the advisor, thus both author targets were met. However, the blend was 0.940, which is 0.010 below the target. Round 3 was chosen on the dev model alone. At a second sealed read, approved by the developer, the final text scored 0.969 for the student, 0.936 for the advisor and 0.956 for the blend, and all targets are met.</p>
+<figure>
+<div class="panel">
+<div class="legend"><span><i style="background:var(--student)"></i>Student</span><span><i style="background:var(--advisor)"></i>Advisor</span><span><i style="background:var(--blend)"></i>Blend</span><span>Dashed lines: targets of 0.90 (each author) and 0.95 (blend)</span></div>
+<div class="chartrow"><div class="chart"><h4>Dev model</h4><div id="c-dev"></div></div><div class="chart"><h4>Sealed model</h4><div id="c-sealed"></div></div></div>
+</div>
+<figcaption><b>Figure 4.</b> Score versus revision stage for the test paper. The sealed model was read for the first draft, after round 2, and for the final text after round 3.</figcaption>
+</figure>
+<p>The dev model is more lenient than the sealed model. On 10 test outputs of the skill, the dev score is higher by 0.047 for the student and by 0.112 for the advisor on average, and the gap decreases to 0.016 once the dev advisor score reaches 0.94. The revision loop therefore aims for a dev advisor score of at least 0.96 in every section.</p>
+<div class="chartrow">
+<figure style="margin-top:8px"><div class="panel chart"><h4>Sentences marked by ClayMark</h4><div id="c-marks"></div></div><figcaption><b>Figure 5.</b> Marked sentences in the test paper versus revision stage.</figcaption></figure>
+<div>
+<h3>What the word-habit table found</h3>
+<p>The first draft passed every rule, but several small words were outside the authors' ranges: ", so" at 3.1 per 1,000 words (the authors use 0 to 0.4), "it" at 5.1 (0.6 to 3.4), "we" at 0.5 (1.5 to 6.1), and 86.5 numbers per 1,000 words in the running text (21 to 50). After round 1, only the number load was still outside both ranges.</p>
+</div>
+</div>
+
+<h2><span class="sec-id">5 DEEP READ</span>Reading every paper, with later papers first</h2>
+<p>All 159 distinct works by the two authors were read closely by agents. Since the authors' style changed over time, the later papers and the student's first-author papers received the strongest model, and where an earlier and a later habit disagree, the later papers win. Table 3 shows the tiers. The summaries were then tallied by era into 266 recurring habits. The skill already stated 34 of the habits that were checked, and 15 changes were proposed; an independent check kept 5, corrected 5 and dropped 5.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Tier</th><th>Papers</th><th class="n">Works</th><th>Model and effort</th><th>Input</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Student first-author</td><td class="n">7</td><td>Fable 5.2, high</td><td>Full text and 4 figures</td></tr>
+<tr><td>2</td><td>Advisor and lab, 2022 and later</td><td class="n">25</td><td>Sonnet, high</td><td>Full text and 2 figures</td></tr>
+<tr><td>3</td><td>Advisor and lab, 2015 to 2021</td><td class="n">38</td><td>Sonnet, medium</td><td>Full text</td></tr>
+<tr><td>4</td><td>Advisor, before 2015</td><td class="n">84</td><td>Haiku, medium</td><td>Voice notes only</td></tr>
+</tbody></table></div>
+<p class="note"><b>Table 3.</b> Tiers of the deep read (154 works in one run of 32.7 minutes; 5 further works were read in earlier runs).</p>
+
+<h2><span class="sec-id">6 USE</span>Using Clay</h2>
+<pre>cd evaluator
+python -m clayvaluator score paper/main.tex --root .. --model dev --md report.md
+python -m clayvaluator attribute paper/main.tex --root .. --model dev --md attr.md
+cd ../marker
+python -m claymark mark paper.pdf --out out
+python -m claymark render paper.pdf out</pre>
+<p>An agent uses the skill by reading <code>skill/lexiclay/SKILL.md</code>, which routes to the module for the current stage. The paper PDFs and full texts are not in the repository; scripts rebuild the corpus.</p>
+
+<h2><span class="sec-id">7 LIMITATIONS</span>Limitations and future work</h2>
+<p>The evaluator separates the two authors from other researchers nearly perfectly, but it does not yet reliably separate them from LLM text written in their style (an AUC of 0.87 for the sealed model). A high score is therefore necessary and not sufficient, and the authors' own reading remains the final judge. The advisor profile separates the advisor's papers from the student's first-author papers only weakly (an AUC of 0.69), since the two write alike. The end-to-end test covers a single paper of one study type, and the blend target was met at the second sealed read, which makes the sealed score slightly less independent than a single read. Future work could add harder negative examples for the dev model, rebuild a held-out published paper end to end, and add validation plots.</p>
+<footer>Clay is on GitHub at <a href="https://github.com/Tokey/Clay">github.com/Tokey/Clay</a>. State of this page: 2026-12-14.</footer>
+</main>
+
+<!-- ============================ VIEW 2 ============================ -->
+<main class="view" id="view-how-ai-was-used" hidden>
+<h1>How AI was used to build Clay</h1>
+<p class="lede">One developer directs Clay: they write the prompts and make the decisions. Nearly everything else, from the corpus scripts and the evaluator to the skill modules and this page, was written by AI agents.</p>
+<p>A lead agent (Claude Code) works in the repository and starts subagents through workflow scripts, in which every subagent has a named model and effort level. Since there is one agent tool and one repository, no coordination board is required. The project log and a handoff file carry the state across sessions and across context resets. This page describes the process with the developer's real prompts and the measured cost.</p>
+<div class="facts">
+  <div><b>29</b><span>developer prompts, 11 queued while the agent worked</span></div>
+  <div><b>2</b><span>sessions, 2026-12-03 to 12-14</span></div>
+  <div><b id="f-runs">32</b><span>workflow runs</span></div>
+  <div><b id="f-tok">27.1 M</b><span>subagent tokens</span></div>
+  <div><b>2</b><span>fan-outs lost at the usage limit</span></div>
+</div>
+
+<h2><span class="sec-id">1 TEAM</span>One developer, one lead agent, three tiers of subagents</h2>
+<figure>
+<div class="panel">
+<svg class="dia" viewBox="0 0 960 340" role="img" aria-label="The developer prompts the lead agent; the lead agent reads and writes the repository, the project log and the handoff file, and starts subagents through workflow scripts in three model tiers; the dev model feeds the writing loop and the sealed model is read once.">
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <g fill="none" stroke="currentColor" stroke-width="1.3">
+    <rect x="10" y="40" width="140" height="64"/><rect x="230" y="40" width="190" height="64"/><rect x="500" y="40" width="170" height="64"/>
+    <rect x="750" y="10" width="200" height="44"/><rect x="750" y="64" width="200" height="44"/><rect x="750" y="118" width="200" height="44"/>
+    <rect x="230" y="200" width="190" height="64"/><rect x="500" y="200" width="170" height="52"/><rect x="750" y="230" width="200" height="52"/>
+    <line x1="150" y1="72" x2="228" y2="72" marker-end="url(#ar2)"/><line x1="420" y1="72" x2="498" y2="72" marker-end="url(#ar2)"/>
+    <line x1="670" y1="58" x2="748" y2="34" marker-end="url(#ar2)"/><line x1="670" y1="76" x2="748" y2="86" marker-end="url(#ar2)"/><line x1="670" y1="94" x2="748" y2="138" marker-end="url(#ar2)"/>
+    <line x1="325" y1="104" x2="325" y2="198" marker-end="url(#ar2)" marker-start="url(#ar2)"/>
+    <line x1="500" y1="226" x2="422" y2="226" marker-end="url(#ar2)"/>
+    <line x1="750" y1="256" x2="422" y2="256" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
+  </g>
+  <rect x="750" y="10" width="5" height="44" fill="#257de0"/><rect x="750" y="64" width="5" height="44" fill="#00b894"/><rect x="750" y="118" width="5" height="44" fill="#f2a600"/>
+  <g font-size="13.5" text-anchor="middle">
+    <text x="80" y="68" font-weight="600">Developer</text><text x="80" y="86" font-size="12">prompts, decisions</text>
+    <text x="325" y="68" font-weight="600">Lead agent (Claude Code)</text><text x="325" y="86" font-size="12">Opus 5.5, then Fable 5.2</text>
+    <text x="585" y="68" font-weight="600">Workflow scripts</text><text x="585" y="86" font-size="12">model and effort per agent</text>
+    <text x="852" y="29" font-weight="600">Fable 5.2, high</text><text x="852" y="45" font-size="12">hard writing, newest papers</text>
+    <text x="852" y="83" font-weight="600">Sonnet</text><text x="852" y="99" font-size="12">checks, tests, mid papers</text>
+    <text x="852" y="137" font-weight="600">Haiku</text><text x="852" y="153" font-size="12">old papers, extraction</text>
+    <text x="325" y="228" font-weight="600">Repository</text><text x="325" y="246" font-size="12">code, skill, log, handoff file</text>
+    <text x="585" y="222" font-weight="600">Dev model</text><text x="585" y="240" font-size="12">seen by the loop</text>
+    <text x="850" y="252" font-weight="600">Sealed model</text><text x="850" y="270" font-size="12">never seen by the loop</text>
+  </g>
+  <g font-size="11.5" text-anchor="middle" opacity=".8"><text x="189" y="64">prompts</text><text x="459" y="64">starts</text><text x="358" y="156">reads, writes</text><text x="461" y="218">scores</text><text x="711" y="249">read once</text></g>
+</svg>
+</div>
+<figcaption><b>Figure 1.</b> The team. Subagents never talk to each other; each one receives an input bundle of about 45 KB and returns a structured result to the script.</figcaption>
+</figure>
+
+<h2><span class="sec-id">2 STEPS</span>Step by step</h2>
+<ol class="steps">
+<li><div class="when">12-03</div><div><h3>1. The brief</h3><blockquote>Write a set of rules that will mimic our writing style, specially mine. The ruleset needs to be huge, so that its almost 100% identical. Also write a fully comprehensive evaluator ...</blockquote><p>The lead agent downloaded the advisor's papers, copied the student's papers, and built the corpus index of 546 documents.</p></div></li>
+<li><div class="when">12-03</div><div><h3>2. Research before building</h3><blockquote>dont only copy the writing style, study how we plot grapjhs, what graphs goes where , thinking process for each kind of study. So a full comprehensive paper writer.</blockquote><p>Twelve research agents wrote four reports on evaluator methods, LLM tells, the paper-writer architecture and figures (2.88 million tokens). A first deep reading dissected 27 papers (2.16 million tokens).</p></div></li>
+<li><div class="when">12-04</div><div><h3>3. The evaluator and the LLM negatives</h3><p>The agents wrote 55 drafts that serve as negative examples, including drafts by an LLM instructed to imitate the authors (1.44 million tokens). The dev and the sealed model were trained and validated on held-out work families.</p></div></li>
+<li><div class="when">12-04</div><div><h3>4. The skill modules and the first cost rule</h3><blockquote>Check which models my subagents use. Where a cheaper one fits their work, set it in the agent file or skill that defines them.</blockquote><p>After a usage report, every subagent call names its model and effort. Module writing moved from Opus to Sonnet at medium effort, at about 104,000 tokens per writer agent instead of about 248,000.</p></div></li>
+<li><div class="when">12-05, 12-13</div><div><h3>5. Module tests</h3><p>One fresh agent per test wrote from a single bundle, and scripts, the evaluator or a separate grading agent graded the output (1.24 million tokens). Every test met its bar after the modules were revised.</p></div></li>
+<li><div class="when">12-13</div><div><h3>6. The first full paper misses the advisor bar</h3><blockquote>start making changes, make sure this also gets 90%+ fix the eval....</blockquote><p>The first complete draft scored 0.976 for the student but only 0.749 for the advisor on the sealed model.</p></div></li>
+<li><div class="when">12-13, 12-14</div><div><h3>7. Fixing the evaluator</h3><p>A count of possessives appeared to show that the authors never use them. The count had only looked for straight apostrophes. This led to the format-parity fix: the models had learned to tell PDFs from LaTeX, which is unrelated to style.</p></div></li>
+<li><div class="when">12-14</div><div><h3>8. Two fan-outs die at the usage limit</h3><blockquote>also, deep read all papers. then if any changes needs to be made, make them. / with max</blockquote><p>A revision with 8 writers and a deep read of 159 works, both at maximum effort, ended at the 5-hour usage limit with 3 of 167 agents done (2.10 million tokens).</p></div></li>
+<li><div class="when">12-14</div><div><h3>9. The tiered deep read</h3><blockquote>can you continue? also try to save as much token as possible ... delegate easier task to cheaper models.</blockquote><p>The relaunch gave every paper the cheapest model that fits its weight as evidence. All 154 remaining works finished in 32.7 minutes with no failures (12.1 million tokens, about 79,000 per work).</p></div></li>
+<li><div class="when">12-14</div><div><h3>10. Three revision rounds and one sealed read</h3><p>In rounds 1 and 2, every Fable writer was followed by a Sonnet claim checker that compared each number and claim with the original (1.39 million tokens). Round 3 used no model tokens: a script scored 33 mixes of round 1 and round 2 paragraphs on the dev model. The first sealed read missed the blend target by 0.010; the second, for the final text, met all targets (blend 0.956).</p></div></li>
+<li><div class="when">12-14</div><div><h3>11. ClayMark and its acceptance test</h3><blockquote>I need a 3rd module, where if i upload a pdf, it will go through and mark the parts that diviate from clay ...</blockquote><p>The lead agent wrote the marker. A fresh Sonnet agent that knew nothing about it followed the module alone and reported 12 problems with the procedure (68,381 tokens).</p></div></li>
+<li><div class="when">12-14</div><div><h3>12. These documents</h3><blockquote>write it using clay so i want it to sound like clay</blockquote><p>The README and the AI-collaboration page were written by agents that read the skill first, and a second agent checked each document against a sheet of facts.</p></div></li>
+</ol>
+
+<h2><span class="sec-id">3 COST</span>Where the tokens went</h2>
+<p>Figure 2 depicts the subagent tokens for each area of work. The x-axis is the number of tokens in millions. From the graph, the deep read of all papers dominates the cost with 13.8 million tokens, more than half of the total, while the other areas each required between 0.07 and 2.9 million tokens. In total, the 32 runs consumed 27.1 million subagent tokens.</p>
+<figure><div class="panel chart"><div id="c-tok"></div></div><figcaption><b>Figure 2.</b> Subagent tokens versus area of work. The deep read includes a pilot and a run that ended at the usage limit.</figcaption></figure>
+<div class="tablewrap"><table id="t-runs">
+<thead><tr><th>Start (UTC)</th><th>Workflow</th><th class="n">Agents</th><th class="n">Tokens</th><th class="n">Minutes</th><th>Model</th><th>Effort</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+<p class="note"><b>Table 1.</b> Every workflow run. Runs of the same script on the same day are merged into one row.</p>
+
+<h2><span class="sec-id">4 LESSONS</span>What worked, and what did not</h2>
+<div class="two">
+<div><h3>Worked</h3><ul>
+<li><b>A sealed judge.</b> The writing loop sees only the dev model, and a second sealed read required the developer's approval. The sealed model showed that the dev model is lenient by about 0.11 for the advisor.</li>
+<li><b>A claim checker after every writer.</b> In round 1 the checker restored hedges and removed added words in 4 of 8 sections.</li>
+<li><b>Scripts for anything countable.</b> The revision check, the paper check and the paragraph-mix search use no model tokens.</li>
+<li><b>Tiers by weight as evidence.</b> The newest papers received the strongest model and the papers from before 2015 the cheapest.</li>
+<li><b>A test by a fresh agent.</b> An agent with no knowledge of ClayMark found 12 problems in its instructions.</li>
+<li><b>Asking why a number looks wrong.</b> The "no possessives" count led to the largest single gain for the evaluator's fairness.</li>
+</ul></div>
+<div><h3>Did not work</h3><ul>
+<li><b>Maximum effort for everything.</b> Two fan-outs ended at the usage limit with almost nothing to show.</li>
+<li><b>Trusting the dev score.</b> Before the format-parity fix, a draft lost points for straight quotes and LaTeX tokens.</li>
+<li><b>Section scores in isolation.</b> A section scored alone and the same section inside the paper differ, since chunks cross section borders.</li>
+<li><b>"Plain words" advice.</b> A draft written to that advice was simpler than anything the authors wrote (4.50 letters per word versus about 4.9).</li>
+<li><b>One writer for both voices in the discussion.</b> Two attempts moved the two authors' scores in opposite directions, and the original text was kept.</li>
+</ul></div>
+</div>
+
+<h2><span class="sec-id">5 PROMPTS</span>Every developer prompt</h2>
+<p>Table 2 lists all 29 prompts in order and verbatim, with the typos kept. The times are in UTC, and <code>[..]</code> marks a private detail that was removed.</p>
+<div class="tablewrap"><table id="t-prompts"><thead><tr><th>#</th><th>Time</th><th>Prompt</th></tr></thead><tbody></tbody></table></div>
+<p class="note"><b>Table 2.</b> The prompt archive. A prompt marked (q) was typed while the agent was still working on the previous one.</p>
+<footer>Clay is on GitHub at <a href="https://github.com/Tokey/Clay">github.com/Tokey/Clay</a>. State of this page: 2026-12-14.</footer>
+</main>
+</div>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+/* ---------- data ---------- */
+const AUC = [
+  { g: "Other researchers' papers", dev: 1.000, sealed: 1.000 },
+  { g: "Generic LLM drafts", dev: 0.993, sealed: 0.995 },
+  { g: "LLM imitation drafts", dev: 0.763, sealed: 0.867 },
+];
+const DEV = { x: ["First draft", "Round 1", "Round 2", "Round 3"], s: { Student: [0.987, 0.980, 0.971, 0.982], Advisor: [0.862, 0.939, 0.963, 0.962], Blend: [0.937, 0.964, 0.968, 0.974] } };
+const SEALED = { x: ["First draft", "Round 2", "Round 3"], s: { Student: [0.976, 0.945, 0.969], Advisor: [0.749, 0.933, 0.936], Blend: [0.885, 0.940, 0.956] } };
+const MARKS = [["First draft", 37], ["Round 1", 14], ["Round 3", 3]];
+const TOK = /*TOK*/[["Deep read of all papers", 13.83], ["Style research", 2.88], ["First deep reading (27 papers)", 2.16], ["Skill modules", 2.08], ["Paper revision", 2.05], ["LLM negatives", 1.44], ["Module tests", 1.24], ["Synthesis and skill changes", 0.89], ["Documents in the authors' voice", 0.45], ["ClayMark acceptance test", 0.07]]/*END*/;
+const RUNS = /*RUNS*/[
+["12-03 18:31","style-research",8,"1,769,865","9.7","Opus 5.5","inherited","completed"],
+["12-03 23:04","style-research-v2",4,"1,107,674","17.4","Opus 5.5","inherited","completed"],
+["12-03 23:13","corpus-deep-analysis",33,"764,985","16.4","Opus 5.5","inherited","completed"],
+["12-04 04:31","corpus-analysis-completion",26,"1,397,909","22.2","Opus 5.5","inherited","completed"],
+["12-04 04:35","llm-negatives",19,"557,892","16.7","Opus 5.5","inherited","completed"],
+["12-04 13:55","skill-modules-wave1",5,"1,241,925","20.5","Opus 5.5","inherited","completed"],
+["12-04 18:59","skill-modules-wave1 (5 runs)",8,"834,942","25.4","Sonnet","medium","completed"],
+["12-04 19:25","llm-negatives (4 runs)",17,"886,581","9.1","Opus 5.5","medium","completed"],
+["12-05 06:25","module tests, pilot and wave A (2 runs)",6,"479,880","5.5","Sonnet","medium","completed"],
+["12-13 20:29","module tests, wave B and 3 small runs (4 runs)",9,"762,108","9.7","Sonnet","medium","completed"],
+["12-13 22:39","deep-read pilot",2,"291,642","29.9","Opus 5.5","max","completed"],
+["12-14 01:43","paper revision, first attempt",8,"667,739","4.7","Fable 5.2","high, max","ended at the usage limit, 0 of 8"],
+["12-14 01:55","deep read, one model",159,"1,429,279","33.0","Fable 5.2","max","ended at the usage limit, 3 of 159"],
+["12-14","ClayMark acceptance test",1,"68,381","1.7","Sonnet","medium","completed"],
+["12-14","paper revision, round 1",16,"900,106","10.3","Fable 5.2, Sonnet","high, medium","completed, 16 of 16"],
+["12-14","deep read, tiered",154,"12,112,272","32.7","Fable 5.2, Sonnet, Haiku","high, medium","completed, 154 of 154"],
+["12-14","paper revision, round 2",8,"486,513","9.0","Fable 5.2, Sonnet","high, medium","completed, 8 of 8"],
+["12-14","deep-read synthesis",11,"695,699","8.8","Sonnet, Haiku","high, medium","completed, 11 of 11"],
+["12-14","skill changes from the deep read",2,"194,143","4.5","Sonnet","high, medium","completed, 2 of 2"],
+["12-14","documents in the authors' voice",4,"445,741","11.2","Fable 5.2, Sonnet","high, medium","completed, 4 of 4"]
+]/*END*/;
+const PROMPTS = /*PROMPTS*/[["P01", "12-03 18:11", false, "From Prof claypools page. Download all the paper pdfs he has uploaded. You can put them in seperate subfolders. [..] From here copy all of my papers. Write a set of rules that will mimic our writing style, specially mine. The ruleset needs to be huge, so that its almost 100% identical. Also write a fully comprehensive evaluator, check any text for similaryty with claypool. Then with the ruleset, write something that passes 90% of claypools work. Maybe write me a paper on my [..] study [..] do the writing at the end, (latex for chi play) But make sure the set of rules or the doc you make for mimicking my and claypools writing, that needs to be extereme"], ["P02", "12-03 22:44", false, "please continue. Also, in the skillset, dont only copy the writing style, study how we plot grapjhs, what graphs goes where , thinking process for each kind of study. So a full comprehensive paper writer. u can divide them up in modules and test them individually too. do some research and make a decision"], ["P03", "12-04 04:03", false, "continue pls"], ["P04", "12-04 13:27", false, "cont]"], ["P05", "12-04 18:00", false, "Fix what /usage flagged. Show me each change before you make it. [..] Check which models my subagents use. Where a cheaper one fits their work, set it in the agent file or skill that defines them. If they are built in, tell me what I can change."], ["P06", "12-04 18:25", false, "please continue."], ["P07", "12-04 19:05", false, "continue"], ["P08", "12-05 06:18", false, "please continue"], ["P09", "12-13 20:22", false, "can you finish this please?"], ["P10", "12-13 20:33", false, "continue pls"], ["P11", "12-13 20:36", true, "push when ready. must meet or exceet evaluator stuff."], ["P12", "12-13 20:52", false, "start iterative self improvement"], ["P13", "12-13 20:54", true, "do the [..] i told u about."], ["P14", "12-13 21:55", false, "what is this sealed bar? Also, how does clay work? whats the process if someone wants to use this ?"], ["P15", "12-13 21:57", false, "so was this able to achieve the score?"], ["P16", "12-13 22:00", false, "start making changes, make sure this also gets 90%+ fix the eval...."], ["P17", "12-13 22:04", true, "also, deep read all papers. then if any changes needs to be made, make them."], ["P18", "12-13 22:04", true, "with max"], ["P19", "12-13 22:07", true, "the github readme also needs to be written using what you learn from clay. so same words and stuff."], ["P20", "12-13 22:11", true, "do a full run with fable instead of opus."], ["P21", "12-13 22:15", true, "restructure the project... Clay one folder with all clay stuff... then papers you generate in seperate folder."], ["P22", "12-13 22:39", true, "higher priority for later papers if writing style changes"], ["P23", "12-14 01:21", false, "I need a 3rd module, where if i upload a pdf, it will go through and mark the parts that diviate from clay, ... it should generate a new pdf, marking the old pdf, and then suggesting new words/sentences/paragraphs/sections for that particular paper. including plots and stuff. finish previous task then work on this. also rewrite the readme of clay with clay, once its ready.also create an artifact that explains, illustrates the whole project (also make an html), using clay too."], ["P24", "12-14 01:28", true, "Also add a page to github/html/artifact about how ai was used to build this. [link to a page of another project] follow this project need something similar to this."], ["P25", "12-14 01:29", true, "write it using clay so i want it to sound like clay"], ["P26", "12-14 06:20", false, "can you continue? also try to save as much token as possible ... delegate easier task to cheaper models."], ["P27", "12-14", false, "continue"], ["P28", "12-14", false, "sorry allow all"], ["P29", "12-14", true, "i clocked no by mistake"]]/*END*/;
+
+/* ---------- helpers ---------- */
+const NS = "http://www.w3.org/2000/svg";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const el = (t, a = {}, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
+const tip = document.getElementById("tip");
+function hover(node, html) {
+  node.addEventListener("pointermove", ev => { tip.innerHTML = html; tip.style.opacity = 1; const w = tip.offsetWidth; tip.style.left = Math.min(ev.clientX + 12, innerWidth - w - 8) + "px"; tip.style.top = (ev.clientY + 14) + "px"; });
+  node.addEventListener("pointerleave", () => { tip.style.opacity = 0; });
+}
+function svgIn(id, W, H, label) { const host = document.getElementById(id); host.innerHTML = ""; const s = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": label }); s.style.color = css("--ink"); host.appendChild(s); return s; }
+
+/* Figure 2 (project view): dot plot of AUC, dev (ring) and sealed (dot) */
+function drawAuc() {
+  const W = 760, H = 150, L = 190, R = 50, T = 14, B = 34, s = svgIn("c-auc", W, H, "Blend AUC by group of negative examples for the dev and sealed model");
+  const x = v => L + (v - 0.5) / 0.5 * (W - L - R), rowH = (H - T - B) / AUC.length, neutral = css("--neutral"), rule = css("--rule"), surf = css("--surface");
+  [0.5, 0.6, 0.7, 0.8, 0.9, 1.0].forEach(t => { s.append(el("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, stroke: rule }), el("text", { x: x(t), y: H - B + 16, "text-anchor": "middle", opacity: .75 }, t.toFixed(1))); });
+  s.append(el("text", { x: (L + W - R) / 2, y: H - 2, "text-anchor": "middle", opacity: .75 }, "Blend AUC"));
+  AUC.forEach((d, i) => {
+    const y = T + rowH * (i + .5);
+    s.append(el("text", { x: L - 12, y: y + 4, "text-anchor": "end" }, d.g));
+    s.append(el("line", { x1: x(Math.min(d.dev, d.sealed)), x2: x(Math.max(d.dev, d.sealed)), y1: y, y2: y, stroke: neutral, "stroke-width": 2 }));
+    const a = el("circle", { cx: x(d.dev), cy: y, r: 6, fill: surf, stroke: neutral, "stroke-width": 2 }), b = el("circle", { cx: x(d.sealed), cy: y, r: 6, fill: neutral, stroke: surf, "stroke-width": 2 });
+    const hit = el("rect", { x: L, y: y - rowH / 2, width: W - L - R, height: rowH, fill: "transparent" });
+    s.append(a, b, hit); hover(hit, `<b>${d.g}</b><br>Dev ${d.dev.toFixed(3)} · Sealed ${d.sealed.toFixed(3)}`);
+    if (Math.abs(d.dev - d.sealed) > 0.03) { s.append(el("text", { x: x(d.dev) - 10, y: y + 4, "text-anchor": "end", opacity: .8 }, d.dev.toFixed(2)), el("text", { x: x(d.sealed) + 10, y: y + 4, opacity: .8 }, d.sealed.toFixed(2))); }
+  });
+}
+/* Figure 4: score versus stage, one panel per model, shared y scale */
+function drawLines(id, D, label) {
+  const W = 420, H = 250, L = 40, R = 66, T = 12, B = 30, s = svgIn(id, W, H, label);
+  const lo = 0.70, hi = 1.0, y = v => T + (hi - v) / (hi - lo) * (H - T - B), n = D.x.length, x = i => L + (n === 1 ? 0 : i * (W - L - R) / (n - 1)), rule = css("--rule"), surf = css("--surface");
+  [0.70, 0.80, 0.90, 1.00].forEach(t => { s.append(el("line", { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: rule }), el("text", { x: L - 6, y: y(t) + 4, "text-anchor": "end", opacity: .75 }, t.toFixed(2))); });
+  [[0.90, "0.90"], [0.95, "0.95"]].forEach(([t]) => s.append(el("line", { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: css("--ink"), "stroke-dasharray": "4 4", opacity: .45 })));
+  D.x.forEach((lab, i) => s.append(el("text", { x: x(i), y: H - 8, "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle", opacity: .75 }, lab)));
+  const col = { Student: css("--student"), Advisor: css("--advisor"), Blend: css("--blend") };
+  const ends = Object.entries(D.s).map(([k, v]) => ({ k, v: v[n - 1], yy: y(v[n - 1]) })).sort((a, b) => a.yy - b.yy);
+  for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 13) ends[i].yy = ends[i - 1].yy + 13;
+  Object.entries(D.s).forEach(([k, v]) => {
+    s.append(el("polyline", { points: v.map((p, i) => `${x(i)},${y(p)}`).join(" "), fill: "none", stroke: col[k], "stroke-width": 2, "stroke-linejoin": "round" }));
+    v.forEach((p, i) => { const c = el("circle", { cx: x(i), cy: y(p), r: 4.5, fill: col[k], stroke: surf, "stroke-width": 2 }), h = el("circle", { cx: x(i), cy: y(p), r: 12, fill: "transparent" }); s.append(c, h); hover(h, `<b>${k}</b>, ${D.x[i]}: ${p.toFixed(3)}`); });
+    const e = ends.find(o => o.k === k); s.append(el("text", { x: W - R + 9, y: e.yy + 4 }, `${k} ${e.v.toFixed(2)}`));
+  });
+}
+/* Figure 5: marked sentences, single series */
+function drawMarks() {
+  const W = 420, H = 210, L = 36, R = 10, T = 18, B = 30, s = svgIn("c-marks", W, H, "Sentences marked by ClayMark at three revision stages"), max = 40, y = v => T + (max - v) / max * (H - T - B), bw = 56, rule = css("--rule");
+  [0, 10, 20, 30, 40].forEach(t => s.append(el("line", { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: rule }), el("text", { x: L - 6, y: y(t) + 4, "text-anchor": "end", opacity: .75 }, t)));
+  MARKS.forEach(([lab, v], i) => { const cx = L + (W - L - R) * (i + .5) / MARKS.length, h = y(0) - y(v);
+    const r = el("path", { d: `M${cx - bw / 2} ${y(0)}V${y(v) + 4}q0 -4 4 -4h${bw - 8}q4 0 4 4V${y(0)}z`, fill: css("--neutral") }); s.append(r, el("text", { x: cx, y: y(v) - 6, "text-anchor": "middle", "font-weight": 600 }, v), el("text", { x: cx, y: H - 9, "text-anchor": "middle", opacity: .75 }, lab)); hover(r, `<b>${lab}</b>: ${v} marked sentences`); });
+}
+/* AI view, Figure 2: tokens by area, single series, sorted */
+function drawTok() {
+  const rows = [...TOK].sort((a, b) => b[1] - a[1]), W = 760, rowH = 28, L = 220, R = 60, T = 6, B = 30, H = T + B + rowH * rows.length, s = svgIn("c-tok", W, H, "Subagent tokens in millions by area of work"), max = 14, x = v => L + v / max * (W - L - R), rule = css("--rule");
+  [0, 2, 4, 6, 8, 10, 12, 14].forEach(t => s.append(el("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, stroke: rule }), el("text", { x: x(t), y: H - B + 16, "text-anchor": "middle", opacity: .75 }, t)));
+  s.append(el("text", { x: (L + W - R) / 2, y: H - 1, "text-anchor": "middle", opacity: .75 }, "Subagent tokens (millions)"));
+  rows.forEach(([lab, v], i) => { const yy = T + i * rowH + 5, h = rowH - 10, w = Math.max(x(v) - L, 3);
+    const r = el("path", { d: `M${L} ${yy}h${Math.max(w - 4, 0)}q4 0 4 4v${h - 8}q0 4 -4 4H${L}z`, fill: css("--neutral") });
+    s.append(el("text", { x: L - 10, y: yy + h / 2 + 4, "text-anchor": "end" }, lab), r, el("text", { x: L + w + 8, y: yy + h / 2 + 4, "font-weight": 600 }, v.toFixed(2)));
+    hover(r, `<b>${lab}</b>: ${v.toFixed(2)} million tokens`); });
+}
+function fillTables() {
+  const tb = document.querySelector("#t-runs tbody"); tb.innerHTML = "";
+  RUNS.forEach(r => { const tr = document.createElement("tr"); r.forEach((c, i) => { const td = document.createElement("td"); td.textContent = c; if (i >= 2 && i <= 4) td.className = "n"; tr.appendChild(td); }); tb.appendChild(tr); });
+  const tp = document.querySelector("#t-prompts tbody"); tp.innerHTML = "";
+  PROMPTS.forEach(p => { const tr = document.createElement("tr"); [p[0], p[1] + (p[2] ? " (q)" : ""), p[3]].forEach((c, i) => { const td = document.createElement("td"); td.textContent = c; if (i < 2) { td.className = "mono"; td.style.whiteSpace = "nowrap"; } tr.appendChild(td); }); tp.appendChild(tr); });
+}
+function drawAll() { drawAuc(); drawLines("c-dev", DEV, "Dev model scores of the test paper by revision stage"); drawLines("c-sealed", SEALED, "Sealed model scores of the test paper for the first draft, after round 2 and after round 3"); drawMarks(); drawTok(); }
+/* ---------- views: one plain hash per view ---------- */
+function route() {
+  const v = location.hash === "#how-ai-was-used" ? "how-ai-was-used" : "overview";
+  document.querySelectorAll(".view").forEach(m => { m.hidden = m.id !== "view-" + v; });
+  document.querySelectorAll("nav.views a").forEach(a => { if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  drawAll();
+}
+addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+fillTables(); route();
+</script>
+</body>
+</html>

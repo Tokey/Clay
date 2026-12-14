@@ -1,6 +1,6 @@
 """Build the skill's machine-readable rules (skill/lexiclay/rules/rules.yaml) and validate them.
 
-    python -I scripts/build_rules.py "H:/Project Clay"
+    python -I scripts/build_rules.py "H:/Project Clay/Clay"
 
 Sources
   analysis/llm_tells_validated.csv   candidate LLM tells measured in the authors' papers, impostors and LLM texts:
@@ -37,7 +37,7 @@ CONVENTIONS = [
     dict(id="VOICE-PUNCT-003", level="MUST", severity="error", type="existence", scope="sentence", flags="i",
          pattern=r"\b(don't|doesn't|didn't|can't|won't|isn't|aren't|wasn't|weren't|it's|that's|there's|we're|they're|let's|haven't|hasn't|wouldn't|couldn't|shouldn't)\b",
          message="Contraction '{match}'.", suggestion="Write it out (do not, cannot, it is).", why="The authors never use contractions."),
-    dict(id="VOICE-PUNCT-004", level="SHOULD", severity="warning", type="occurrence", scope="paragraph", pattern=r";", max=1,
+    dict(id="VOICE-PUNCT-004", exempt_roadmap=True, level="SHOULD", severity="warning", type="occurrence", scope="paragraph", pattern=r";", max=1,
          message="More than one semicolon in a paragraph.", suggestion="Split into sentences.",
          why="About 1.3 semicolons per 1k words in the authors' papers, mostly in lists of conditions."),
     dict(id="VOICE-PUNCT-005", level="SHOULD", severity="warning", type="existence", scope="sentence",
@@ -137,13 +137,13 @@ STRUCTURE = [
     dict(id="STRUCT-004", level="SHOULD", severity="warning", type="structure", check="heading_case", case="title",
          message="Headings not in title case: {headings}.", suggestion="Capitalize the main words of every heading.",
          why="Both authors use title case for section headings."),
-    dict(id="STRUCT-005", level="SHOULD", severity="warning", type="metric", metric="sentence_words", max=48, scope="sentence",
+    dict(id="STRUCT-005", exempt_roadmap=True, level="SHOULD", severity="warning", type="metric", metric="sentence_words", max=48, scope="sentence",
          message="Long sentence ({match}).", suggestion="Split it; the authors' sentences average about 20 words.",
          why="Sentences over 48 words are rare in the authors' papers."),
     dict(id="STRUCT-006", level="SHOULD", severity="warning", type="metric", metric="paragraph_words", max=260, scope="paragraph",
          message="Long paragraph ({match}).", suggestion="Split it at the next idea.",
          why="The authors' paragraphs rarely exceed 250 words."),
-    dict(id="STRUCT-007", level="SHOULD", severity="info", type="metric", metric="paragraph_sentences", min=2, scope="paragraph",
+    dict(id="STRUCT-007", exempt_roadmap=True, level="SHOULD", severity="info", type="metric", metric="paragraph_sentences", min=2, scope="paragraph",
          sections=["introduction", "related_work", "methodology", "results", "discussion", "conclusion"],
          message="One-sentence paragraph.", suggestion="Merge it with its neighbour unless it is the roadmap or a list lead-in.",
          why="One-sentence paragraphs are uncommon outside the roadmap."),
@@ -180,6 +180,68 @@ def tell_rules():
                             message=f"Pattern /{r['pattern']}/ at {{rate}} per 1k words ({{n}} times); cap {cap}.",
                             suggestion=f"Use it less; prefer: {sugg}." if not sugg.startswith("(") else sugg, why=why))
     return out
+
+
+# --------------------------------------------------------------------------- register (document level)
+# feature -> (readable name, fallback lo, fallback hi, advice when too low, advice when too high).
+# Only the over-simplified side is checked (an empty advice string switches a side off): the ornate side
+# is covered by the TELL rules, and these six directions are the ones a "plain words" draft overshoots.
+REGISTER = {
+    "word_len_mean": ("Average word length (letters)", 4.81, 5.54,
+                      "The words are shorter than in any paper by the authors: the text is over-simplified. Keep the field's "
+                      "terms and the authors' ordinary academic words (performance, significantly, participants, evaluation).",
+                      ""),
+    "long_word_share": ("Share of words with 7 or more letters", 0.25, 0.36,
+                        "Too few long words: write in the authors' academic register, not in simplified English.",
+                        ""),
+    "flesch": ("Flesch reading ease", 25.1, 48.4,
+               "",
+               "The prose is simpler than any paper by the authors (their median is about 39). Use fuller sentences "
+               "and their academic vocabulary; do not shorten every word and clause."),
+    "nominalization_rate": ("Nominalizations per 1k words", 26.8, 83.6,
+                            "Too few nominalizations (the authors' median is about 49 per 1k words: performance, evaluation, "
+                            "improvement, degradation). Do not turn every noun phrase into a verb clause.",
+                            ""),
+    "pos_num": ("Numbers per 100 words", 1.27, 5.02,
+                "",
+                "Too many numbers in the running text (the authors' median is about 3 per 100 words). State the key "
+                "values and leave the rest to the figures and tables."),
+    "pos_adj": ("Adjectives per 100 words", 6.25, 11.89,
+                "Too few adjectives (the authors' median is about 8 per 100 words: higher, lower, significant, average, "
+                "different). Describe conditions and effects as they do.",
+                ""),
+}
+
+
+def register_rule():
+    """Limits = the 2.5th-97.5th percentile of the authors' own papers (one per work, 1,500 words or more),
+    read from analysis/features/doc_features.csv; the constants above are used when that file is absent."""
+    import statistics
+    limits = {f: dict(name=v[0], lo=v[1], hi=v[2], low=v[3], high=v[4]) for f, v in REGISTER.items()}
+    fp = ROOT / "analysis" / "features" / "doc_features.csv"
+    n = 0
+    if fp.exists():
+        best = {}
+        for r in csv.DictReader(open(fp, encoding="utf-8")):
+            if r["group"] not in ("tokey_first", "claypool_first", "claypool_lab"):
+                continue
+            w = float(r.get("n_words") or 0)
+            if w >= 1500 and w > best.get(r["work_id"], (0, None))[0]:
+                best[r["work_id"]] = (w, r)
+        rows = [r for _, r in best.values()]
+        n = len(rows)
+        for f in REGISTER:
+            vals = sorted(float(r[f]) for r in rows if r.get(f) not in (None, "", "nan"))
+            if len(vals) >= 40:
+                q = statistics.quantiles(vals, n=40, method="inclusive")  # 2.5% steps
+                limits[f]["lo"], limits[f]["hi"] = round(q[0], 2), round(q[-1], 2)
+    return dict(id="VOICE-REG-001", level="SHOULD", severity="warning", type="structure", check="register",
+                min_doc_words=1500, limits=limits,
+                message="Register outside the authors' range.",
+                suggestion="Match the authors' register: neither simplified nor ornate.",
+                why=f"Each limit is the 2.5th or 97.5th percentile of the authors' own papers ({n or 147} works). Drafts written "
+                    f"to 'plain words' rules overshoot: 93% of the LLM imitation drafts break at least one of the six limits, "
+                    f"against 13% of the authors' papers.")
 
 
 def dump_yaml(rules):
@@ -248,7 +310,7 @@ def validate(rules):
 
 
 def main():
-    rules = CONVENTIONS + STRUCTURE + tell_rules()
+    rules = CONVENTIONS + STRUCTURE + [register_rule()] + tell_rules()
     rows, ndocs = validate(rules)
     demoted = []
     by_id = {r["id"]: r for r in rules}

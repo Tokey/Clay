@@ -40,6 +40,10 @@ def used_files(main: Path) -> list[Path]:
     """The .tex inputs, .bib, class/style files and graphics that main.tex refers to."""
     root = main.parent
     out, todo, seen = [], [main], set()
+    # \graphicspath{{figures/}{img/}}: graphics names are looked up in these folders too (the templates set figures/)
+    gp = re.search(r"\\graphicspath\{((?:\{[^}]*\})+)\}", re.sub(r"(?<!\\)%.*", "", main.read_text(encoding="utf-8",
+                                                                                                errors="replace")))
+    gdirs = [root] + ([root / d for d in re.findall(r"\{([^}]*)\}", gp.group(1))] if gp else [])
     while todo:
         p = todo.pop()
         if p in seen or not p.exists():
@@ -54,8 +58,10 @@ def used_files(main: Path) -> list[Path]:
             for b in m.group(1).split(","):
                 todo.append((root / b.strip()).with_suffix(".bib"))
         for m in re.finditer(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", t):
-            g = root / m.group(1)
-            cands = [g] if g.suffix else [g.with_suffix(s) for s in (".pdf", ".png", ".jpg", ".jpeg", ".eps")]
+            cands = []
+            for d in gdirs:
+                g = d / m.group(1)
+                cands += [g] if g.suffix else [g.with_suffix(s) for s in (".pdf", ".png", ".jpg", ".jpeg", ".eps")]
             out += [c for c in cands if c.exists()][:1]
     out += [p for p in root.glob("*") if p.suffix in (".cls", ".bst", ".sty")]
     return sorted(set(out))

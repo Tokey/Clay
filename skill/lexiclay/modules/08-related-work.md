@@ -276,12 +276,13 @@ Contrast and agreement connectors actually used:
 
 Student (inferred from the sections):
 
-- Past tense for what the study did and found in sections written as history ("Early work by Apteker et al. [1] analyzed ... They found that ..."). Used in 4 of 7 sections.
-- Present tense for a catalog of current findings ("Amin et al. [2] show ...", "Armitage et al. [3] estimate ...") in the two latency papers.
-- One paragraph keeps one tense. Do not mix "found" and "finds" in the same paragraph.
-- A paper uses either past or present for its whole section; pick by the section opener: if the first study sentence is past, keep past.
+- Report cited findings in the past tense with the author as subject, one or two sentences each, then a "They found/concluded that ..." sentence: "Klein et al. [7] found that a 100 ms delay lowered accuracy. They concluded that ...". This is the 2024-2026 student default (past tense for every cited study in 5 of the 7 newest papers).
+- Use present tense only for what a technique or tool is or does ("are designed to", "can be used for"), not for what a study found. The newest student paper mixes some present-tense findings; do not copy that.
+- Older student form (the two 2022-2023 latency papers): present tense for a catalog of current findings ("Amin et al. [2] show ...", "Armitage et al. [3] estimate ..."). Keep it only when matching those papers.
+- Keep one tense per cited study. One paragraph keeps one tense: do not mix "found" and "finds" in the same paragraph.
+- Cite the lab's work by name in the third person ("Xu and Claypool [32] proposed ...").
 
-Advisor: present tense for the study ("Spjut et al. [19] show ...", "Ou et al. [17] investigate ... and find ...") in 5 of 5 advisor sections, including measurement papers ("Mehdi et al. [4] analyze data from September 2011 to January 2012."). Default for an agent: past tense when writing as the student, present tense when the target voice is the advisor.
+Advisor: present tense for the study ("Klein et al. [7] show ...", "Spjut et al. [19] show ...", "Ou et al. [17] investigate ... and find ...") in 5 of 5 advisor sections, including measurement papers ("Mehdi et al. [4] analyze data from September 2011 to January 2012."). Default for an agent: past tense when writing as the student, present tense when the target voice is the advisor. Where the student and the advisor differ, the default follows the student.
 
 ### 3.6 Back-references
 

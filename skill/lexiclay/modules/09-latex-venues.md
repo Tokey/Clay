@@ -456,7 +456,7 @@ After a clean build:
 
 ## 11. The CHI PLAY template folder
 
-Location: `H:\Project Clay\skill\lexiclay\templates\chiplay\`. Copy the whole folder to `<paper_dir>`, then fill it.
+Location: `templates\chiplay\` in the skill folder (next to `SKILL.md`). Copy the whole folder to `<paper_dir>`, then fill it.
 
 | File | Content |
 |---|---|

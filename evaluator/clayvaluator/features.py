@@ -363,16 +363,27 @@ def chunk_features(chunk: dict) -> dict:
     return unit_features(chunk["sents"], chunk["raw"], chunk["paragraphs"])
 
 
+_TYPO = str.maketrans({"\u2019": "'", "\u2018": "'", "`": "'", "\u2032": "'", "\u201c": '"', "\u201d": '"',
+                       "\u201e": '"', "\u2212": "-", "\u2013": "-", "\u2010": "-", "\u2011": "-"})
+
+
+def norm_typo(s: str) -> str:
+    """One spelling for marks that depend on the file format, not on the writer: a PDF has curly quotes,
+    en dashes and minus signs where a LaTeX or Markdown source has straight quotes and hyphens. Every
+    replacement is one character for one character, so offsets in the text stay valid."""
+    return s.translate(_TYPO)
+
+
 def text_for_vectors(sents: list[dict]) -> tuple[str, str]:
     """(word string, POS string) used by the n-gram vectorizers; numbers become '#'."""
-    words = " ".join(re.sub(r"\d", "#", w) for s in sents for w in s["words"])
+    words = " ".join(re.sub(r"\d", "#", norm_typo(w)) for s in sents for w in s["words"])
     pos = " | ".join(s["pos"].replace("PUNCT", "P") for s in sents)
     return words, pos
 
 
 def char_text(sents: list[dict]) -> str:
     """Sentence text with digits masked, citations as CITE, for character n-grams."""
-    return " ".join(re.sub(r"\d", "#", s["text"]) for s in sents)
+    return " ".join(re.sub(r"\d", "#", norm_typo(s["text"])) for s in sents)
 
 
 _DVMA_KEEP: set | None = None
@@ -400,4 +411,4 @@ def dvma_text(sents: list[dict]) -> str:
         w = m.group(0)
         return w if w.lower() in keep else "*" * len(w)
 
-    return " ".join(re.sub(r"\d", "#", _ALPHA_RE.sub(rep, s["text"])) for s in sents)
+    return " ".join(re.sub(r"\d", "#", _ALPHA_RE.sub(rep, norm_typo(s["text"]))) for s in sents)

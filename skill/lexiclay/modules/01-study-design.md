@@ -279,6 +279,17 @@ Recipe (simulation or implementation, WNS3 2018):
 5. Every results paragraph: what the graph shows, similar or different, mechanism.
 6. Say "Preliminary" in the abstract and the conclusion when each condition was run once and no variance is reported.
 
+Recipe (transport-protocol or mechanism paper, lab 2024 onward): for a paper that proposes or evaluates a network mechanism (slow start exit, congestion control, a queue policy, a Wi-Fi or QUIC variant).
+1. Open with a usage fact and citations, then name the default mechanism's flaw with "Unfortunately," or "However,".
+2. Name your mechanism and give it a pronounceable acronym on first use: "We dub our algorithm Queue Estimate Based Exit (QEBE)."
+3. Describe the testbed one device or link per short paragraph (model, OS, CPU in GHz, RAM, link in Mb/s, with spaced units), and justify each setting in the same sentence ("to avoid ...", "in order to ...").
+4. State the metrics in a bulleted list with an en dash before the results.
+5. Evaluate against the default and one or two named baselines over a sweep of link rate and RTT.
+6. Report medians, quartiles, ratios and 95% confidence intervals with spaced units; no p-values, no effect sizes.
+7. End each result subsection with "Overall," and a graded claim. Example: "Overall, the proposed queue policy lowers median delay at every link rate tested, with little change in goodput."
+8. Say the code is open source or is being upstreamed, in the abstract or the introduction: "Our code is open source, and our intent is to upstream {Name} into the Linux kernel."
+In the text, the actors are senders, receivers, clients, servers and flows, never players or participants (module 06, Section 7.1). Close with "Future work could ..." (module 06, Section 8.5). Default outline: module 05, Section 3.9.
+
 Common rules for MEAS: no participants, no IRB statement, no demographics; list tools and versions (Chrome version, kernel, tc, netem, Wireshark, PresentMon, iperf); give repetition counts; give the testbed hardware in the same detail as a user-study PC.
 
 ### 3.6 Model or analysis paper (MODEL)

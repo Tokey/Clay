@@ -1,6 +1,6 @@
 """Compile the per-paper anatomies (analysis/anatomy/*.md) into per-section, per-author files.
 
-    python -I scripts/compile_anatomy.py "H:/Project Clay"
+    python -I scripts/compile_anatomy.py "H:/Project Clay/Clay"
 
 Outputs
   analysis/anatomy/by_section/s<N>_<author>.md   section N (1-7) of every anatomy, author = tokey | claypool

@@ -292,7 +292,7 @@ Advisor first-author plots 2009-2020 are gnuplot (Excel once, C-Conf-2009_perspe
 | colors | gnuplot defaults: 2009-2019 plots show red, green, blue, brown; clayplot uses the gnuplot 5 order (purple, green, light blue, orange, blue, red, black) | cp.GNUPLOT |
 | series per plot | 3-5 (C-Conf-2016_delay-action-ism: 3 speeds or 5 delays; C-Conf-2010_precision-deadline-mmsys: 5 tank sizes) | line_ci(by=) |
 | legend | unframed, inside the plot (top left or bottom right), lowercase labels ("fast speed", "weekend"), label left of the line sample | ax.legend(frameon=False, markerfirst=False) |
-| axis labels | units spelled out: "Delay (milliseconds)", "Select Time (seconds)", "Distance from Target (pixels)" | labels() |
+| axis labels | units spelled out in this older look (2009-2019 and the lab's 2022-2023 form): "Delay (milliseconds)", "Select Time (seconds)", "Distance from Target (pixels)"; from 2024 write "Delay (ms)" | labels() |
 | x ticks | round numbers (0, 100, ..., 500) with points at the tested levels (G2) | line_ci(xticks_at_levels=False) + set_xticks |
 | error bars | 95% CI in 8 of 15 advisor papers, all from 2016 on; 90% CI in C-Conf-2009_perspective, standard error in C-Conf-2014_cloud-games; new papers: 95% CI | line_ci |
 | curve labels | model curves labeled inside the plot in matching colors ("Omnipresent (e.g., RTS)"), gray tolerance band (C-Conf-2014_cloud-games Fig 8) | ax.text, ax.axhspan |
