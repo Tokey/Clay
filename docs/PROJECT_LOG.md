@@ -710,3 +710,99 @@ Scores of the whole paper:
 | Overall | about 94% |
 
 **Next:** validation plots; hard negatives for the dev model only; rebuilding a held-out published paper end to end.
+
+## 2026-12-14, finishing
+
+**User:** "why is the projet not done 100% ... f=finish". The four next steps and the open items of every part were finished.
+
+### Dev model: hard negatives (`evaluator/`)
+
+- 8 hard negatives: drafts that Sonnet wrote with the skill itself for 8 of the authors' studies, which the previous dev model scored at 0.85 to 0.99 for the author they imitate. They go to the dev model only; the sealed model is unchanged.
+- Retrained dev model, held out by work family:
+
+| Profile | Doc AUC before | Doc AUC after | AUC vs. imitation before | AUC vs. imitation after |
+|---|---|---|---|---|
+| Student | 0.992 | 0.990 | 0.816 | 0.859 |
+| Advisor | 0.983 | 0.979 | 0.784 | 0.779 |
+| Blend | 0.994 | 0.992 | 0.763 | 0.855 |
+
+- The blend EER rose from 0.012 to 0.044, as it now includes the hard negatives. Out of fold, the hard negatives still score 0.65 to 0.99 for the author they imitate: a draft written with the skill is hard to tell from the authors on style alone.
+- Dev minus sealed for the same 10 test outputs halved: student +0.047 to +0.024, advisor +0.112 to +0.054, blend +0.073 to +0.036. The sealed means did not change.
+- `train.py --exclude-work <doc>` holds out a whole work family (the paper and the drafts written from it); `score.py` raises a clear error when a text has nothing to score.
+
+### Validation plots
+
+- `scripts/plot_validation.py` writes four plots to `validation/plots/`: ROC by negative class, score distributions by group, reliability, AUC against text length.
+- Sealed AUC per author: 0.99 to 1.00 against other researchers, 0.97 against generic drafts, 0.86 against imitation drafts. AUC 0.98 to 0.99 from 1 to 8 chunks, so a single section is ranked nearly as well as a whole paper.
+- Expected calibration error 0.04 to 0.05, but a chunk with a dev student score of about 0.86 is the student's in only 16% of cases. Scores are rankings; the report gives each score with its percentile among the authors' papers.
+
+### Research reports
+
+- R2, R3 and R4 got their decision and reference sections (R2: D1-D9, R3: D1-D5, R4: D1-D10), and R3 notes "As built" where the build differs from the plan.
+
+### Contrastive pairs (`exemplars/contrastive_pairs.md`)
+
+- 24 pairs, three per section type: a generic LLM draft next to a genuine paragraph with the same facts, with notes on what changed. 16 pairs are the student's, 5 the advisor's and 3 the advisor's lab.
+- The first notes had 7 of 24 pairs with a wrong section or voice. 11 pairs were replaced, and a second version was written. A script then checked every quote against its source, every voice against the corpus groups and all 48 module references, stripped corpus markup, and found one more voice label wrong (now the advisor's lab).
+- The generic sides score student 0.935, advisor 0.328 and blend 0.693 on dev: the generic text passes the student profile but not the advisor's, and the blend catches it.
+- Modules 06 and 11 and `SKILL.md` point to the pairs.
+
+### Rules and modules
+
+- 121 rules. NUM-YVAL-001 flags a results sentence that steps through y-values; VOICE-FUT-001 flags "Our future work is to", a lab form from 2020 to 2024 that no paper from 2025 or 2026 uses.
+- Modules 06 and 10 disagreed on spaced en-dash asides. Measured, counting only asides with a word on both sides: the student's median is 4.4 per 1,000 words (1.6 to 3.0 in the 2026 papers) and the advisor's first-author median is 0.7. Both modules now say 2 to 3 per 1,000 words for a student-first paper and once or twice for an advisor-first paper.
+
+### ClayMark
+
+- Tables: the marker follows the table's horizontal rules down from the caption, so table text is not marked as prose and a figure under a table ends at the table.
+- `marker/README.md` documents the marks, thresholds, outputs and the suggestion format. `marker/tests/`: 4 smoke tests and 7 tests of the selection logic, none needing a model.
+- An agent wrote suggestions for the marks of the final text of the private test paper (5 rewrites, a discussion note and 5 general lines) and rendered the marked PDF. Marking the final text again, with the retrained dev model and the table fix, gives 4 sentence, 7 word, 1 rule, 0 paragraph, 1 section, 7 figure and 3 table marks; no sentence or rule mark falls inside a table.
+
+### Held-out rebuild (`tests/rebuild/`)
+
+- The student's FDG 2026 paper on frametime spikes in a 2D platformer was held out from both models (`dev_ho`, `sealed_ho`: the paper and its LLM drafts excluded). Held-out sealed: blend doc AUC 0.993.
+- Study notes by an agent (Sonnet): 66 notes, 54 values, 21 references. Four writers (Fable, high) wrote the paper from the notes and the skill, each followed by a claim checker (Sonnet). The lead agent assembled the paper, cropped the paper's own figures and ran `check_paper.py`: 0 errors and 0 warnings once the 16 R² values of the paper's tables and the monitor resolution were added to `results.json` (71 values) and two citations of the authors' earlier work were made third person for anonymity.
+- Three revision rounds on dev_ho, then one read on sealed_ho:
+
+| Text | Model | Student | Advisor | Blend | Lowest chunk (S, A) |
+|---|---|---|---|---|---|
+| First complete draft | dev_ho | 0.988 | 0.952 | 0.974 | 0.955, 0.887 |
+| After round 1 | dev_ho | 0.992 | 0.963 | 0.980 | 0.976, 0.945 |
+| After round 2 | dev_ho | 0.992 | 0.971 | 0.984 | 0.981, 0.951 |
+| After round 3, final | dev_ho | 0.992 | 0.973 | 0.985 | 0.981, 0.951 |
+| Final, the single read | sealed_ho | 0.991 | 0.970 | 0.983 | 0.978, 0.944 |
+| The original paper | dev_ho | 0.883 | 0.638 | 0.785 | |
+| The original paper | sealed_ho | 0.887 | 0.601 | 0.773 | |
+
+- Round 1 kept the related work, method and results; the limitations were rejected (student score fell by 0.125). Round 2 kept the related work, method and discussion. Round 3 used no model tokens: `mix_search.py` scored 343 paragraph mixes of the limitations and 256 of the discussion; one limitations mix raised the advisor score from 0.383 to 0.813 with the student score unchanged. The stop rule ended the loop (gains 0.0036 and 0.0006).
+- `select_round.py` first ranked by the capped blend alone and picked a combination with a worse lowest chunk by 0.0002 of blend; it now ranks by the lowest chunk first, and no author's section score may fall by more than 0.02.
+- The original scores lower than the rebuild (20th percentile of the authors' papers for the blend): the copy guard ignores 19 of its sentences that repeat the student's earlier papers word for word, and a text revised against the dev model moves toward the center of the profile. A score measures closeness to the profile, not authorship.
+- Overlap with the original: 66 shared 7-word sequences (1.5%); the longest run is 15 words, from a slot template of module 05.
+- **Leaks.** The keyword filter removed 124 lines that named the paper, but about 6 lines of the paper without its name reached the first writers (4 slot templates, 2 quotes). In round 1, the discussion bundle held 3 paragraphs (162 words) of the original's discussion; the writer reported it, and the revision was discarded. Every later bundle went through `clean_bundles.py`, which drops a line with 2 or more 7-word sequences found in the paper and in no other paper by the authors. The skill's own statistics and exemplars still include the paper.
+
+### Consistency check of the documents
+
+- Two readers (Sonnet, medium), one bundle each: 130,199 tokens in 1.6 minutes (`workflows/clay-docs-critic.js`). They reported 11 inconsistencies; each was checked against the run records and this log, and all 11 were fixed.
+- Three runs of 2026-12-04 had stopped at the usage limit (the corpus-analysis completion, the first LLM-negatives run and the first module wave), so the AI-collaboration page now counts 5 usage-limit stops and not 2. The two LLM-negatives runs used Opus, Sonnet and Haiku per job, so their 1,444,473 tokens move to the mixed runs in its Table 3. The second module wave had 8 agents in 5 runs (1, 1, 2, 2, 2; 834,942 tokens), not the 9 writers of the wave summary above.
+- Smaller fixes: the prompt count (32 with P32 "cont"), the step count (13), the ClayMark mark rule (an effect of more than 0.40, per author), the T05 band in R3 (10th-90th), the date labels of two steps on the web page, and two wordings.
+- The private-string scan before the commit found two marker test strings taken from the private test paper. They were replaced with synthetic text; neither was ever committed.
+
+### Cost
+
+- 7 workflow runs with 47 agents used 3,380,519 subagent tokens: finishing 1,033,563 (17 agents), pair notes 237,939, replaced pairs 101,777, pairs second version 119,296, rebuild 584,796, rebuild round 1 744,477, rebuild round 2 558,671. The consistency check used 130,199 more (2 agents).
+- Workflow runs since the start: 40, with 30,605,994 subagent tokens. The user wrote 32 prompts.
+
+**Progress:**
+
+| Part | Done |
+|---|---|
+| Corpus | 100% |
+| Deep read | 100% |
+| Evaluator | 100% |
+| Skill | 100% |
+| PDF marker | 100% |
+| Module tests | 100% |
+| End-to-end test paper | 100% |
+| Held-out rebuild | 100% |
+| Docs | 100% |
+| Overall | 100% |

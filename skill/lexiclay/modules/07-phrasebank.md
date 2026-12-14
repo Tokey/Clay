@@ -2,7 +2,7 @@
 
 Verbatim sentences from the deep-read papers (each <= 25 words), grouped by rhetorical move, then by author.
 Student = the PhD student's first-author papers (priority); Advisor/lab = Claypool first-author and lab papers.
-Labels for old forms: quotes that spell out "milliseconds", that open future work with "Our future work is to" or "Future work is to", or that print an effect size or a Bonferroni note beside every test are the lab's 2022-2023 forms (or the student's 2024 forms); the current default is spaced "ms", "Future work could ...", and statistics limited to one headline test (modules 03 and 06).
+Labels for old forms: quotes that spell out "milliseconds" or that print an effect size or a Bonferroni note beside every test are the lab's 2022-2023 forms (or the student's 2024 forms), and quotes that open future work with "Our future work is to" or "Future work is to" are the lab's 2020-2024 form; the current default is spaced "ms", "Future work could ...", and statistics limited to one headline test (modules 03 and 06).
 After the quotes, slot templates per section (from the move maps).
 
 How to use: pick the move you are writing, read 5-10 quotes from the student list (then the advisor list),
@@ -1828,7 +1828,7 @@ originals are not style: do not reproduce them.
 
 ### Advisor/lab (51)
 
-Note: the quotes that begin "Our future work is to" or "Future work is to" are the lab's 2022-2023 form. Do not copy that opener; write "Future work could {verb} ..." (module 06, Section 8.5), or "Our ongoing work involves ..." when a plan is wanted.
+Note: the quotes that begin "Our future work is to" or "Future work is to" are the lab's 2020-2024 form. Do not copy that opener; write "Future work could {verb} ..." (module 06, Section 8.5), or "Our ongoing work involves ..." when a plan is wanted.
 
 - "Future work could examine the tradeoff between frame rate and resolution on processing time for current game hardware ..." (C-Conf-2009_perspective, P62)
 - "... or the effects of extremely low resolutions for, say, mobile devices." (C-Conf-2009_perspective, P62)
@@ -3482,7 +3482,7 @@ Each line: move label | template. {slots} are to be filled with the new study's 
 
 #### limitations (29)
 
-Note: the "Our future work is to" sentences below are the lab's 2022-2023 form; write "Future work could ..." instead (module 06, Section 8.5).
+Note: the "Our future work is to" sentences below are the lab's 2020-2024 form; write "Future work could ..." instead (module 06, Section 8.5).
 
 - Controlled vs uncontrolled environment | While our methodology described in Section {n} is designed to minimize {X} (e.g., {..}), the {setting} where each user played was not controlled. Users were asked to {..}, but whether those guidelines were adhered to could not be determined. As such, {factors} may have added unknown confounding effects.  (C-Conf-2021_csgo-lag-21 P76)
 - Scope | Our user study intentionally focused on {X}. However, as noted in Section {n}, {Game} is often {Y}, where {..}. The impact of {IV} on {Y}, perhaps even {Z}, was not assessed.  (C-Conf-2021_csgo-lag-21 P77)
@@ -3516,7 +3516,7 @@ Note: the "Our future work is to" sentences below are the lab's 2022-2023 form; 
 
 #### future_work (12)
 
-Note: templates that open "Our future work is to" or "Future work is to" are the lab's 2022-2023 form; the default now is "Future work could {verb} ..." (module 06, Section 8.5).
+Note: templates that open "Our future work is to" or "Future work is to" are the lab's 2020-2024 form; the default now is "Future work could {verb} ..." (module 06, Section 8.5).
 
 - Opener | While a promising start, there are several areas of future work for extending {Y'} in {tool}.  (C-Conf-2018_bbr-prime P77)
 - FW1 | The current {Y'} implementation assumes {assumption}. {acr} has specifications that deal with {case} which could be incorporated (and validated and evaluated) into {Y'}.  (C-Conf-2018_bbr-prime P78)
@@ -3533,7 +3533,7 @@ Note: templates that open "Our future work is to" or "Future work is to" are the
 
 #### conclusion (66)
 
-Note: the "Future-work ladder" template that opens "Our future work is to" is the lab's 2022-2023 form; open it with "Future work could {verb} ..." (module 06, Section 8.5).
+Note: the "Future-work ladder" template that opens "Our future work is to" is the lab's 2020-2024 form; open it with "Future work could {verb} ..." (module 06, Section 8.5).
 
 - Re-motivation + numbered stakeholders | A {artifact} will often run simultaneously on platforms with varying {capabilities}, such as {p1}, {p2} and {p3}. ... An understanding of {effects} is critical for: (1) {stakeholder1} to {benefit1}; (2) {stakeholder2} to {benefit2}; and (3) {stakeholder3} to {benefit3}.  (C-Conf-2009_perspective P58)
 - Contribution + headline findings with thresholds | This paper presents a first-of-its-kind study of {effects} on {units}, across {conditions}. The analysis shows that {A} has a much greater impact on {DV} than does {B}. This trend holds for all {factors}. In general, {DV} shows a marked drop ... below {v} frames per second with a modest increase from {v} to {v2} frames per second.  (C-Conf-2009_perspective P59)

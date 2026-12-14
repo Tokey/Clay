@@ -434,7 +434,7 @@ Per 6,000 words (computed): about 350 commas, 8 semicolons, 24 colons, 90 left p
 ### 5.2 Rules
 
 1. No em dashes, ever. The student's median is 0 and ClayValuator rule VOICE-PUNCT-001 fires in 30.8% of student documents (15.2% advisor, 0% LLM drafts). Replace each with a comma, parentheses, a spaced en dash aside, or a new sentence.
-2. Use the spaced en dash for a paired aside or a definition: " – ... – ". Student 3.9 per 1k, advisor 2.8, Other 0. This is the signature mark, about 24 per paper. Examples: "Computer games – and computer game players – often drive technology improvements, with graphics cards and monitors pushing the limits of display technologies." (fps500 P1); "However, a high frame rate by itself is not enough – variations in frametimes, particularly large frametime spikes (or stutters), can disrupt gameplay" (i3d26 P2); "Moreover, our spikes are deliberately triggered by the action – this is to let us determine the effects of the spike on the action..." (spikes26 P60); advisor: "We use Presentmon [10] – a lightweight tool that captures performance metrics for graphics applications – to record the time between frame displays" (chi23 P23). Template: `{Term} [N] – a {gloss} –`. Always put a space on both sides of the en dash.
+2. Use the spaced en dash for a paired aside or a definition: " – ... – ". Student 3.9 per 1k, advisor 2.8, Other 0 (table above, which also counts some title separators). Counting only asides with a word on both sides, the student's median is 4.4 per 1k (15 per paper) and the 2026 papers have 1.6-3.0 per 1k; the advisor's own first-author papers have a median of 0.7 per 1k (2 per paper). This is the student's signature mark: about 10 to 18 in a 6,000-word student-first paper, fewer in an advisor-first paper. Examples: "Computer games – and computer game players – often drive technology improvements, with graphics cards and monitors pushing the limits of display technologies." (fps500 P1); "However, a high frame rate by itself is not enough – variations in frametimes, particularly large frametime spikes (or stutters), can disrupt gameplay" (i3d26 P2); "Moreover, our spikes are deliberately triggered by the action – this is to let us determine the effects of the spike on the action..." (spikes26 P60); advisor: "We use Presentmon [10] – a lightweight tool that captures performance metrics for graphics applications – to record the time between frame displays" (chi23 P23). Template: `{Term} [N] – a {gloss} –`. Always put a space on both sides of the en dash.
 3. Use a colon to introduce a list or a procedure, never to attach a label to a sentence: "The user study procedure was approved by our institutional review board (IRB) and was as follows:" (i3d26 P37); "a gaming mouse: a Logitech G502, 12k DPI with a 1000 Hz polling rate" (chi23 P19); "The participant's computer was a high-end gaming PC: an ALIENWARE AW2524H monitor overclocked to 500 Hz, 1920x1080 pixels" (fps500 P44). The run-in label form is allowed for a task, step or measure head: "Collecting Item: Moving. The player must pick up an item that moves steadily before it disappears (see Figure 2a)." (spikes26 P23); steps "1) Recruiting:", "2) Informed consent and demographics:" (qomex25).
 4. Semicolons: at most 1 per paragraph (VOICE-PUNCT-004 flags more than one; it fires in 69.2% of student documents, so check). Use semicolons to join the clauses of a roadmap: "Section II describes ...; ...; and Section VII summarizes our conclusions and suggests possible future work." (qomex25 roadmap).
 5. Parentheses at 15 per 1k are the main device for examples, definitions and units: "(e.g., score, accuracy)", "(i.e., score and accuracy)", "(see Figure 2a)", "60 f/s (16.6 ms frame time)", "quality of experience (QoE)", "(M = 21.6, SD = 5.5)", "(p = 0.055)". About one parenthesis every 67 words. Keep the content of a parenthesis under 10 words except for lists of examples.
@@ -689,7 +689,7 @@ Rules:
 ### 8.5 Future work, implications and closers
 
 - Close with impersonal modal future work in both voices: "Future work could {verb} {object}." One sentence per idea, each tied to the limitation it follows, then optionally "Other future work could {verb} ..." or "Another approach is to ..." (spikes26 P65). One paragraph, three sentences. Example: "Future work could study how the same spikes affect other genres, such as racing games, where input timing is less abrupt."
-- Do not write "Our future work is to ..." or "Future work is to ..."; those are the lab's 2022-2023 forms (chi23 P71, "Our future work is to investigate frame rate variation caused by other system configurations", then "Other future work could apply the same methodology ...") and the newest papers list them as a mistake. If the venue wants a plan, write "Our ongoing work involves ..." instead.
+- Do not write "Our future work is to ..." or "Future work is to ..."; those are the lab's forms of 2020 to 2024 (chi23 P71, "Our future work is to investigate frame rate variation caused by other system configurations", then "Other future work could apply the same methodology ...") and the newest papers list them as a mistake. If the venue wants a plan, write "Our ongoing work involves ..." instead (rule VOICE-FUT-001 flags the old form).
 - Implications: "These results can inform game developers and game system developers (e.g., cloud gaming platforms) of performance targets..." (spikes26 P64); "Such studies can further inform design choices for both game developers and competitive players." (i3d26 P69).
 - Conclusion: result sentence in present tense: "The results show a separation between ..."; "Our study results show that increasing frame rates does help player performance up to a point" (fps500 P91).
 
@@ -760,7 +760,7 @@ When the two differ, write as the student. Column "Advisor" is for papers the ad
 | Prose hyphen range | en dash "0–75 ms" | hyphen "18-26 years old" | 6.2 |
 | Definition before use | inside the figure paragraph | a separate definition sentence before the figure paragraph | 3.3 |
 | Time units in prose | ms | ms (lab 2024 onward); "milliseconds" spelled out is the lab's 2022-2023 form | 6.2 |
-| Conclusion future work | "Future work could ..." (3 sentences) | "Future work could ..." (the lab's 2022-2023 form "Our future work is to ... Other future work could ..." is retired) | 8.5 |
+| Conclusion future work | "Future work could ..." (3 sentences) | "Future work could ..." (the lab's 2020-2024 form "Our future work is to ... Other future work could ..." is retired) | 8.5 |
 | Roadmap | one sentence, semicolon-joined, `Section N concludes the paper` or "summarizes our conclusions and suggests possible future work" | same, "Section 7 summarizes our conclusions and possible future work." | qomex25, chi23 |
 | Method sentence about authors' design | "we designed and executed a user study" | "We assess the effects of ... via a user study" | i3d26, chi23 P15 |
 
@@ -768,7 +768,7 @@ Shared by both: no "I" or "you", no contractions, no em dashes, e.g. and i.e. wi
 
 ## 10. Constructed before/after pairs
 
-All three pairs are constructed examples written by this module. The values are placeholders for illustration. Each "before" is generic, AI-sounding prose; each "after" follows this module. After each pair a list of the changes.
+All three pairs are constructed examples written by this module. The values are placeholders for illustration. Each "before" is generic, AI-sounding prose; each "after" follows this module. After each pair a list of the changes. For 24 genuine pairs (an author's paragraph and a generic draft of the same facts, three per section type), see `exemplars/contrastive_pairs.md`.
 
 ### 10.1 Results paragraph (figure paragraph)
 
@@ -858,7 +858,7 @@ Citations
 16. 3.7-5.8 citations per 1k overall; none in abstract or Discussion; related-work paragraphs lead with the surname.
 
 Punctuation
-17. Em dash count = 0 (R VOICE-PUNCT-001). Spaced en dash asides 1.7-6.7 per 1k.
+17. Em dash count = 0 (R VOICE-PUNCT-001). Spaced en dash asides 1.7-6.7 per 1k; aim for 2-3 per 1k, the rate of the 2026 papers.
 18. Semicolons 0.7-2.2 per 1k and at most 1 per paragraph (R VOICE-PUNCT-004). Colons 2.7-8.4 per 1k. Commas 46-60 per 1k. Parentheses 10-19 per 1k.
 19. No exclamation marks (R VOICE-PUNCT-002), no contractions (R VOICE-PUNCT-003), no bold in prose (R VOICE-PUNCT-005).
 20. e.g. and i.e. followed by a comma; no "etc."; Oxford comma in lists of 3 or more (at least 60%, aim 86%).

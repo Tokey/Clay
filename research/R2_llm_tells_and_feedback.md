@@ -3,7 +3,7 @@
 Scope: features of the TEXT only, used to match the authors' genuine papers. No detector-evasion or watermark work (project rule).
 Sources: 34 documents already on disk from the earlier run (`research_dl/llm_tells`, `research_dl/r4_linters`), plus 1 new fetch
 (write-good README). 0 web searches used. Local corpus measurements were made with
-`C:\Users\soulr\AppData\Local\Temp\claude\s\070763700361\scratchpad\r2b_scripts\tell_rates.py` and `...\tell_by_year.py`
+`<scratchpad>\r2b_scripts\tell_rates.py` and `...\tell_by_year.py`
 on `H:\Project Clay\corpus` (usable docs: claypool_first 43 docs / 203k words, all <= 2022; claypool_lab 147 / 715k;
 tokey_first 19 / 73k, all 2023+; impostor 25 / 162k). Rates are per 10k words unless stated.
 
@@ -207,3 +207,82 @@ C3. Shaib, Chakrabarty, Garcia-Olano & Wallace (2025), COLM 2026 (arXiv 2509.191
 utility (density, relevance), information quality (factuality, bias), and style quality (repetition, templatedness, coherence,
 fluency, verbosity, word complexity, tone). Agreement on spans was moderate (pairwise span precision 0.64-0.80), but agreement on
 whole-document "slop" labels was near zero (Cohen's kappa -0.12 to 0.11). Localized spans are reliable; global verdicts are not.
+
+## DECISIONS for Project Clay
+
+D1. Gate every tell by the authors' measured rates, not by "sounds like AI". `scripts/build_rules.py` builds the TELL rules from
+    `analysis/llm_tells_validated.csv`: ban -> error, avoid -> warning, limit -> a per-1k cap at about three times the authors'
+    rate, allow -> no rule. Module `skill/lexiclay/modules/10-avoid-tells.md` (rule 1 and the tables in sections 2-3) tells the writer
+    to check the rate columns before deleting a word.
+
+D2. Keep the words the authors really use. "In order to", "moreover", "insights" (alone), "robust" (technical sense), "perhaps"
+    and "tends to" are allowed or capped, not banned: see `skill/lexiclay/modules/10-avoid-tells.md` (the `robust`, `moreover` and
+    `insights` entries, and the hedging list) and the allow rows that `scripts/build_rules.py` skips. The pair "valuable insights"
+    stays banned.
+
+D3. Validate each rule for precision on genuine text. `scripts/build_rules.py` (`validate`, `main`) runs every rule over the
+    authors' papers and over LLM texts, writes `validation/results/rules_validation.csv`, and demotes an error that fires on more
+    than 15% of genuine papers to a warning. This is looser than the < 10% false-positive criterion R2 cites from Google, and it
+    is the stated reason the em dash rule (`VOICE-PUNCT-001`) is a warning in `skill/lexiclay/modules/10-avoid-tells.md`
+    (section 4.10).
+
+D4. Use R2's syntactic and rhetorical tells as sentence-shape rules. `scripts/build_rules.py` holds TELL-SHAPE-001 to 008:
+    "highlights/underscores" summaries, "not just X but Y" negative parallelism, restating frames, "whether it is X, Y or Z"
+    lists, evaluative openers, "a crucial role", and "provides valuable insights". They are documented in
+    `skill/lexiclay/modules/10-avoid-tells.md` (section 4). Participial analysis clauses and nominalizations are covered
+    only as document-level profile habits there, not as a hit-by-hit rule.
+
+D5. Fix a tell by rewriting around a fact, not by swapping a synonym. `skill/lexiclay/modules/10-avoid-tells.md` (rules 2 and 5)
+    follows the synonym-cluster finding of Galpin et al.: replacing `utilize` with `employ` or `crucial` with `essential` keeps
+    the signal, so each ban lists a plain replacement and the module warns against adding a different tell.
+
+D6. Turn statistical deviations into advice the writer can act on. `evaluator/clayvaluator/habits.py` reports about 35 small word
+    and punctuation habits (", so", "it", "that", "=", colons, numbers) in uses per 1,000 words against each author's 10th, 50th and
+    90th percentile, with a "too many" and a "too few" action per habit. `evaluator/clayvaluator/attribute.py` adds sentence
+    occlusion (the score change when one sentence is removed) and per-word contributions. The loop that uses them is in
+    `skill/lexiclay/modules/11-revise.md` (sections 3 and 4). This follows the feedback finding that advice should be local, specific,
+    and say what, why and how.
+
+D7. Let later papers win where the style drifted. `evaluator/clayvaluator/habits.py` takes the advisor's reference from papers
+    dated `RECENT_YEAR = 2018` on, and `skill/lexiclay/modules/11-revise.md` (the `habits` row of the report table) states it. R2's
+    stricter point, that lexical exemptions must be anchored on pre-2023 text, was not adopted as a separate rule: the student's
+    papers are all from 2023 or later, so the cut is applied to the advisor only.
+
+D8. Guard against over-correction. R2 found that generic checkers delete the human features. `evaluator/clayvaluator/rules.py`
+    and `scripts/build_rules.py` (`REGISTER`, `register_rule`) flag text that is too simple (short words, high Flesch score), and
+    `skill/lexiclay/modules/10-avoid-tells.md` (rule 8) says that removing tells is not the same as simplifying.
+
+D9. Not acted on. R2's proposed Vale-compatible `rules.yaml` superset, four severity levels, SARIF output and a versioned,
+    re-measured tell lexicon were not built. `evaluator/clayvaluator/rules.py` uses its own schema with the Vale-style rule types
+    (existence, substitution, occurrence, metric) plus a structure type, three severities (error, warning, info), and
+    `python -m clayvaluator score` writes markdown, HTML and JSON. The reason is cost: the loop needs only the report that
+    `skill/lexiclay/modules/11-revise.md` reads, and no tool re-measures the tell table over time.
+
+## References
+
+Tags: [web] = seen with a URL in the text; [disk] = a file in this repository; [unverified] = named in the text, not confirmed here.
+- Kobak, Gonzalez-Marquez, Horvat & Lause (2025). Science Advances 11(27):eadt3813; arXiv 2406.07016; `results/excess_words.csv`. [unverified]
+- Holzwarth, Gonzalez-Marquez & Kobak (2026). arXiv 2608.10715. [unverified]
+- Liang, Izzo, Zhang et al. (2024). ICML, PMLR 235; arXiv 2403.07183. [unverified]
+- Liang, Zhang, Wu et al. (2024). Mapping the increasing use of LLMs in scientific papers. arXiv 2404.01268. [unverified]
+- Juzek & Ward (2025). COLING, pp. 6397-6411; arXiv 2412.11385; follow-up arXiv 2508.01930. [unverified]
+- Galpin, Anderson & Juzek (2025). arXiv 2506.21817. [unverified]
+- Gray (2024). arXiv 2403.16887. [unverified]
+- Geng & Trotta (2024). arXiv 2404.08627; Geng & Trotta (2025). arXiv 2502.09606. [unverified]
+- Wikipedia, WikiProject AI Cleanup: "Signs of AI writing" and the "signs of human writing" notes (read 2026-12-03). [unverified]
+- Russell, Karpinska & Iyyer (2025). ACL. [unverified]
+- Reinhart et al. (2025). PNAS 122(8):e2422455122. [unverified]
+- Desaire et al. (2023). Cell Reports Physical Science 4(6). [unverified]
+- Shaib et al. (2024). EMNLP. [unverified]
+- Chakrabarty, Laban & Wu (2025). CHI (LAMP corpus). [unverified]
+- Herbold et al. (2023). arXiv 2304.14276. [unverified]
+- Munoz-Ortiz et al. (2024). Artificial Intelligence Review 57:265. [unverified]
+- Miletic & Falk (2026). arXiv 2605.19936. [unverified]
+- Paech et al. (2025). arXiv 2510.15061. [unverified]
+- Sun et al. (2025). arXiv 2502.12150. [unverified]
+- Freeburg (2026). arXiv 2603.27006. [unverified]
+- Shaib, Chakrabarty, Garcia-Olano & Wallace (2025). arXiv 2509.19163. [unverified]
+- Vale (prose linter, including the native LaTeX support of v3.29), proselint (lintscore), and write-good README. [unverified]
+- Shute (2008); Hattie & Timperley (2007); Fleckenstein et al. (2023). Feedback literature. [unverified]
+- `evaluator/clayvaluator/lexicons.py`, the lexicon that maps moreover->also. [disk]
+- Local corpus scripts `tell_rates.py` and `tell_by_year.py` (run on the corpus; not in this repository). [unverified]

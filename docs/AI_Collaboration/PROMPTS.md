@@ -35,5 +35,8 @@ Automatic messages (usage-limit notices, task notifications and reminders to rep
 | P27 | 12-14 |  | continue |
 | P28 | 12-14 |  | sorry allow all |
 | P29 | 12-14 | yes | i clocked no by mistake |
+| P30 | 12-14 11:54 |  | was the paper regenerated? |
+| P31 | 12-14 12:15 |  | why is the projet not done 100% ... f=finish |
+| P32 | 12-14 17:57 |  | cont |
 
-29 prompts: 7 in session 1 (2026-12-03 to 12-04) and 22 in session 2 (2026-12-05 to 12-14). 11 were queued. P28 and P29 approve the second sealed read of the private test paper, which the permission system had blocked.
+32 prompts: 7 in session 1 (2026-12-03 to 12-04) and 25 in session 2 (2026-12-05 to 12-14). 11 were queued. P28 and P29 approve the second sealed read of the private test paper, which the permission system had blocked. P31 asked to finish the remaining 6% of the project, and P32 resumed the work.

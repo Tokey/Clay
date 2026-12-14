@@ -20,6 +20,62 @@ DEFAULTS = dict(sentence_logit=-0.40, strong_logit=-0.80, gate=0.95, max_share=0
                 label_min_pt=6.0, caption_min_words=6)
 
 
+def tabular(text: str) -> bool:
+    """A 'sentence' of eight or more tokens, more than 40% of them with digits, is a table row, not prose."""
+    toks = text.split()
+    return len(toks) >= 8 and sum(any(ch.isdigit() for ch in t) for t in toks) / len(toks) > 0.4
+
+
+def in_float(rects: dict, floats: list) -> bool:
+    """True when the first line of the text lies inside a figure or table region: the parser read it out of a
+    float, so it is not prose and gets no mark. rects = {page: [(x0, y0, x1, y1), ...]}; floats = [(page, rect)]."""
+    for pg, rs in rects.items():
+        for r in rs[:1]:
+            cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2
+            if any(fp == pg and fr[0] <= cx <= fr[2] and fr[1] <= cy <= fr[3] for fp, fr in floats):
+                return True
+    return False
+
+
+def pick_sentences(chunks: list, cfg: dict):
+    """The sentences to mark. A sentence of five or more words is a candidate for an author when taking it out
+    raises its passage's logit by more than cfg['sentence_logit'] (its effect d is below that value) and the
+    passage scores under cfg['gate'] for that author. At most cfg['max_share'] of the sentences are kept, the
+    strongest first. Returns (candidates, ids of the kept sentences, number of sentences of five or more words);
+    a candidate is (strongest effect, chunk, sentence, authors)."""
+    cand = []
+    for c in chunks:
+        for s in c["sents"]:
+            if not s.get("d") or s["n"] < 5:
+                continue
+            hit = [p for p in ("claypool", "tokey") if s["d"][p] < cfg["sentence_logit"] and c["prob"][p] < cfg["gate"]]
+            if hit:
+                cand.append((min(s["d"][p] for p in hit), c, s, hit))
+    n_sent = sum(1 for c in chunks for s in c["sents"] if s["n"] >= 5)
+    keep = {id(x[2]) for x in sorted(cand, key=lambda x: x[0])[: max(1, int(n_sent * cfg["max_share"]))]}
+    return cand, keep, n_sent
+
+
+def rewrite_paragraph(n_sents: int, n_marked: int) -> bool:
+    """A paragraph of two or more sentences is marked as a whole when half or more of them (at least two) are marked."""
+    return n_sents >= 2 and n_marked >= max(2, (n_sents + 1) // 2)
+
+
+def figure_notes(f: dict, cfg: dict) -> list:
+    """Measured problems of one figure or table (see figures.find_figures for the fields)."""
+    notes = []
+    if f["label_min_size"] is not None and f["kind"] == "figure" and f["label_min_size"] < cfg["label_min_pt"]:
+        notes.append(f"the smallest text in the figure is {f['label_min_size']} pt (the caption is "
+                     f"{f['caption_size']} pt): enlarge the labels")
+    if f["caption_words"] < cfg["caption_min_words"]:
+        notes.append(f"the caption has {f['caption_words']} words: say what the figure shows and how to read it")
+    if f["caption"] and not f["caption"].rstrip().endswith("."):
+        notes.append("the caption does not end with a period")
+    if f["kind"] == "figure" and f["raster_share"] > 0.5:
+        notes.append("the figure is a raster image: export plots as vector graphics (screenshots are fine)")
+    return notes
+
+
 def _root(root):
     root = Path(root).resolve() if root else Path(__file__).resolve().parents[2]
     if str(root / "evaluator") not in sys.path:
@@ -55,30 +111,8 @@ def analyse(pdf_path, root=None, model="auto", exclude=None, out_dir=None, cfg=N
         for si, sx in enumerate(p["sents"]):
             index.setdefault(sx["text"], []).append((pi, si))
 
-    def in_float(rects):
-        """Text that the parser read out of a table or a figure is not prose: no mark for it."""
-        for pg, rs in rects.items():
-            for r in rs[:1]:
-                cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2
-                if any(fp == pg and fr[0] <= cx <= fr[2] and fr[1] <= cy <= fr[3] for fp, fr in floats):
-                    return True
-        return False
-
-    def tabular(text):
-        toks = text.split()
-        return len(toks) >= 8 and sum(any(ch.isdigit() for ch in t) for t in toks) / len(toks) > 0.4
-
     # ---- sentences and words
-    cand = []
-    for c in attr["chunks"]:
-        for s in c["sents"]:
-            if not s.get("d") or s["n"] < 5:
-                continue
-            hit = [p for p in ("claypool", "tokey") if s["d"][p] < cfg["sentence_logit"] and c["prob"][p] < cfg["gate"]]
-            if hit:
-                cand.append((min(s["d"][p] for p in hit), c, s, hit))
-    n_sent = sum(1 for c in attr["chunks"] for s in c["sents"] if s["n"] >= 5)
-    keep = {id(x[2]) for x in sorted(cand, key=lambda x: x[0])[: max(1, int(n_sent * cfg["max_share"]))]}
+    cand, keep, n_sent = pick_sentences(attr["chunks"], cfg)
     spans, loc = {}, {}
     for c in attr["chunks"]:  # locate every sentence in order, so the cursor follows the text
         for s in c["sents"]:
@@ -90,7 +124,7 @@ def analyse(pdf_path, root=None, model="auto", exclude=None, out_dir=None, cfg=N
         if id(s) not in keep:
             continue
         span = spans.get(id(s))
-        if tabular(s["text"]) or (span and in_float(ws.rects(*span))):
+        if tabular(s["text"]) or (span and in_float(ws.rects(*span), floats)):
             continue
         if span is None:
             lost += 1
@@ -131,7 +165,7 @@ def analyse(pdf_path, root=None, model="auto", exclude=None, out_dir=None, cfg=N
     # ---- paragraphs
     for pi, ms in sorted(per_para.items()):
         n = len(paras[pi]["sents"]) if pi < len(paras) else 0
-        if n >= 2 and len(ms) >= max(2, (n + 1) // 2):
+        if rewrite_paragraph(n, len(ms)):
             rects = {}
             for m in ms:
                 for p, rs in m["rects"].items():
@@ -157,7 +191,7 @@ def analyse(pdf_path, root=None, model="auto", exclude=None, out_dir=None, cfg=N
         target = sents[si]["text"] if 0 <= si < len(sents) else (sents[0]["text"] if sents else "")
         span = ws.find(target, advance=False) if target else None
         rects = {}
-        if tabular(target) or (span and in_float(ws.rects(*span))):
+        if tabular(target) or (span and in_float(ws.rects(*span), floats)):
             continue
         if span:
             piece = f.get("match") or ""
@@ -195,19 +229,10 @@ def analyse(pdf_path, root=None, model="auto", exclude=None, out_dir=None, cfg=N
 
     # ---- figures and tables
     for f in figs:
-        notes = []
-        if f["label_min_size"] is not None and f["kind"] == "figure" and f["label_min_size"] < cfg["label_min_pt"]:
-            notes.append(f"the smallest text in the figure is {f['label_min_size']} pt (the caption is "
-                         f"{f['caption_size']} pt): enlarge the labels")
-        if f["caption_words"] < cfg["caption_min_words"]:
-            notes.append(f"the caption has {f['caption_words']} words: say what the figure shows and how to read it")
-        if f["caption"] and not f["caption"].rstrip().endswith("."):
-            notes.append("the caption does not end with a period")
-        if f["kind"] == "figure" and f["raster_share"] > 0.5:
-            notes.append("the figure is a raster image: export plots as vector graphics (screenshots are fine)")
+        notes = figure_notes(f, cfg)
         marks.append(dict(id=f["id"], kind=f["kind"], who="both", text=f["caption"], page=f["page"],
                           reason=("Measured: " + "; ".join(notes) + "." if notes else
-                                  "No measured problem. Check the figure against the figure rules of the skill."),
+                                  f"No measured problem. Check the {f['kind']} against the {f['kind']} rules of the skill (module 04)."),
                           facts={k: f[k] for k in ("caption_words", "caption_size", "label_min_size", "n_labels", "raster_share")},
                           crop=f.get("crop"), rects={f["page"]: [f["rect"]]}, caption_rect=f["caption_rect"], needs_review=True))
 

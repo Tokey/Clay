@@ -260,8 +260,8 @@ Write instead: an inline enumeration: `1) ..., 2) ..., and 3) ...`, as in C-Conf
 ### 4.10 Em dashes (VOICE-PUNCT-001, warning)
 
 Shape: a clause set off with an unspaced or spaced em dash.
-Authors: the em dash rate is 0 per 1k at the median in all groups (90th percentile: S 0.14, A 0.28, O 0.79); the rule fires in 31% of student and 15% of advisor documents. The authors use a spaced en dash for an aside: "Zombiefield – a single player FPS game ... –" (T-FDG-2026-Adaptive-Time-Delay-for-Improving-Player-Experienc). Spaced en dash rate: S 3.9, A 2.8, O 0 per 1k (some of these are title separators and numeric ranges; inferred).
-Write instead: a comma, parentheses or a new sentence. Use a spaced en dash only for an aside of the kind above, once or twice per paper. In the authors' titles, a hyphen or en dash separates the name from the description: "Timing Matters - The Impact of Event-Specific Frametime Spikes in First-Person Shooter Games" (T-QoMEX-2025-Timing-Matters-The-Impact-of-Event-Specific-Framet). Numeric ranges use `--` in LaTeX source.
+Authors: the em dash rate is 0 per 1k at the median in all groups (90th percentile: S 0.14, A 0.28, O 0.79); the rule fires in 31% of student and 15% of advisor documents. The authors use a spaced en dash for an aside: "Zombiefield – a single player FPS game ... –" (T-FDG-2026-Adaptive-Time-Delay-for-Improving-Player-Experienc). Spaced en dash rate: S 3.9, A 2.8, O 0 per 1k (some of these are title separators and numeric ranges). Counting only asides with a word on both sides, the student's median is 4.4 per 1k (15 per paper; the 2026 papers 1.6-3.0 per 1k) and the advisor's own papers 0.7 per 1k (2 per paper).
+Write instead: a comma, parentheses or a new sentence. Use a spaced en dash for an aside of the kind above at about 2-3 per 1k words in a student-first paper (module 06, Section 5.2, item 2), and only once or twice in an advisor-first paper. In the authors' titles, a hyphen or en dash separates the name from the description: "Timing Matters - The Impact of Event-Specific Frametime Spikes in First-Person Shooter Games" (T-QoMEX-2025-Timing-Matters-The-Impact-of-Event-Specific-Framet). Numeric ranges use `--` in LaTeX source.
 Caution: do not remove dashes by writing long comma chains. Keep sentences near 20 words.
 
 ### 4.11 Sentence-opening intensifiers (TELL-SHAPE-005, warning)
@@ -488,7 +488,7 @@ Shapes
 - [ ] No exclamation mark, no contraction.
 - [ ] No bold or italic inside sentences; run-in headings only where the template calls for them.
 - [ ] No bullet list in Introduction, Related Work, Results, Discussion or Conclusion; lists are inline 1) 2) 3), a numbered procedure, or questionnaire items.
-- [ ] Em dashes: 0. A spaced en dash for an aside at most twice in the paper.
+- [ ] Em dashes: 0. Spaced en dash asides at about 2-3 per 1k words in a student-first paper, once or twice in an advisor-first paper.
 - [ ] Paragraphs end on a fact, a number or a citation, not on a restatement.
 
 Document level

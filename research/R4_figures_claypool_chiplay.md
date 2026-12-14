@@ -4,7 +4,7 @@ Report for Project Clay (paper-writer skill + evaluator). Written 2026-12-03. St
 
 ## Summary
 
-(see end of file; filled in last)
+This report collects the figure and table rules that Mark Claypool publishes in his one-page writing guides, checks them against measurements of how the student and the advisor actually write, and adds conventions for HCI, games and QoE user studies and the CHI PLAY template. Claypool's own graph rules (fourteen items, plus the Jain checklist) and his table rules are quoted from primary sources, and the corpus measurements show, for example, that most captions are sentence-case noun phrases ending in a period and that figures are introduced as "Figure N shows". The report also covers error bars, the choice between bars and lines, how QoE is measured and plotted, color-blind-safe palettes, reproducing the two authors' plotting looks in matplotlib, and figure descriptions for accessibility. Ten decisions follow for Project Clay. Every plotted mean carries a capped 95% confidence interval. Chart type follows data shape, with no pie charts and no dual axes. Axes start at zero or at the scale range, with ticks at the tested levels. The student and advisor each get a plotting look, and plots are saved as vector PDF with embedded fonts. Captions have no inner title. The evaluator warns on "Fig. 3" style references and on uncited figures, and the marker checks figure font size. Tables use booktabs, and every figure gets a written description. Each decision is mapped to the skill module, plotting script, evaluator rule or marker file that implements it.
 
 ## Findings
 
@@ -340,3 +340,94 @@ calls all used a February deadline, so expect about mid-February 2027 [unverifie
   example: "Line graph showing number of pauses from 0 to 350 on the Y axis against % of movement from 0 to 100 in
   increments of 5 on the X axis. Four lines are shown. ..." Photos: "describe the subject and the location or setting".
 
+## DECISIONS for Project Clay
+
+D1. Spread on every mean. Each plotted mean carries a capped 95% confidence interval, the text names the bar type once per
+    figure, and the student caption adds "Mean with 95% confidence interval." (Claypool G1; Cumming & Finch; Belia et al.).
+    Built in `skill/lexiclay/modules/04-figures-tables.md` (rule Q2, Q8) and in `skill/lexiclay/scripts/clayplot.py`
+    (`line_ci` draws `ax.errorbar` with the CI; student `errorbar.capsize` 3, advisor 2). Within-subject bar overlap is
+    never used to claim significance; the test is.
+
+D2. Chart choice by data shape. Numeric IV -> points at the tested levels joined by lines; unordered categories ->
+    bars or unjoined points; distributions -> CDF or box plot, never a histogram by default; never a pie chart, never two
+    y-axes; a log axis only for a heavy-tailed CCDF. Built as the decision table (Section 3) and "Never draw" list in
+    `skill/lexiclay/modules/04-figures-tables.md`; `clayplot.py` supplies `cdf`, `grouped_bars`, `small_multiples`, `fit_line`.
+
+D3. Axes start at zero or at the scale range. Fixed y ranges (0-100 percent, 0-1 fractions, 1-5 QoE) even when the effect
+    looks small; x ticks exactly at the tested levels; every axis label has measure and unit. Built as Q3, Q4, Q6 in
+    `skill/lexiclay/modules/04-figures-tables.md`; `clayplot.labels` sets the limits (integer ticks for 1-5, steps of 20
+    for 0-100) and `line_ci` sets `xticks_at_levels`.
+
+D4. Claypool's graph rules as checkable items. His 14 graph rules (G1-G14) and the Jain checklist are kept as a table with
+    "how an agent checks it" and as a per-figure question list. Built in Section 13 of
+    `skill/lexiclay/modules/04-figures-tables.md`; the checker side covers the machine-checkable ones (see D8, D9).
+
+D5. Two plotting looks, no third-party style package. The student look (DejaVu Sans, framed legend, outward ticks, color
+    plus marker per series, 6.4 x 4.0 in) is the default; the advisor look (Helvetica-like, inward mirrored ticks, no legend
+    frame, gnuplot colors and markers, 5.0 x 3.5 in) is for the advisor as first author. Built as `STUDENT_RC`, `ADVISOR_RC`,
+    `SERIES`, `GNUPLOT`, `GNU_MARKERS` and `use_style` in `skill/lexiclay/scripts/clayplot.py`; SciencePlots is not
+    imported anywhere (it needs a `latex` binary, which Tectonic does not give).
+
+D6. Vector output with embedded fonts. Plots are saved as PDF and PNG with `pdf.fonttype` 42 so TrueType fonts embed
+    (the Type 3 default fails publisher font checks); `savefig.dpi` 300. Built in `STUDENT_RC`/`ADVISOR_RC` and `save()` in
+    `skill/lexiclay/scripts/clayplot.py`. The marker flags raster plots ("export plots as vector graphics") in
+    `marker/claymark/figures.py` (`raster_share`) and `marker/claymark/mark.py`.
+
+D7. Captions and in-text reading. No title inside a plot; the caption is a sentence-case noun phrase "{DV} versus {IV}."
+    ending in a period (Claypool 84%, student 99% of captions); each figure is introduced as "Figure N shows ...", then axes,
+    data, message. Built as Q7-Q10 and Sections 10-11 of `skill/lexiclay/modules/04-figures-tables.md`. The marker measures
+    caption length and the final period per float in `marker/claymark/figures.py` (`caption_words`, `caption`) and
+    `marker/claymark/mark.py`.
+
+D8. Figure-reference rules in the evaluator. "Fig. 3" in running text, "as shown in Figure 3" and figures never cited are
+    warnings, because both authors write "Figure N shows ...". Built as FIG-REF-001, FIG-REF-002 and FIG-REF-003 in
+    `scripts/build_rules.py` (level SHOULD, severity warning).
+
+D9. Font size of figure text (G7). The marker compares the smallest text inside each figure with the threshold
+    `label_min_pt` and reports it against the caption size. Built in `marker/claymark/figures.py` (`label_min_size`,
+    `caption_size`) and `marker/claymark/mark.py`.
+
+D10. Tables and accessibility. Tables use booktabs with three horizontal rules, no vertical rules, caption above, units in
+    the header (Claypool "tables"; SIGCHI "real table, not an image"). Every figure gets a `\Description{...}` written by the
+    SIGACCESS rules (not a copy of the caption), and a color-blind-safe set (Okabe-Ito, Petroff alternative) is used when
+    more than 3 series are needed. Built as Q13 and Sections 12 and 14 (14.3 alt text, template at line 531 `\Description{TODO}`)
+    of `skill/lexiclay/modules/04-figures-tables.md`.
+
+## References
+
+The links below were not re-checked on 2026-12-14; they are as given inline in the text above. Tags: [web] = seen when the
+report was written; [unverified] = no link given, not confirmed.
+- Claypool, M. One-Pagers index (linked from https://web.cs.wpi.edu/~claypool/misc/); pages at https://web.cs.wpi.edu/~claypool/one-pagers/<name>.html: graphs, graph-checklist, tables, abstract, introduction, background-rw, methodology, writing-full, conclusion, future, dos-donts, references, outline, appendix, run-length, rebuttal. [web]
+- "Good Graphs and Charts" (v1.2). https://web.cs.wpi.edu/~claypool/one-pagers/graphs.html [web]
+- Graph checklist (v1.1; after Jain 1991, Box 10.1). https://web.cs.wpi.edu/~claypool/one-pagers/graph-checklist.html [web]
+- Tables (v1.1). https://web.cs.wpi.edu/~claypool/one-pagers/tables.html [web]
+- IMGD 2905 "Data Analysis for Game Development" course page. https://web.cs.wpi.edu/~imgd2905/d24/ [web]
+- IMGD 2905 Project 1. https://web.cs.wpi.edu/~imgd2905/d24/projects/proj1/index.html [web]
+- IMGD 2905 "Presenting Data" slides. https://web.cs.wpi.edu/~imgd2905/d24/slides/present-data.pdf [web]
+- IMGD 2905 worked analysis example. https://web.cs.wpi.edu/~imgd2905/d20/samples/analysis-example.html [web]
+- CS 529 "Multimedia Networking" course page. https://web.cs.wpi.edu/~cs529/s15/ [web]
+- CS 529 Project 1b. https://web.cs.wpi.edu/~cs529/s15/projects/proj1b/index.html [web]
+- CS 529 "How to Give a Talk" slides. https://web.cs.wpi.edu/~cs529/s15/slides/talk-on-talk.pdf [web]
+- CS 529 "Experiments in Computer Science" slides. https://web.cs.wpi.edu/~cs529/s15/slides/experiments.pdf [web]
+- CS 533 course page. https://web.cs.wpi.edu/~claypool/courses/533-S04/ [web]
+- CS 533 "Art of Data Presentation" slides. https://web.cs.wpi.edu/~claypool/courses/533-S04/slides/presentation.pdf [web]
+- Jain, R. (1991). The Art of Computer Systems Performance Analysis. Wiley. (Box 10.1; ch. 10-11.) [unverified]
+- Full Papers - CHI PLAY 2026. https://chiplay.acm.org/2026/full-papers/ ; Wayback snapshot https://web.archive.org/web/20260207124407/https://chiplay.acm.org/2026/full-papers/ [web]
+- ACM PACMHCI submission templates. https://dl.acm.org/journal/pacmhci/submission-templates [web]
+- CHI 2027 papers call. https://chi2027.acm.org/authors/papers/ [web]
+- Cumming & Finch (2005). Inference by Eye: Confidence Intervals and How to Read Pictures of Data. American Psychologist 60(2):170-180. https://sci.utah.edu/~kpotter/Library/Papers/cumming:2005:CIRP/index.html [web]
+- APS Student Notebook on inference by eye. https://www.psychologicalscience.org/?p=31721 [web]
+- Cambridge MRC CBU statistics FAQ on confidence intervals. https://imaging.mrc-cbu.cam.ac.uk/statswiki/FAQ/cis [web]
+- Belia, Fidler, Williams & Cumming (2005). Researchers misunderstand confidence intervals and standard error bars. Psychological Methods. https://sci.utah.edu/~kpotter/Library/Papers/belia:2005:RMCI/index.html [web]
+- Cumming (2009). Inference by eye: Reading the overlap of independent confidence intervals. Statistics in Medicine. [unverified]
+- Weissgerber, Milic, Winham & Garovic (2015). Beyond bar and line graphs: time for a new data presentation paradigm. PLoS Biology 13(4):e1002128. https://pubmed.ncbi.nlm.nih.gov/25901488/ (doi:10.1371/journal.pbio.1002128) [web]
+- ITU-T P.910 (10/2023). https://www.itu.int/dms_pubrec/itu-t/rec/p/T-REC-P.910-202310-I!!TOC-HTM-E.htm [web]
+- ITU-T P.809 (06/2018), summary. https://www.itu.int/dms_pubrec/itu-t/rec/p/T-REC-P.809-201806-I!!SUM-HTM-E.htm [web]
+- "ITU-T Standardization Activities Targeting Gaming Quality of Experience", SIGMM Records. https://records.sigmm.org/?p=10193 [web]
+- Hossfeld, Heegaard, Varela & Moller (2016). QoE beyond the MOS. Quality and User Experience 1(1):2. [unverified]; "Formal Definition of QoE Metrics", arXiv:1607.00321. https://arxiv.org/pdf/1607.00321 [web]
+- Petroff (2021, rev. 2024). Accessible Color Sequences for Data Visualization. arXiv:2107.02270. https://arxiv.org/abs/2107.02270v3 [web]
+- matplotlib 3.11 petroff10 style sheet. https://matplotlib.org/3.11.0/gallery/style_sheets/petroff10.html [web]
+- Okabe & Ito, Color Universal Design palette (as shipped in matplotlib `seaborn-v0_8-colorblind`). [unverified]
+- Garrett, J. D. SciencePlots. doi:10.5281/zenodo.4106649; https://github.com/garrettj403/SciencePlots [web]
+- SIGCHI Accessibility Guide for Authors (2024-08-15). https://sigchi.org/resources/guides-for-authors/accessibility/ [web]
+- SIGACCESS, Describing Figures. https://www.sigaccess.org/welcome-to-sigaccess/resources/describing-figures/ [web]

@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .score import Evaluator
+from .score import Evaluator, NothingToScore
 
 PROFILES = ("tokey", "claypool", "blend")
 
@@ -34,11 +34,15 @@ def main(argv=None):
     rows = []
     for f in a.files:
         row = dict(file=str(f))
-        for tag, ev in evs.items():
-            rep = ev.score(f, with_text=False)
-            row["n_words"] = rep["n_words"]
-            for p in PROFILES:
-                row[f"{p}_{tag}"] = round(rep["scores"][p]["score"], 4)
+        try:
+            for tag, ev in evs.items():
+                rep = ev.score(f, with_text=False)
+                row["n_words"] = rep["n_words"]
+                for p in PROFILES:
+                    row[f"{p}_{tag}"] = round(rep["scores"][p]["score"], 4)
+        except NothingToScore as e:
+            print(f"skipped: {e}")
+            continue
         for p in PROFILES:
             row[f"{p}_gap"] = round(row[f"{p}_dev"] - row[f"{p}_sealed"], 4)
         rows.append(row)

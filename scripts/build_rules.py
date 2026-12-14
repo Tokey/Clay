@@ -54,11 +54,11 @@ CONVENTIONS = [
     # person and address
     dict(id="VOICE-PERS-001", level="MUST", severity="error", type="existence", scope="sentence", flags="i",
          pattern=r"\b(you|your|yours|yourself)\b",
-         message="Second person ('{match}').", suggestion="Write about players or participants.",
+         message="Second person ('{match}').", suggestion="Use a third-person subject: players or participants in a user study; users, the system or the network in a systems or measurement paper.",
          why="The authors never address the reader."),
     dict(id="VOICE-PERS-002", level="SHOULD", severity="warning", type="structure", check="first_person_balance", max_per_1k=7.0,
          message="'we/our/us' at {rate} per 1k words.",
-         suggestion="Use the study, the game or the participants as the subject; keep 'we' for what the authors did and decided.",
+         suggestion="Use the study, the system, the game or the participants as the subject; keep 'we' for what the authors did and decided.",
          why="The authors use we/our/us about 4-5 times per 1k words in total; LLM drafts use 10 or more."),
     # units and numbers
     dict(id="NUM-UNIT-001", level="MUST", severity="error", type="existence", scope="sentence", flags="i",
@@ -120,6 +120,17 @@ CONVENTIONS = [
          pattern=r"\b(offers?|provides?) (valuable|important|actionable|practical|key|new) (insights?|guidance|implications)\b",
          message="'{match}'.", suggestion="Name the guidance: 'Game developers should keep stutters under 20 ms.'",
          why="The authors give the concrete takeaway instead."),
+    # recency rules: forms the newest papers retired (the later papers win)
+    dict(id="VOICE-FUT-001", level="SHOULD", severity="warning", type="existence", scope="sentence", flags="i",
+         pattern=r"\b(our )?future work (is|will be) to\b",
+         message="'{match}' (the lab's form up to 2024).",
+         suggestion="Write 'Future work could ...' (module 06, Section 8.5), or 'Our ongoing work involves ...' when the venue wants a plan.",
+         why="'Our future work is to' appears in lab papers from 2020 to 2024 (15% of the advisor's papers) and in none of the student's; no 2025-2026 paper uses it, and those write 'Future work could ...'."),
+    dict(id="NUM-YVAL-001", level="SHOULD", severity="warning", type="existence", scope="sentence", sections=["results"],
+         pattern=r"\bfrom (?:about )?[\d.]+\s?%?\S*\s(?:at|for|with) [\d.]+\s?\S*\sto (?:about )?[\d.]+\s?%?\S*\s(?:at|for|with) [\d.]+",
+         message="Both y-values printed in results prose ('{match}').",
+         suggestion="Name the x-axis breakpoints and read the trend in words; keep the y-values in the figure or table (module 03, Section 5.2).",
+         why="The student's 2025-2026 results prose names the condition levels and leaves y-values to figures and tables; 'from 48% at 0 ms to 44% at 675 ms' is the 2024 form."),
 ]
 
 STRUCTURE = [
@@ -204,8 +215,9 @@ REGISTER = {
                             ""),
     "pos_num": ("Numbers per 100 words", 1.27, 5.02,
                 "",
-                "Too many numbers in the running text (the authors' median is about 3 per 100 words). State the key "
-                "values and leave the rest to the figures and tables."),
+                "Too many numbers in the running text (the authors' median is about 3 per 100 words). In results prose, "
+                "name the x-axis breakpoints (the condition levels) and read the trend in words; leave the y-values to the "
+                "figures and tables and print one rounded value only for a threshold or a ratio (module 03, Section 5.2)."),
     "pos_adj": ("Adjectives per 100 words", 6.25, 11.89,
                 "Too few adjectives (the authors' median is about 8 per 100 words: higher, lower, significant, average, "
                 "different). Describe conditions and effects as they do.",

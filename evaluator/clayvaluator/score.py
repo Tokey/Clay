@@ -19,6 +19,7 @@ Target (the project goal): blend >= 0.95, each author >= 0.90, blend inside the 
 from __future__ import annotations
 
 import argparse
+import sys
 import csv
 import json
 import math
@@ -40,6 +41,10 @@ DEFAULT_RULES = ("skill/lexiclay/rules/rules.yaml",)
 
 def _root_default():
     return Path(__file__).resolve().parents[2]
+
+
+class NothingToScore(ValueError):
+    """The text has no sentence left to score: it is empty, or the copy guard removed all of it as copied."""
 
 
 class Evaluator:
@@ -148,6 +153,13 @@ class Evaluator:
         rep["copy_guard"] = cg
         # document
         chunks = self._chunks(scored)
+        if not chunks:
+            n_drop = len(cg.get("dropped") or [])
+            raise NothingToScore(
+                f"nothing to score in {source or 'the text'}: "
+                + (f"the copy guard removed all {n_drop} sentences as copied from the corpus (max containment "
+                   f"{cg.get('max_containment')}). Score your own text; for a paper that is in the corpus, pass "
+                   f"--exclude DOC_ID." if n_drop else "the text has no sentences."))
         recs, res = self._score_chunks(chunks)
         prof = {}
         for p in res:
@@ -417,7 +429,11 @@ def main(argv=None):
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
     ev = Evaluator(a.root, a.model, a.rules)
-    rep = ev.score(a.paper, exclude=set(a.exclude) or None)
+    try:
+        rep = ev.score(a.paper, exclude=set(a.exclude) or None)
+    except NothingToScore as e:
+        print(f"clayvaluator score: {e}", file=sys.stderr)
+        raise SystemExit(2)
     from .report import to_html, to_markdown, to_terminal
     if a.json:
         Path(a.json).write_text(json.dumps(rep, indent=1, default=float), encoding="utf-8")

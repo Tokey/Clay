@@ -1,0 +1,238 @@
+{
+ "test": "Rebuild of a held-out published paper from its study notes (tests/rebuild/README.md)",
+ "date": "2026-12-14",
+ "held_out_paper": {
+  "doc_id": "T-FDG-2026-Impact-of-Frametime-Spikes-on-Performance-and-Qual",
+  "venue": "FDG 2026",
+  "group": "tokey_first",
+  "body_words": 3755,
+  "figures": 8,
+  "tables": 5
+ },
+ "models": {
+  "dev_ho": "the dev model (with its 8 hard negatives) retrained without the paper's work family: the paper and 2 LLM drafts written from it",
+  "sealed_ho": "the sealed model retrained without the paper's work family: the paper and 3 LLM drafts written from it"
+ },
+ "rebuild": [
+  {
+   "stage": "first complete draft, after assembly",
+   "model": "dev_ho",
+   "tokey": 0.988,
+   "claypool": 0.952,
+   "blend": 0.974,
+   "blend_interval_90": [
+    0.959,
+    0.985
+   ],
+   "min_chunk": {
+    "tokey": 0.955,
+    "claypool": 0.887
+   },
+   "words": 3874
+  },
+  {
+   "stage": "after revision round 1",
+   "model": "dev_ho",
+   "tokey": 0.992,
+   "claypool": 0.963,
+   "blend": 0.98,
+   "min_chunk": {
+    "tokey": 0.976,
+    "claypool": 0.945
+   },
+   "kept": [
+    "02-related-work",
+    "03-method",
+    "04-results"
+   ]
+  },
+  {
+   "stage": "after revision round 2",
+   "model": "dev_ho",
+   "tokey": 0.992,
+   "claypool": 0.971,
+   "blend": 0.984,
+   "min_chunk": {
+    "tokey": 0.981,
+    "claypool": 0.951
+   },
+   "kept": [
+    "02-related-work",
+    "03-method",
+    "05-discussion"
+   ]
+  },
+  {
+   "stage": "after round 3, the final text (paragraph mix, no model tokens)",
+   "model": "dev_ho",
+   "tokey": 0.992,
+   "claypool": 0.973,
+   "blend": 0.985,
+   "blend_interval_90": [
+    0.98,
+    0.989
+   ],
+   "min_chunk": {
+    "tokey": 0.981,
+    "claypool": 0.951
+   },
+   "words": 3915
+  },
+  {
+   "stage": "final text, the single read",
+   "model": "sealed_ho",
+   "tokey": 0.991,
+   "claypool": 0.97,
+   "blend": 0.983,
+   "blend_interval_90": [
+    0.978,
+    0.988
+   ],
+   "min_chunk": {
+    "tokey": 0.978,
+    "claypool": 0.944
+   },
+   "words": 3915
+  }
+ ],
+ "final_sections_sealed_ho": {
+  "abstract": {
+   "tokey": 0.985,
+   "claypool": 0.971,
+   "blend": 0.979
+  },
+  "introduction": {
+   "tokey": 0.993,
+   "claypool": 0.987,
+   "blend": 0.99
+  },
+  "related_work": {
+   "tokey": 0.996,
+   "claypool": 0.958,
+   "blend": 0.981
+  },
+  "methodology": {
+   "tokey": 0.972,
+   "claypool": 0.954,
+   "blend": 0.965
+  },
+  "results": {
+   "tokey": 0.969,
+   "claypool": 0.958,
+   "blend": 0.964
+  },
+  "discussion": {
+   "tokey": 0.983,
+   "claypool": 0.946,
+   "blend": 0.968
+  },
+  "limitations": {
+   "tokey": 0.832,
+   "claypool": 0.853,
+   "blend": 0.84
+  },
+  "conclusion": {
+   "tokey": 0.996,
+   "claypool": 0.961,
+   "blend": 0.982
+  }
+ },
+ "target_met_sealed_ho": {
+  "blend_ge_95": true,
+  "tokey_ge_90": true,
+  "claypool_ge_90": true,
+  "inside_genuine_band": true,
+  "copy_guard_ok": true,
+  "met": true
+ },
+ "original_paper": [
+  {
+   "model": "dev_ho",
+   "tokey": 0.883,
+   "claypool": 0.638,
+   "blend": 0.785,
+   "blend_percentile_among_genuine": 20.0,
+   "note": "scored with --exclude of its own doc_id; the copy guard ignored 19 sentences that the paper reuses verbatim from the student's earlier papers"
+  },
+  {
+   "model": "sealed_ho",
+   "tokey": 0.887,
+   "claypool": 0.601,
+   "blend": 0.773,
+   "blend_percentile_among_genuine": 20.0,
+   "note": "scored with --exclude of its own doc_id; the copy guard ignored 19 sentences that the paper reuses verbatim from the student's earlier papers"
+  }
+ ],
+ "overlap_with_original": {
+  "ngram": 7,
+  "shared_7grams": 66,
+  "share_of_rebuild_7grams": 0.0153,
+  "longest_shared_run_words": 15,
+  "longest_shared_run": "while the effects of frame rate on player performance and qoe have been studied extensively",
+  "note": "the longest shared run comes from a slot template of the skill (module 05, introduction move IN4), which the student uses in two papers"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "writers": 5,
+   "kept": [
+    "related work",
+    "method",
+    "results"
+   ],
+   "rejected": [
+    "limitations (student score fell by 0.125)"
+   ],
+   "discarded": [
+    "discussion (its bundle held 3 paragraphs of the original's discussion; see leak_audit)"
+   ]
+  },
+  {
+   "round": 2,
+   "writers": 3,
+   "kept": [
+    "related work",
+    "method",
+    "discussion"
+   ],
+   "rejected": [
+    "limitations (student score fell by 0.093)"
+   ]
+  },
+  {
+   "round": 3,
+   "writers": 0,
+   "kept": [
+    "limitations: paragraph 1 from a round 1 version, paragraphs 2-3 unchanged (343 mixes scored)"
+   ],
+   "discussion": "256 mixes scored; none beat the round 2 text"
+  }
+ ],
+ "stop_rule": "module 11, Section 8: rounds 2 and 3 each gained less than 0.005 blend on dev_ho",
+ "checks": {
+  "check_paper": "0 errors, 0 warnings",
+  "check_revision": "OK for every kept revision",
+  "claim_checkers": "12 Sonnet checkers after the writers; 0 fixes",
+  "lead_fixes_at_assembly": [
+   "Figure 1 placed (both writers had left it to the other)",
+   "QoE at 75 ms written as about 3.6, the figure value (the notes also said 'just under 4')",
+   "two self-citations rewritten in the third person for the anonymous copy"
+  ]
+ },
+ "leak_audit": {
+  "writer_bundles": "a keyword filter removed 124 lines that named the paper; afterwards, 7-gram matching found about 6 lines of skill text that came from the paper without naming it (4 slot templates and 2 quoted sentences)",
+  "revise_bundles_round_1": "the discussion bundle held 3 paragraphs (162 words) of the original's discussion; that revision was discarded, and all later bundles were filtered by 7-gram containment (clean_bundles.py)",
+  "limitation": "the skill itself was built with this paper in its corpus, so its measured targets and exemplars include it; only the two models were retrained without it"
+ },
+ "cost": {
+  "workflow_runs": 3,
+  "agents": 24,
+  "subagent_tokens": 1887944,
+  "runs": {
+   "clay-rebuild-heldout.js": 584796,
+   "clay-rebuild-revise-r1.js": 744477,
+   "clay-rebuild-revise-r2.js": 558671
+  },
+  "not_included": "the study notes and the bibliography, written by 2 agents inside the finishing run (clay-finish-a.js)"
+ }
+}

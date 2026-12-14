@@ -38,5 +38,7 @@ reported.
 | T09 | Builds; anonymous (`T09/result.md`) |
 | T10 | No avoid-tells findings; sealed blend 0.96 |
 
+The end-to-end test T-E2E, the rebuild of a held-out published paper from its study notes, is in `rebuild/` ([`rebuild/README.md`](rebuild/README.md)); the rebuild meets all bars at a single read of the held-out sealed model (blend 0.983).
+
 Sealed-model reports for the published outputs are in `sealed/`. Graders: `T03/verify.py` (independent recompute), `T01/grade.md` and
 `grade2.md` (grading agent), `T09/result.md`, and ClayValuator reports (`*score*.json`).

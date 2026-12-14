@@ -96,7 +96,7 @@ gives for the data shape. Save PDF and PNG. Look at the rendered PNG before usin
 tested levels, 95% CI error bars where means are shown, readable at column width.
 
 **Restyling existing text** (the user's draft, or another model's): treat it as drafting. Read the exemplars of the same section first (hard
-rule 3), rewrite with module 06, then run the module 11 loop on the dev model. In the module tests (sealed model), module 06 alone put 0 or 1 of 4 restyled passages inside the
+rule 3) and the pairs of that section type in `exemplars/contrastive_pairs.md`, which show what a generic draft does differently, rewrite with module 06, then run the module 11 loop on the dev model. In the module tests (sealed model), module 06 alone put 0 or 1 of 4 restyled passages inside the
 genuine band for both authors; with the exemplars and the loop, 3 of 4.
 
 **5 Draft.** Draft in this order: methodology, results, related work, discussion and limitations, conclusion, introduction,

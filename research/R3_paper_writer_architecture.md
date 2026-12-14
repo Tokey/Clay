@@ -1,10 +1,21 @@
 # R3: Architecture of a modular, testable paper-writer skill (Project Clay)
 
-Status: DRAFT IN PROGRESS. Written incrementally. Sections marked TODO are still being filled.
+Status: complete (2026-12-14); "As built" notes record where the build differs from the plan.
 
 ## Summary
 
-TODO (written last).
+This report asked how to build a paper-writer skill that is modular, testable and able to write in the voice of two
+specific authors. It surveyed LLM paper-writing pipelines (F1), Anthropic's Agent Skills guidance (F2), research on style
+imitation (F3), research on following many constraints at once (F4) and the genre structure of research articles (F5).
+Every working pipeline separates planning from drafting, drafts in pieces and adds an external critic. Their failures sit
+at the boundaries: numbers not traced to analysis, unchecked citations, leftover placeholders, and model-reviewer scores
+mistaken for human judgment. None of them targets one author's voice. Exemplars help but saturate quickly, explicit style
+rules add little, and models keep only a handful of constraints in force at once. The report therefore decided on one
+skill, LexiClay, with a short router and level-3 modules read one stage at a time (D1, D2); a fixed hand-off from plan to
+analysis to figures to draft to check to revise (D3); drafting in voice from the first draft with authentic exemplars and
+a small active rule set (D4); code for everything checkable, including numbers and citations; an evaluator loop that
+keeps a revision only if the score rises; and one test per module (D5). The build follows these decisions. It merges
+modules 01 and 02, adds a PDF-marking module, and does not yet run the end-to-end rebuild test.
 
 ## Findings
 
@@ -318,7 +329,37 @@ skill (installed locally) and its eval schema. All read from copies saved on 202
 
 ## Existing tools and code
 
-TODO
+Third-party tools and systems the report names (none is vendored into this repository; each shaped a decision):
+
+- LLM paper pipelines: The AI Scientist v1 and v2 (github.com/SakanaAI/AI-Scientist, github.com/SakanaAI/AI-Scientist-v2),
+  Agent Laboratory, data-to-paper, Jr. AI Scientist, CycleResearcher and CycleReviewer, AI-Researcher, PaperOrchestra (the
+  community re-implementation at github.com/ar9av/paperorchestra is not official). They led to the plan, draft, check, revise
+  split (D3) and to the results file that the text may cite from (D3, step 3).
+- Long-text writers: STORM, Co-STORM, AutoSurvey (github.com/AutoSurveys/AutoSurvey), SurveyForge, LongWriter and AgentWrite,
+  OutlineForge. They led to paragraph-level plans with word budgets and section-by-section drafting (D3, steps 2 and 5).
+- Figure agents: MatPlotAgent and PaperBanana. They led to the render-then-look step for figures (D3, step 4).
+- Test protocols and benchmarks: PaperRecon (rebuild a paper from an overview), IFEval, FollowBench, ComplexBench, ManyIFEval,
+  IFScale. They led to the test design (D5) and to the rule that checkable rules are checked by code (D2, D3).
+- Reference checkers: CheckIfExist, HalluCiteChecker, Hallucinator, HalRef, RefChecker, and the Semantic Scholar lookup used
+  by PaperOrchestra. They led to the rule that only entries in the supplied .bib may be cited (D2 module 08, D3 step 6).
+- Style-imitation methods: TICL (trial, error, explain), register-analysis prompting, and the authorship-verification
+  systems cited in F3. They led to the exemplar seeding and contrastive pairs (D2, D4).
+- Skill tooling: the Agent Skills specification, Claude Code skills, and the skill-creator skill with its eval layout. They
+  led to the skill folder format and the module tests (D1, D5).
+- Build tool: Tectonic (LaTeX), used for the paper build and the Overleaf export (D2 module 09).
+
+The project's own code and files that these led to (paths relative to the repository root, checked on 2026-12-14):
+
+- `skill/lexiclay/SKILL.md`: the router with the hard rules, the stage table and the final checklist (D1).
+- `skill/lexiclay/modules/`: modules 01, 03 to 12 (D2).
+- `skill/lexiclay/scripts/`: `clayplot.py` (figure looks), `check_paper.py` (numbers, citations, references, placeholders,
+  anonymity), `check_revision.py`, `revise_bundle.py` and `build_pdf.py` (Tectonic build and Overleaf zip).
+- `skill/lexiclay/exemplars/`: authentic paragraphs per section and author, and `contrastive_pairs.md` (generic draft,
+  author paragraph, explanation; added 2026-12-14).
+- `skill/lexiclay/rules/rules.yaml` and `skill/lexiclay/templates/` (`chiplay/`, `plan.yaml`, `results.schema.json`).
+- `evaluator/clayvaluator/`: ClayValuator, the scorer that the revise stage and the tests call.
+- `marker/claymark/`: ClayMark, which marks a given PDF where it departs from the authors' style.
+- `tests/`: the module tests T01 to T10 (D5).
 
 ## DECISIONS for Project Clay
 
@@ -360,6 +401,14 @@ D2. Module list (each file is self-contained and testable):
     author paragraph + explanation", TICL), rules/rules.yaml (machine-readable, read by the evaluator), templates/
     (CHI PLAY acmart skeleton, plan.yaml, results.schema.json), scripts/ (plot style, plan/number/figure-reference
     checks, LaTeX build), tests/ (module tests).
+    As built: modules 01 (study types) and 02 (study design) are one file, `skill/lexiclay/modules/01-study-design.md`, so
+    there is no 02 and the files are 01 and 03-11 as planned. `skill/lexiclay/modules/12-mark-pdf.md` was added for ClayMark.
+    The looks for both authors are code in `skill/lexiclay/scripts/clayplot.py` (the advisor's gnuplot look is drawn in
+    matplotlib), not style files. The plan, number and figure-reference checks are one script,
+    `skill/lexiclay/scripts/check_paper.py` (it has no plan.yaml check); `check_revision.py` and `revise_bundle.py` were
+    added. Only the CHI PLAY template exists (`skill/lexiclay/templates/chiplay/`); IEEE and FDG are described in
+    `skill/lexiclay/modules/09-latex-venues.md`. The module tests sit in `tests/`, not in the skill folder. Contrastive
+    pairs: `skill/lexiclay/exemplars/contrastive_pairs.md`.
 
 D3. Process and hand-offs (plan -> study -> analysis -> figures -> write -> evaluate -> revise):
     1 Intake: facts.md (game, hardware, design, N, measures) from the data and project; nothing invented.
@@ -376,6 +425,10 @@ D3. Process and hand-offs (plan -> study -> analysis -> figures -> write -> eval
       no placeholders or duplicate sections, LaTeX builds), then the rule linter, then the evaluator.
     7 Revise (11): localized rewrites of the flagged sentences and the lowest-scoring windows, with contrastive
       examples; keep a revision only if the dev score rises; final numbers from the sealed evaluator (R1 D15).
+    As built: step 4's vision check is a manual look at the rendered PNG (`skill/lexiclay/SKILL.md`, stage 4; no VLM script).
+    Step 5's active set is the 7 hard rules plus at most 5 section rules (`skill/lexiclay/SKILL.md`), not 7 in all. Step 7
+    adds `skill/lexiclay/scripts/check_revision.py` and keeps a revision for the lagging author only if that author's score
+    rises while the other stays at or above 0.90 (`skill/lexiclay/SKILL.md`, stage 8).
 
 D4. Generate in voice from the first draft (F3: post-editing anchors to the LLM draft). Seed every section with
     authentic author text (exemplars), not with a generic draft to be restyled later.
@@ -399,7 +452,80 @@ D5. Tests per module (fresh agent that sees only SKILL.md plus the module under 
     T-E2E (PaperRecon protocol): rebuild a held-out paper from overview, results and figures; evaluator score vs the
         original's score, rubric coverage, zero contradicted numbers.
     Pass bar for the skill: every module test passes, and T-E2E documents score inside the genuine band.
+    As built: tests T01, T03, T04, T05, T06, T08, T09 and T10 exist under `tests/` (`tests/README.md`); a test agent
+    sees one bundle of at most 90 KB made by `tests/make_bundle.py`, and T03 and T10 use synthetic data. T06 passes only
+    with exemplars and the revise loop (T06c: 3 of 4 passages in band); module 06 alone gave 0 or 1 of 4
+    (`tests/README.md`). T01 was graded on a rubric (mean 4.0, then 4.4 after fixes; `tests/T01/grade2.md`). T05 was
+    graded against the 10th-90th percentile band of module 05, which is narrower than the planned 5th-95th band. T10 is
+    scored by the sealed evaluator as well as by the linter. T-E2E (the PaperRecon-style rebuild) was built on
+    2026-12-14 in `tests/rebuild/`: the student's FDG 2026 paper was held out from both models, rebuilt from study notes
+    (66 notes, 54 values) by four writers, revised for three rounds on the held-out dev model and read once on the
+    held-out sealed model (student 0.991, advisor 0.970, blend 0.983, inside the genuine band; the original scores
+    0.773). Zero contradicted numbers (`check_paper.py`, 0 errors). The rubric coverage was not graded, and the skill's
+    statistics still include the held-out paper (`tests/rebuild/README.md`).
 
 ## References
 
-TODO
+Tags: [web] = seen this session through an arXiv API query or a web page; [full text] = full text read; [saved] = read from a copy saved on 2026-12-03; [unverified] = not confirmed here.
+- Anthropic Engineering (2025-10-16). Equipping agents for the real world with Agent Skills; and Effective context engineering for AI agents. [saved]
+- Agent Skills specification (agentskills.io); Skill authoring best practices (platform.claude.com docs); Extend Claude with skills (code.claude.com docs); the skill-creator skill and its `references/schemas.md`. [saved]
+- Anthony (1999) and Posteguillo (1999), as compiled in Shehzad (2010). [unverified, not read]
+- Badalova & Mayr (2026). Tests of CheckIfExist, HalluCiteChecker, Hallucinator, HalRef and RefChecker. arXiv 2607.22693. [web]
+- Bai, Zhang, Lv, Zheng et al. (2024). LongWriter / AgentWrite. arXiv 2408.07055. [web]
+- Bao, He & Yang (2026). OutlineForge. arXiv 2601.09858. [web]
+- Baumler et al. (2026). Post-editing LLM drafts (pre-registered, n=81). arXiv 2604.24444. [web]
+- Beel, Kan & Baumgart (2025). Independent evaluation of The AI Scientist v1. arXiv 2502.14297. [web]
+- Bhandarkar et al. (2024). Off-the-shelf LLMs and author style emulation. [unverified details]
+- Bianchi, Queen, Thakkar, Sun & Zou (2025). Agents4Science 2025. arXiv 2511.15534. [web; full text not read, numbers unverified]
+- Candussio et al. (2026). Taboo. arXiv 2607.00601. [web]
+- Castricato et al. (2024). Pink elephants. arXiv 2402.07896. [web]
+- Chakrabarty, Laban & Wu (2025). Idiosyncrasies of LLM writing. arXiv 2409.14509, CHI 2025. [web]
+- Cho et al. (2025). TICL: Trial-Error-Explain in-context learning for style. arXiv 2502.08972. [web]
+- Claypool. Writing one-pagers (introduction, abstract, methodology, evaluation, conclusion, background-rw, outline, writing-full, graphs, graph-checklist, tables), web.cs.wpi.edu/~claypool. [saved]
+- CS 529 Experiments in Computer Science; IMGD 2905 Presenting Data (WPI course material). [saved]
+- Gupta & Ishihara (2026). How well can large language models impersonate individual authors. arXiv 2611.05771. [web]
+- Harada et al. (2025). Curse of instructions (ManyIFEval). arXiv 2509.21051. [web]
+- Hyland (2000). Disciplinary Discourses. [unverified, not re-read]
+- Hyland (2005). Metadiscourse. [unverified, not re-read]
+- Hyland & Jiang (2018). In this paper we suggest. English for Specific Purposes 51. [unverified, not re-read]
+- Ifargan, Hafner, Kern, Alcalay & Kishony (2024). data-to-paper. arXiv 2404.17605. [web]
+- Jain (1991). The Art of Computer Systems Performance Analysis, Box 10.1, as followed by the advisor's graph checklist. [saved, via the checklist]
+- Jangra et al. (2025). Evaluation of style personalization. arXiv 2508.06374. [web]
+- Jaroslawicz et al. (2025). IFScale. arXiv 2507.11538. [web]
+- Jemama & Kumar (2025). Prompting strategy and author imitation. arXiv 2509.24930. [web]
+- Jiang et al. (2024). FollowBench. arXiv 2310.20410, ACL 2024. [web]
+- Jiang et al. (2025). BadScientist. arXiv 2510.18003. [web]
+- Jiang, Shao, Ma, Semnani et al. (2024). Co-STORM. arXiv 2408.15232, EMNLP 2024. [web]
+- Kong et al. (2026). Roadmap survey of AI in science. arXiv 2605.18661. [web]
+- Li et al. (2024). RAAMove. arXiv 2403.15872, LREC-COLING 2024. [web]
+- Liu et al. (2024). Lost in the middle. arXiv 2307.03172, TACL 2024. [web]
+- Lu, Lu, Lange, Foerster, Clune & Ha (2024). The AI Scientist. arXiv 2408.06292 (v3). [full text]
+- Luo, Kasirzadeh & Shah (2025). Hidden pitfalls of AI scientist systems. arXiv 2509.08713. [web]
+- Miyai et al. (2025). Jr. AI Scientist. arXiv 2511.04583. [web]
+- Miyai, Toyooka, Zhao, Watanabe, Yamasaki et al. (2026). PaperRecon. arXiv 2604.01128. [web]
+- Paech et al. (2025). Antislop. arXiv 2510.15061. [web]
+- Qi et al. (2025). AgentIF. arXiv 2505.16944. [web]
+- Rana (2026). Semantic pressure and negative constraints. arXiv 2601.08070. [web]
+- Reinhart et al. (2025). Instruction-tuned models and human style. arXiv 2410.16107, PNAS 2025. [web]
+- Schmidgall, Su, Wang, Sun et al. (2025). Agent Laboratory. arXiv 2501.04227. [web]
+- Shao, Jiang, Kanell, Xu et al. (2024). STORM. arXiv 2402.14207, NAACL 2024. [web]
+- Shehzad (2010). Move two, computer science article introductions. Iberica 19. [web]
+- Song, Song, Pfister & Yoon (2026). PaperOrchestra. arXiv 2604.05018. [web]
+- Swales (1990; 2004). Genre Analysis; Research Genres, as summarized by USC Libraries. [saved]
+- Tang, Xia, Li & Huang (2025). AI-Researcher. arXiv 2505.18705. [web]
+- Vasileva (2026). Phase transitions in constraint following. arXiv 2608.12426. [web]
+- Wang, Guo, Yao, Zhang et al. (2024). AutoSurvey. arXiv 2406.10252, NeurIPS 2024. [web]
+- Wang, Tripto, Park, Li & Zhou (2025). Catch Me If You Can? Not Yet. arXiv 2509.14543. [web]
+- Wen et al. (2024). ComplexBench. arXiv 2407.03978, NeurIPS 2024. [web]
+- Weng, Zhu, Bao, Zhang et al. (2024). CycleResearcher and CycleReviewer. arXiv 2411.00816. [web]
+- Xu et al. (2026). GhostCite. arXiv 2602.06718. [web]
+- Yamada, Lange, Lu, Hu et al. (2025). The AI Scientist v2. arXiv 2504.08066 (v1). [full text]
+- Yan, Feng, Yuan, Xia et al. (2025). SurveyForge. arXiv 2503.04629. [web]
+- Yang & Carpuat (2025). Register-analysis prompting. arXiv 2505.00679. [web]
+- Yang, Zhou, Wang, Cong et al. (2024). MatPlotAgent. arXiv 2402.11453, ACL Findings 2024. [web]
+- Zeng et al. (2025). Constraint order. arXiv 2502.17204. [web]
+- Zeng & Nini (2026). LLM impersonation against forensic verification. arXiv 2603.29454. [web]
+- Zhang, Wang, Galhotra & Cardie (2026). ResearchArena. arXiv 2605.19156. [web]
+- Zhao et al. (2026). Hallucinated citations at scale. arXiv 2605.07723. [web]
+- Zhou et al. (2023). IFEval. arXiv 2311.07911. [web]
+- Zhu et al. (2026). PaperBanana, as cited in PaperOrchestra. [unverified, not read]

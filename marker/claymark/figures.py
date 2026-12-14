@@ -1,7 +1,9 @@
 """Figures and tables of a PDF: caption, region on the page, a PNG crop and a few measured facts.
 
 The region logic follows scripts/extract_figures.py: a figure lies above its caption and a table below
-it, bounded by the nearest body text or other caption in the same column.
+it, bounded by the nearest body text or other caption in the same column. A table set in the body font
+can look like body text, so a table also reaches down to the last of its horizontal rules (booktabs
+top, mid and bottom rules) when those rules start right under the caption.
 """
 from __future__ import annotations
 
@@ -24,6 +26,40 @@ def _blocks(page):
             out.append(dict(bbox=b["bbox"], text=re.sub(r"\s+", " ", txt).strip(), size=max(s["size"] for s in spans),
                             spans=spans))
     return out
+
+
+def _hrules(page):
+    """Horizontal rules drawn on the page as (x0, y, x1): lines and thin rectangles at least 40 pt long."""
+    out = []
+    for d in page.get_drawings():
+        for it in d.get("items", []):
+            if it[0] == "l":
+                a, b = it[1], it[2]
+                if abs(a.y - b.y) < 0.8 and abs(b.x - a.x) >= 40:
+                    out.append((min(a.x, b.x), (a.y + b.y) / 2, max(a.x, b.x)))
+            elif it[0] == "re":
+                r = it[1]
+                if r.height < 1.5 and r.width >= 40:
+                    out.append((r.x0, (r.y0 + r.y1) / 2, r.x1))
+    return sorted(out, key=lambda t: t[1])
+
+
+def _table_rules_bottom(y_cap, rules, cx0, cx1, limit):
+    """The y of a table's last rule. The first rule must lie within 30 pt under the caption and in the caption's
+    column; the table's later rules span the same width as that first rule (within 2 pt at both ends), which
+    keeps out the axis and grid lines of a plot below the table, and follow each other without a gap larger
+    than `limit`. None when there are no such rules."""
+    cand = [r for r in rules if r[1] > y_cap and min(r[2], cx1) - max(r[0], cx0) > 0.5 * (r[2] - r[0])]
+    if not cand or cand[0][1] - y_cap > 30:
+        return None
+    x0, last, x1 = cand[0]
+    for rx0, y, rx1 in cand[1:]:
+        if abs(rx0 - x0) > 2 or abs(rx1 - x1) > 2:
+            continue
+        if y - last > limit:
+            break
+        last = y
+    return last
 
 
 def _caption_blocks(blocks):
@@ -49,7 +85,7 @@ def _caption_blocks(blocks):
     return caps
 
 
-def _region(cap, blocks, caps, page, kind):
+def _region(cap, blocks, caps, page, kind, rules=(), tables=()):
     W, H = page.rect.width, page.rect.height
     x0, y0, x1, y1 = cap["bbox"]
     full = (x1 - x0) > 0.55 * W or (x0 < 0.3 * W and x1 > 0.7 * W)
@@ -68,9 +104,14 @@ def _region(cap, blocks, caps, page, kind):
         below = [b["bbox"][1] for b in blocks if b["bbox"][1] > y1 + 2 and body(b)] + \
                 [c["bbox"][1] for c in others if c["bbox"][1] > y1 + 2]
         top, bottom = y1 + 1, min(below, default=0.94 * H) - 1
+        next_cap = min([c["bbox"][1] for c in others if c["bbox"][1] > y1 + 2], default=H)
+        last_rule = _table_rules_bottom(y1, [r for r in rules if r[1] < next_cap], cx0, cx1, 0.5 * H)
+        if last_rule is not None:  # a ruled table ends at its last rule, whatever the text below looks like
+            bottom = last_rule + 1
     else:
         above = [b["bbox"][3] for b in blocks if b["bbox"][3] < y0 - 2 and body(b)] + \
-                [c["bbox"][3] for c in others if c["bbox"][3] < y0 - 2]
+                [c["bbox"][3] for c in others if c["bbox"][3] < y0 - 2] + \
+                [t.y1 for t in tables if t.y1 < y0 - 2 and min(t.x1, cx1) - max(t.x0, cx0) > 0.3 * (t.x1 - t.x0)]
         top, bottom = max(above + [0.075 * H]) + 1, y0 - 1
     if bottom - top < 25:
         return None
@@ -82,14 +123,22 @@ def find_figures(pdf, out_dir: Path | None = None, dpi: int = 110) -> list[dict]
     for pno, page in enumerate(pdf):
         blocks = _blocks(page)
         caps = _caption_blocks(blocks)
+        rules = _hrules(page)
         images = page.get_image_info()
-        for cap in caps:
+        tables = []  # table regions first: a figure under a table starts below the table, not at its caption
+        kinds = ["Table" if CAP_RE.match(c["text"]).group(1).lower().startswith("tab") else "Figure" for c in caps]
+        for cap, kind in zip(caps, kinds):
+            if kind == "Table":
+                r = _region(cap, blocks, caps, page, kind, rules)
+                if r is not None:
+                    tables.append(r)
+        for cap in sorted(caps, key=lambda c: c["bbox"][1]):
             m = CAP_RE.match(cap["text"])
             kind = "Table" if m.group(1).lower().startswith("tab") else "Figure"
             key = (kind, m.group(2))
             if key in seen:
                 continue
-            rect = _region(cap, blocks, caps, page, kind)
+            rect = _region(cap, blocks, caps, page, kind, rules, tables)
             if rect is None:
                 continue
             seen.add(key)

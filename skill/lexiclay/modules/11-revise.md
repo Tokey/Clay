@@ -136,7 +136,7 @@ Fix a rule everywhere it fired in the same round. Then re-run the linter (the sc
 4. Rewrite the passage paragraph by paragraph. Keep each paragraph's move, facts, numbers, citations and figure references. Change sentence shapes, openings, the order of information inside the sentence, hedges and connectives until they match the exemplars' habits.
 5. Keep the length within 10% of the original. A rewrite that adds new claims or detail is not a style revision.
 
-When `pulls` is empty ("no single feature stands out"), the passage differs in word choice and sentence shape as a whole. Rewrite it from the exemplars as in step 4, and pay most attention to how sentences open and how results are stated (module 06).
+When `pulls` is empty ("no single feature stands out"), the passage differs in word choice and sentence shape as a whole. Rewrite it from the exemplars as in step 4, and pay most attention to how sentences open and how results are stated (module 06). `exemplars/contrastive_pairs.md` puts a generic draft next to an authors' paragraph for each section type; if the passage shares the generic draft's habits, those are the ones to change.
 
 ### 5.4 Feature bands (stats)
 

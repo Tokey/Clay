@@ -128,10 +128,10 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
 <main class="view" id="view-overview">
 <h1>Writing papers the way two authors write them</h1>
 <p class="lede">Clay is a toolkit that writes research papers in the voice of two authors, a games and quality-of-experience (QoE) PhD student and their advisor, and measures how close a text is to them. The student's voice has a weight of 0.6 and the advisor's a weight of 0.4.</p>
-<p>Large language models can write a paper, but the text reads like the model and not like the authors. Previous approaches rely on a short style prompt or a few examples, and there is no measure of whether the result is closer to the authors than before. Clay provides both parts: a skill that covers the whole paper, from the design of the study to the captions, and an evaluator that was validated on the authors' own papers and that says where to change what. This page describes the three modules, the evaluation of the evaluator, and a full test on an unpublished paper.</p>
+<p>Large language models can write a paper, but the text reads like the model and not like the authors. Previous approaches rely on a short style prompt or a few examples, and there is no measure of whether the result is closer to the authors than before. Clay provides both parts: a skill that covers the whole paper, from the design of the study to the captions, and an evaluator that was validated on the authors' own papers and that says where to change what. This page describes the three modules, the evaluation of the evaluator, a full test on an unpublished paper, and the rebuild of a published paper from its study notes.</p>
 
 <div class="modules">
-  <div class="module"><h3>LexiClay</h3><div class="path">skill/lexiclay/</div><p>A skill for LLM agents that writes the whole paper: study design, analysis, figures and tables, structure, voice, related work, LaTeX, and the revision loop. It has 11 modules with 11,016 lines, 24 exemplar files and 119 machine-checked rules.</p></div>
+  <div class="module"><h3>LexiClay</h3><div class="path">skill/lexiclay/</div><p>A skill for LLM agents that writes the whole paper: study design, analysis, figures and tables, structure, voice, related work, LaTeX, and the revision loop. It has 11 modules with 10,950 lines, 25 exemplar files and 121 machine-checked rules.</p></div>
   <div class="module"><h3>ClayValuator</h3><div class="path">evaluator/clayvaluator/</div><p>A stylometric evaluator. It scores a text against each author and the blend, and lists the sentences, words and habits that lower the score. A dev model guides the writing and a sealed model gives the final score.</p></div>
   <div class="module"><h3>ClayMark</h3><div class="path">marker/claymark/</div><p>A PDF marker. Given a paper as a PDF, it marks the parts that deviate from the two authors on a copy of the PDF and appends report pages with suggested replacements, for text and for figures.</p></div>
 </div>
@@ -190,16 +190,18 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
 <p>A copy guard removes sentences that repeat 7-word sequences from the authors' own papers, thus a draft cannot pass by copying. In addition to the scores, the report lists rule findings, a register table (word length, reading ease, nominalizations, numbers, passive share), the sentences and words that lower each author's score, and a table of small word habits (", so", "it", "each", "we") that lie outside the authors' ranges.</p>
 
 <h3>Validation</h3>
-<p>Both models were validated on documents held out by work family. Table 1 shows the area under the ROC curve (AUC) for whole documents, and Figure 2 depicts the blend AUC against the three groups of negative examples. The x-axis is the AUC from 0.5 (chance) to 1.0, with separate markers for the dev and the sealed model. From the graph, papers by other researchers and generic LLM drafts are separated nearly perfectly, while drafts written by an LLM that was instructed to imitate the authors remain the hard case, with an AUC of 0.76 for the dev model and 0.87 for the sealed model.</p>
+<p>Both models were validated on documents held out by work family. Table 1 shows the area under the ROC curve (AUC) for whole documents, and Figure 2 depicts the blend AUC against the three groups of negative examples. The x-axis is the AUC from 0.5 (chance) to 1.0, with separate markers for the dev and the sealed model. From the graph, papers by other researchers and generic LLM drafts are separated nearly perfectly, while drafts written by an LLM that was instructed to imitate the authors remain the hard case. The dev model was retrained with 8 hard negatives, drafts that an LLM wrote with the skill itself, which raised its AUC against imitation drafts from 0.76 to 0.86; the sealed model, at 0.87, never saw them.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Model</th><th class="n">Student AUC</th><th class="n">Advisor AUC</th><th class="n">Blend AUC</th><th class="n">Blend EER</th><th class="n">Blend AUC, LLM imitation</th></tr></thead>
-<tbody><tr><td>Dev</td><td class="n">0.992</td><td class="n">0.983</td><td class="n">0.994</td><td class="n">0.012</td><td class="n">0.763</td></tr>
+<tbody><tr><td>Dev, before the hard negatives</td><td class="n">0.992</td><td class="n">0.983</td><td class="n">0.994</td><td class="n">0.012</td><td class="n">0.763</td></tr>
+<tr><td>Dev, with 8 hard negatives</td><td class="n">0.990</td><td class="n">0.979</td><td class="n">0.992</td><td class="n">0.044</td><td class="n">0.855</td></tr>
 <tr><td>Sealed</td><td class="n">0.991</td><td class="n">0.983</td><td class="n">0.994</td><td class="n">0.042</td><td class="n">0.867</td></tr></tbody></table></div>
-<p class="note"><b>Table 1.</b> Document-level validation of the two models (2026-12-14), held out by work family.</p>
+<p class="note"><b>Table 1.</b> Document-level validation of the models (2026-12-14), held out by work family. The EER of the retrained dev model includes the hard negatives.</p>
 <figure>
 <div class="panel chart"><div class="legend"><span><i style="background:transparent;border:2px solid var(--neutral);border-radius:50%"></i>Dev model</span><span><i style="background:var(--neutral);border-radius:50%"></i>Sealed model</span></div><div id="c-auc"></div></div>
 <figcaption><b>Figure 2.</b> Blend AUC versus group of negative examples. LLM imitation drafts are the hardest group for both models.</figcaption>
 </figure>
+<p>The AUC stays between 0.98 and 0.99 from one chunk to eight (500 to 4,000 words), so a single section is ranked nearly as well as a whole paper. A score is a ranking, not a frequency: chunks with a dev student score of about 0.86 came from the student in only 16% of cases, because genuine student chunks are rare among all chunks. The report therefore gives each score with its percentile among the authors' own papers. The plots are in <code>validation/plots/</code>.</p>
 
 <h3>The format-parity fix</h3>
 <p>The authors' papers reach the evaluator as PDFs, while drafts and LLM-written negatives arrive as LaTeX or Markdown. The two forms differed in ways that are unrelated to style, and the model had learned them. Table 2 lists the four differences. After the fixes, all 506 usable documents were parsed again and both models were retrained. The LaTeX and the PDF of the same paper then provide nearly the same word sequence (a similarity of 0.984) and the same score (a blend of 0.937 versus 0.935).</p>
@@ -234,7 +236,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
 </ul>
 <figcaption><b>Figure 3.</b> The six kinds of marks. Each mark has an id in the right margin that ties it to a suggested rewrite on the report pages.</figcaption>
 </figure>
-<p>We tested the marker on the test paper of Section 4 and on a published two-column paper from the lab, which was excluded from the model's reference for the run. For the published paper, all 91 marks were placed on the right lines. A fresh agent that followed only the module's instructions wrote suggestions for 14 sentences, 7 paragraphs and 4 figures and rendered the final PDF; it reported 12 problems with the procedure, which were then fixed.</p>
+<p>We tested the marker on the test paper of Section 4 and on a published two-column paper from the lab, which was excluded from the model's reference for the run. For the published paper, all 91 marks were placed on the right lines. A fresh agent that followed only the module's instructions wrote suggestions for 14 sentences, 7 paragraphs and 4 figures and rendered the final PDF; it reported 12 problems with the procedure, which were then fixed. The marker now follows the horizontal rules of a table down from its caption, so table text is never marked as prose, and 11 tests that need no model cover it.</p>
 
 <h2><span class="sec-id">4 RESULTS</span>A full paper, written and revised</h2>
 <p>To evaluate the whole pipeline, a complete paper of about 5,000 words with 7 figures and 3 tables was written with LexiClay from the data of an unpublished user study. The paper is kept outside the repository, and only the scores are reported here. The targets are a sealed score of at least 0.90 for each author and at least 0.95 for the blend.</p>
@@ -246,7 +248,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
 </div>
 <figcaption><b>Figure 4.</b> Score versus revision stage for the test paper. The sealed model was read for the first draft, after round 2, and for the final text after round 3.</figcaption>
 </figure>
-<p>The dev model is more lenient than the sealed model. On 10 test outputs of the skill, the dev score is higher by 0.047 for the student and by 0.112 for the advisor on average, and the gap decreases to 0.016 once the dev advisor score reaches 0.94. The revision loop therefore aims for a dev advisor score of at least 0.96 in every section.</p>
+<p>The dev model is more lenient than the sealed model. On 10 test outputs of the skill, the dev score is higher by 0.047 for the student and by 0.112 for the advisor on average, and the gap decreases to 0.016 once the dev advisor score reaches 0.94. The revision loop therefore aims for a dev advisor score of at least 0.96 in every section. After the dev model was retrained with 8 hard negatives, the gap for the same 10 texts halved, to 0.024 for the student and 0.054 for the advisor.</p>
 <div class="chartrow">
 <figure style="margin-top:8px"><div class="panel chart"><h4>Sentences marked by ClayMark</h4><div id="c-marks"></div></div><figcaption><b>Figure 5.</b> Marked sentences in the test paper versus revision stage.</figcaption></figure>
 <div>
@@ -255,8 +257,21 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
 </div>
 </div>
 
+<h3>A published paper, rebuilt from its notes</h3>
+<p>The unpublished paper has no real text to compare with, so a second test rebuilt one of the student's published papers, an FDG 2026 study of frametime spikes in a 2D platformer game. Both models were first retrained without the paper. An agent wrote study notes from the paper, and four writers that never saw the paper wrote it again from the notes and the skill. Three revision rounds on the held-out dev model followed, and the held-out sealed model was read once. Table 3 shows the scores.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Text</th><th>Model</th><th class="n">Student</th><th class="n">Advisor</th><th class="n">Blend</th></tr></thead>
+<tbody>
+<tr><td>First complete draft</td><td>Dev, held out</td><td class="n">0.988</td><td class="n">0.952</td><td class="n">0.974</td></tr>
+<tr><td>After round 3 (final text)</td><td>Dev, held out</td><td class="n">0.992</td><td class="n">0.973</td><td class="n">0.985</td></tr>
+<tr><td>Final text, single read</td><td>Sealed, held out</td><td class="n">0.991</td><td class="n">0.970</td><td class="n">0.983</td></tr>
+<tr><td>The original paper</td><td>Sealed, held out</td><td class="n">0.887</td><td class="n">0.601</td><td class="n">0.773</td></tr>
+</tbody></table></div>
+<p class="note"><b>Table 3.</b> Scores of the rebuilt paper and of the original. Only 1.5% of the rebuild's 7-word sequences appear in the original.</p>
+<p>The rebuild meets all targets at the single sealed read, and it scores higher than the original paper. A text revised against the dev model moves toward the center of the authors' measured profile, while a real paper varies around that center, so a score measures closeness to the profile and does not identify the author. During round 1, a writer reported that three paragraphs of the original had passed the keyword filter into its input. That revision was discarded, and the later inputs were filtered by shared 7-word sequences instead.</p>
+
 <h2><span class="sec-id">5 DEEP READ</span>Reading every paper, with later papers first</h2>
-<p>All 159 distinct works by the two authors were read closely by agents. Since the authors' style changed over time, the later papers and the student's first-author papers received the strongest model, and where an earlier and a later habit disagree, the later papers win. Table 3 shows the tiers. The summaries were then tallied by era into 266 recurring habits. The skill already stated 34 of the habits that were checked, and 15 changes were proposed; an independent check kept 5, corrected 5 and dropped 5.</p>
+<p>All 159 distinct works by the two authors were read closely by agents. Since the authors' style changed over time, the later papers and the student's first-author papers received the strongest model, and where an earlier and a later habit disagree, the later papers win. Table 4 shows the tiers. The summaries were then tallied by era into 266 recurring habits. The skill already stated 34 of the habits that were checked, and 15 changes were proposed; an independent check kept 5, corrected 5 and dropped 5.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Tier</th><th>Papers</th><th class="n">Works</th><th>Model and effort</th><th>Input</th></tr></thead>
 <tbody>
@@ -265,7 +280,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
 <tr><td>3</td><td>Advisor and lab, 2015 to 2021</td><td class="n">38</td><td>Sonnet, medium</td><td>Full text</td></tr>
 <tr><td>4</td><td>Advisor, before 2015</td><td class="n">84</td><td>Haiku, medium</td><td>Voice notes only</td></tr>
 </tbody></table></div>
-<p class="note"><b>Table 3.</b> Tiers of the deep read (154 works in one run of 32.7 minutes; 5 further works were read in earlier runs).</p>
+<p class="note"><b>Table 4.</b> Tiers of the deep read (154 works in one run of 32.7 minutes; 5 further works were read in earlier runs).</p>
 
 <h2><span class="sec-id">6 USE</span>Using Clay</h2>
 <pre>cd evaluator
@@ -277,7 +292,7 @@ python -m claymark render paper.pdf out</pre>
 <p>An agent uses the skill by reading <code>skill/lexiclay/SKILL.md</code>, which routes to the module for the current stage. The paper PDFs and full texts are not in the repository; scripts rebuild the corpus.</p>
 
 <h2><span class="sec-id">7 LIMITATIONS</span>Limitations and future work</h2>
-<p>The evaluator separates the two authors from other researchers nearly perfectly, but it does not yet reliably separate them from LLM text written in their style (an AUC of 0.87 for the sealed model). A high score is therefore necessary and not sufficient, and the authors' own reading remains the final judge. The advisor profile separates the advisor's papers from the student's first-author papers only weakly (an AUC of 0.69), since the two write alike. The end-to-end test covers a single paper of one study type, and the blend target was met at the second sealed read, which makes the sealed score slightly less independent than a single read. Future work could add harder negative examples for the dev model, rebuild a held-out published paper end to end, and add validation plots.</p>
+<p>The evaluator separates the two authors from other researchers nearly perfectly, but it does not yet reliably separate them from LLM text written in their style (an AUC of 0.87 for the sealed model, and 0.86 for the dev model after 8 hard negatives). A high score is therefore necessary and not sufficient, and the authors' own reading remains the final judge. The advisor profile separates the advisor's papers from the student's first-author papers only weakly (an AUC of 0.69), since the two write alike. The test on the unpublished paper met the blend target at the second sealed read, which makes the sealed score slightly less independent than a single read. The rebuild was blind to the paper's text but not to the skill's statistics, which were measured with the paper in the corpus, and a few lines of the paper reached the first writers. Future work could rebuild a paper with the skill's statistics measured without it, add more imitation drafts, and ask the authors to pick their own paragraphs from mixed sets of genuine and generated paragraphs.</p>
 <footer>Clay is on GitHub at <a href="https://github.com/Tokey/Clay">github.com/Tokey/Clay</a>. State of this page: 2026-12-14.</footer>
 </main>
 
@@ -287,10 +302,10 @@ python -m claymark render paper.pdf out</pre>
 <p class="lede">One developer directs Clay: they write the prompts and make the decisions. Nearly everything else, from the corpus scripts and the evaluator to the skill modules and this page, was written by AI agents.</p>
 <p>A lead agent (Claude Code) works in the repository and starts subagents through workflow scripts, in which every subagent has a named model and effort level. Since there is one agent tool and one repository, no coordination board is required. The project log and a handoff file carry the state across sessions and across context resets. This page describes the process with the developer's real prompts and the measured cost.</p>
 <div class="facts">
-  <div><b>29</b><span>developer prompts, 11 queued while the agent worked</span></div>
+  <div><b>32</b><span>developer prompts, 11 queued while the agent worked</span></div>
   <div><b>2</b><span>sessions, 2026-12-03 to 12-14</span></div>
-  <div><b id="f-runs">32</b><span>workflow runs</span></div>
-  <div><b id="f-tok">27.1 M</b><span>subagent tokens</span></div>
+  <div><b id="f-runs">40</b><span>workflow runs</span></div>
+  <div><b id="f-tok">30.6 M</b><span>subagent tokens</span></div>
   <div><b>2</b><span>fan-outs lost at the usage limit</span></div>
 </div>
 
@@ -312,7 +327,7 @@ python -m claymark render paper.pdf out</pre>
   <rect x="750" y="10" width="5" height="44" fill="#257de0"/><rect x="750" y="64" width="5" height="44" fill="#00b894"/><rect x="750" y="118" width="5" height="44" fill="#f2a600"/>
   <g font-size="13.5" text-anchor="middle">
     <text x="80" y="68" font-weight="600">Developer</text><text x="80" y="86" font-size="12">prompts, decisions</text>
-    <text x="325" y="68" font-weight="600">Lead agent (Claude Code)</text><text x="325" y="86" font-size="12">Opus 5.5, then Fable 5.2</text>
+    <text x="325" y="68" font-weight="600">Lead agent (Claude Code)</text><text x="325" y="86" font-size="12">Opus 5.5 and Fable 5.2</text>
     <text x="585" y="68" font-weight="600">Workflow scripts</text><text x="585" y="86" font-size="12">model and effort per agent</text>
     <text x="852" y="29" font-weight="600">Fable 5.2, high</text><text x="852" y="45" font-size="12">hard writing, newest papers</text>
     <text x="852" y="83" font-weight="600">Sonnet</text><text x="852" y="99" font-size="12">checks, tests, mid papers</text>
@@ -336,15 +351,16 @@ python -m claymark render paper.pdf out</pre>
 <li><div class="when">12-05, 12-13</div><div><h3>5. Module tests</h3><p>One fresh agent per test wrote from a single bundle, and scripts, the evaluator or a separate grading agent graded the output (1.24 million tokens). Every test met its bar after the modules were revised.</p></div></li>
 <li><div class="when">12-13</div><div><h3>6. The first full paper misses the advisor bar</h3><blockquote>start making changes, make sure this also gets 90%+ fix the eval....</blockquote><p>The first complete draft scored 0.976 for the student but only 0.749 for the advisor on the sealed model.</p></div></li>
 <li><div class="when">12-13, 12-14</div><div><h3>7. Fixing the evaluator</h3><p>A count of possessives appeared to show that the authors never use them. The count had only looked for straight apostrophes. This led to the format-parity fix: the models had learned to tell PDFs from LaTeX, which is unrelated to style.</p></div></li>
-<li><div class="when">12-14</div><div><h3>8. Two fan-outs die at the usage limit</h3><blockquote>also, deep read all papers. then if any changes needs to be made, make them. / with max</blockquote><p>A revision with 8 writers and a deep read of 159 works, both at maximum effort, ended at the 5-hour usage limit with 3 of 167 agents done (2.10 million tokens).</p></div></li>
+<li><div class="when">12-13, 12-14</div><div><h3>8. Two fan-outs die at the usage limit</h3><blockquote>also, deep read all papers. then if any changes needs to be made, make them. / with max</blockquote><p>A revision with 8 writers at high and maximum effort and a deep read of 159 works at maximum effort ended at the 5-hour usage limit with 3 of 167 agents done (2.10 million tokens).</p></div></li>
 <li><div class="when">12-14</div><div><h3>9. The tiered deep read</h3><blockquote>can you continue? also try to save as much token as possible ... delegate easier task to cheaper models.</blockquote><p>The relaunch gave every paper the cheapest model that fits its weight as evidence. All 154 remaining works finished in 32.7 minutes with no failures (12.1 million tokens, about 79,000 per work).</p></div></li>
 <li><div class="when">12-14</div><div><h3>10. Three revision rounds and one sealed read</h3><p>In rounds 1 and 2, every Fable writer was followed by a Sonnet claim checker that compared each number and claim with the original (1.39 million tokens). Round 3 used no model tokens: a script scored 33 mixes of round 1 and round 2 paragraphs on the dev model. The first sealed read missed the blend target by 0.010; the second, for the final text, met all targets (blend 0.956).</p></div></li>
 <li><div class="when">12-14</div><div><h3>11. ClayMark and its acceptance test</h3><blockquote>I need a 3rd module, where if i upload a pdf, it will go through and mark the parts that diviate from clay ...</blockquote><p>The lead agent wrote the marker. A fresh Sonnet agent that knew nothing about it followed the module alone and reported 12 problems with the procedure (68,381 tokens).</p></div></li>
-<li><div class="when">12-14</div><div><h3>12. These documents</h3><blockquote>write it using clay so i want it to sound like clay</blockquote><p>The README and the AI-collaboration page were written by agents that read the skill first, and a second agent checked each document against a sheet of facts.</p></div></li>
+<li><div class="when">12-13, 12-14</div><div><h3>12. These documents</h3><blockquote>write it using clay so i want it to sound like clay</blockquote><p>The README and the AI-collaboration page were written by agents that read the skill first, and a second agent checked each document against a sheet of facts.</p></div></li>
+<li><div class="when">12-14</div><div><h3>13. Finishing, and a held-out paper rebuilt</h3><blockquote>why is the projet not done 100% ... f=finish</blockquote><p>A run of 17 Sonnet and Haiku agents finished the reports, the ClayMark suggestions, the pair drafts, 8 hard negatives and the notes of a held-out paper in 2.2 minutes. Four Fable writers then rebuilt the held-out paper from its notes, and three revision rounds brought it to a blend of 0.983 at a single sealed read (1.89 million tokens). A writer reported that its input held three paragraphs of the original, which a keyword filter had missed, and its revision was discarded.</p></div></li>
 </ol>
 
 <h2><span class="sec-id">3 COST</span>Where the tokens went</h2>
-<p>Figure 2 depicts the subagent tokens for each area of work. The x-axis is the number of tokens in millions. From the graph, the deep read of all papers dominates the cost with 13.8 million tokens, more than half of the total, while the other areas each required between 0.07 and 2.9 million tokens. In total, the 32 runs consumed 27.1 million subagent tokens.</p>
+<p>Figure 2 depicts the subagent tokens for each area of work. The x-axis is the number of tokens in millions. From the graph, the deep read of all papers dominates the cost with 13.8 million tokens, nearly half of the total, while the other areas each required between 0.07 and 2.9 million tokens. In total, the 40 runs consumed 30.6 million subagent tokens.</p>
 <figure><div class="panel chart"><div id="c-tok"></div></div><figcaption><b>Figure 2.</b> Subagent tokens versus area of work. The deep read includes a pilot and a run that ended at the usage limit.</figcaption></figure>
 <div class="tablewrap"><table id="t-runs">
 <thead><tr><th>Start (UTC)</th><th>Workflow</th><th class="n">Agents</th><th class="n">Tokens</th><th class="n">Minutes</th><th>Model</th><th>Effort</th><th>Result</th></tr></thead><tbody></tbody></table></div>
@@ -359,18 +375,21 @@ python -m claymark render paper.pdf out</pre>
 <li><b>Tiers by weight as evidence.</b> The newest papers received the strongest model and the papers from before 2015 the cheapest.</li>
 <li><b>A test by a fresh agent.</b> An agent with no knowledge of ClayMark found 12 problems in its instructions.</li>
 <li><b>Asking why a number looks wrong.</b> The "no possessives" count led to the largest single gain for the evaluator's fairness.</li>
+<li><b>A held-out paper as a known answer.</b> The rebuild met all targets at one sealed read, and the original scored lower than the rebuild: a score measures closeness to the profile, not authorship.</li>
+<li><b>A filter by shared 7-word sequences.</b> It removes the wording of a held-out paper from an input bundle without a list of keywords.</li>
 </ul></div>
 <div><h3>Did not work</h3><ul>
 <li><b>Maximum effort for everything.</b> Two fan-outs ended at the usage limit with almost nothing to show.</li>
 <li><b>Trusting the dev score.</b> Before the format-parity fix, a draft lost points for straight quotes and LaTeX tokens.</li>
 <li><b>Section scores in isolation.</b> A section scored alone and the same section inside the paper differ, since chunks cross section borders.</li>
 <li><b>"Plain words" advice.</b> A draft written to that advice was simpler than anything the authors wrote (4.50 letters per word versus about 4.9).</li>
-<li><b>One writer for both voices in the discussion.</b> Two attempts moved the two authors' scores in opposite directions, and the original text was kept.</li>
+<li><b>One writer for both voices in the discussion.</b> Two attempts moved the two authors' scores in opposite directions, and the original text was kept. The rebuild's limitations section behaved the same way until a script found a paragraph mix of two versions.</li>
+<li><b>A keyword filter to hide a paper.</b> Lines that quoted the held-out paper without its name passed, and in one case three of its paragraphs reached a writer.</li>
 </ul></div>
 </div>
 
 <h2><span class="sec-id">5 PROMPTS</span>Every developer prompt</h2>
-<p>Table 2 lists all 29 prompts in order and verbatim, with the typos kept. The times are in UTC, and <code>[..]</code> marks a private detail that was removed.</p>
+<p>Table 2 lists all 32 prompts in order and verbatim, with the typos kept. The times are in UTC, and <code>[..]</code> marks a private detail that was removed.</p>
 <div class="tablewrap"><table id="t-prompts"><thead><tr><th>#</th><th>Time</th><th>Prompt</th></tr></thead><tbody></tbody></table></div>
 <p class="note"><b>Table 2.</b> The prompt archive. A prompt marked (q) was typed while the agent was still working on the previous one.</p>
 <footer>Clay is on GitHub at <a href="https://github.com/Tokey/Clay">github.com/Tokey/Clay</a>. State of this page: 2026-12-14.</footer>
@@ -383,21 +402,22 @@ python -m claymark render paper.pdf out</pre>
 const AUC = [
   { g: "Other researchers' papers", dev: 1.000, sealed: 1.000 },
   { g: "Generic LLM drafts", dev: 0.993, sealed: 0.995 },
-  { g: "LLM imitation drafts", dev: 0.763, sealed: 0.867 },
+  { g: "LLM imitation drafts", dev: 0.855, sealed: 0.867 },
 ];
 const DEV = { x: ["First draft", "Round 1", "Round 2", "Round 3"], s: { Student: [0.987, 0.980, 0.971, 0.982], Advisor: [0.862, 0.939, 0.963, 0.962], Blend: [0.937, 0.964, 0.968, 0.974] } };
 const SEALED = { x: ["First draft", "Round 2", "Round 3"], s: { Student: [0.976, 0.945, 0.969], Advisor: [0.749, 0.933, 0.936], Blend: [0.885, 0.940, 0.956] } };
 const MARKS = [["First draft", 37], ["Round 1", 14], ["Round 3", 3]];
-const TOK = /*TOK*/[["Deep read of all papers", 13.83], ["Style research", 2.88], ["First deep reading (27 papers)", 2.16], ["Skill modules", 2.08], ["Paper revision", 2.05], ["LLM negatives", 1.44], ["Module tests", 1.24], ["Synthesis and skill changes", 0.89], ["Documents in the authors' voice", 0.45], ["ClayMark acceptance test", 0.07]]/*END*/;
+const TOK = /*TOK*/[["Deep read of all papers", 13.83], ["Style research", 2.88], ["First deep reading (27 papers)", 2.16], ["Skill modules", 2.08], ["Paper revision", 2.05], ["LLM negatives", 1.44], ["Module tests", 1.24], ["Synthesis and skill changes", 0.89], ["Documents in the authors' voice", 0.45], ["ClayMark acceptance test", 0.07], ["Held-out rebuild", 1.89], ["Finishing work", 1.62]]/*END*/;
 const RUNS = /*RUNS*/[
 ["12-03 18:31","style-research",8,"1,769,865","9.7","Opus 5.5","inherited","completed"],
 ["12-03 23:04","style-research-v2",4,"1,107,674","17.4","Opus 5.5","inherited","completed"],
 ["12-03 23:13","corpus-deep-analysis",33,"764,985","16.4","Opus 5.5","inherited","completed"],
-["12-04 04:31","corpus-analysis-completion",26,"1,397,909","22.2","Opus 5.5","inherited","completed"],
-["12-04 04:35","llm-negatives",19,"557,892","16.7","Opus 5.5","inherited","completed"],
-["12-04 13:55","skill-modules-wave1",5,"1,241,925","20.5","Opus 5.5","inherited","completed"],
+["12-04 04:18","llm-negatives",0,"0","0.0","Opus 5.5","inherited","failed at start"],
+["12-04 04:31","corpus-analysis-completion",26,"1,397,909","22.2","Opus 5.5","inherited","stopped at the usage limit; the rest done by scripts"],
+["12-04 04:35","llm-negatives",19,"557,892","16.7","Opus 5.5, Sonnet, Haiku","inherited","stopped at the usage limit after 7 drafts"],
+["12-04 13:55","skill-modules-wave1",5,"1,241,925","20.5","Opus 5.5","inherited","stopped at the usage limit, 0 of 5 done; partial drafts of 3 modules"],
 ["12-04 18:59","skill-modules-wave1 (5 runs)",8,"834,942","25.4","Sonnet","medium","completed"],
-["12-04 19:25","llm-negatives (4 runs)",17,"886,581","9.1","Opus 5.5","medium","completed"],
+["12-04 19:25","llm-negatives (4 runs)",17,"886,581","9.1","Opus 5.5, Sonnet, Haiku","medium","completed"],
 ["12-05 06:25","module tests, pilot and wave A (2 runs)",6,"479,880","5.5","Sonnet","medium","completed"],
 ["12-13 20:29","module tests, wave B and 3 small runs (4 runs)",9,"762,108","9.7","Sonnet","medium","completed"],
 ["12-13 22:39","deep-read pilot",2,"291,642","29.9","Opus 5.5","max","completed"],
@@ -409,9 +429,17 @@ const RUNS = /*RUNS*/[
 ["12-14","paper revision, round 2",8,"486,513","9.0","Fable 5.2, Sonnet","high, medium","completed, 8 of 8"],
 ["12-14","deep-read synthesis",11,"695,699","8.8","Sonnet, Haiku","high, medium","completed, 11 of 11"],
 ["12-14","skill changes from the deep read",2,"194,143","4.5","Sonnet","high, medium","completed, 2 of 2"],
-["12-14","documents in the authors' voice",4,"445,741","11.2","Fable 5.2, Sonnet","high, medium","completed, 4 of 4"]
+["12-14","documents in the authors' voice",4,"445,741","11.2","Fable 5.2, Sonnet","high, medium","completed, 4 of 4"],
+["12-14 12:26","finishing: reports, ClayMark suggestions, pair drafts, hard negatives, rebuild notes",17,"1,033,563","2.2","Sonnet, Haiku","medium, low","completed, 17 of 17"],
+["12-14 12:40","contrastive-pair notes and the R4 summary",2,"237,939","8.0","Sonnet","medium, low","completed; 7 of 24 pairs had a wrong section or voice"],
+["12-14 12:48","blind rebuild of a held-out paper",8,"584,796","6.2","Fable 5.2, Sonnet","high, medium","completed, 8 of 8"],
+["12-14 12:52","notes and drafts for 11 replaced pairs",3,"101,777","0.4","Haiku, Sonnet","low","completed, 3 of 3"],
+["12-14 12:53","contrastive pairs, second version",1,"119,296","5.2","Sonnet","medium","completed, 1 of 1"],
+["12-14 13:01","rebuild, revision round 1",10,"744,477","10.3","Fable 5.2, Sonnet","high, medium","completed, 10 of 10; 3 of 5 sections kept, 1 discarded for a leak"],
+["12-14 17:59","rebuild, revision round 2",6,"558,671","15.8","Fable 5.2, Sonnet","high, medium","completed, 6 of 6; 3 of 4 sections kept"],
+["12-14 18:32","consistency check of the documents",2,"130,199","1.6","Sonnet","medium","completed, 2 of 2; 11 findings, all fixed"]
 ]/*END*/;
-const PROMPTS = /*PROMPTS*/[["P01", "12-03 18:11", false, "From Prof claypools page. Download all the paper pdfs he has uploaded. You can put them in seperate subfolders. [..] From here copy all of my papers. Write a set of rules that will mimic our writing style, specially mine. The ruleset needs to be huge, so that its almost 100% identical. Also write a fully comprehensive evaluator, check any text for similaryty with claypool. Then with the ruleset, write something that passes 90% of claypools work. Maybe write me a paper on my [..] study [..] do the writing at the end, (latex for chi play) But make sure the set of rules or the doc you make for mimicking my and claypools writing, that needs to be extereme"], ["P02", "12-03 22:44", false, "please continue. Also, in the skillset, dont only copy the writing style, study how we plot grapjhs, what graphs goes where , thinking process for each kind of study. So a full comprehensive paper writer. u can divide them up in modules and test them individually too. do some research and make a decision"], ["P03", "12-04 04:03", false, "continue pls"], ["P04", "12-04 13:27", false, "cont]"], ["P05", "12-04 18:00", false, "Fix what /usage flagged. Show me each change before you make it. [..] Check which models my subagents use. Where a cheaper one fits their work, set it in the agent file or skill that defines them. If they are built in, tell me what I can change."], ["P06", "12-04 18:25", false, "please continue."], ["P07", "12-04 19:05", false, "continue"], ["P08", "12-05 06:18", false, "please continue"], ["P09", "12-13 20:22", false, "can you finish this please?"], ["P10", "12-13 20:33", false, "continue pls"], ["P11", "12-13 20:36", true, "push when ready. must meet or exceet evaluator stuff."], ["P12", "12-13 20:52", false, "start iterative self improvement"], ["P13", "12-13 20:54", true, "do the [..] i told u about."], ["P14", "12-13 21:55", false, "what is this sealed bar? Also, how does clay work? whats the process if someone wants to use this ?"], ["P15", "12-13 21:57", false, "so was this able to achieve the score?"], ["P16", "12-13 22:00", false, "start making changes, make sure this also gets 90%+ fix the eval...."], ["P17", "12-13 22:04", true, "also, deep read all papers. then if any changes needs to be made, make them."], ["P18", "12-13 22:04", true, "with max"], ["P19", "12-13 22:07", true, "the github readme also needs to be written using what you learn from clay. so same words and stuff."], ["P20", "12-13 22:11", true, "do a full run with fable instead of opus."], ["P21", "12-13 22:15", true, "restructure the project... Clay one folder with all clay stuff... then papers you generate in seperate folder."], ["P22", "12-13 22:39", true, "higher priority for later papers if writing style changes"], ["P23", "12-14 01:21", false, "I need a 3rd module, where if i upload a pdf, it will go through and mark the parts that diviate from clay, ... it should generate a new pdf, marking the old pdf, and then suggesting new words/sentences/paragraphs/sections for that particular paper. including plots and stuff. finish previous task then work on this. also rewrite the readme of clay with clay, once its ready.also create an artifact that explains, illustrates the whole project (also make an html), using clay too."], ["P24", "12-14 01:28", true, "Also add a page to github/html/artifact about how ai was used to build this. [link to a page of another project] follow this project need something similar to this."], ["P25", "12-14 01:29", true, "write it using clay so i want it to sound like clay"], ["P26", "12-14 06:20", false, "can you continue? also try to save as much token as possible ... delegate easier task to cheaper models."], ["P27", "12-14", false, "continue"], ["P28", "12-14", false, "sorry allow all"], ["P29", "12-14", true, "i clocked no by mistake"]]/*END*/;
+const PROMPTS = /*PROMPTS*/[["P01", "12-03 18:11", false, "From Prof claypools page. Download all the paper pdfs he has uploaded. You can put them in seperate subfolders. [..] From here copy all of my papers. Write a set of rules that will mimic our writing style, specially mine. The ruleset needs to be huge, so that its almost 100% identical. Also write a fully comprehensive evaluator, check any text for similaryty with claypool. Then with the ruleset, write something that passes 90% of claypools work. Maybe write me a paper on my [..] study [..] do the writing at the end, (latex for chi play) But make sure the set of rules or the doc you make for mimicking my and claypools writing, that needs to be extereme"], ["P02", "12-03 22:44", false, "please continue. Also, in the skillset, dont only copy the writing style, study how we plot grapjhs, what graphs goes where , thinking process for each kind of study. So a full comprehensive paper writer. u can divide them up in modules and test them individually too. do some research and make a decision"], ["P03", "12-04 04:03", false, "continue pls"], ["P04", "12-04 13:27", false, "cont]"], ["P05", "12-04 18:00", false, "Fix what /usage flagged. Show me each change before you make it. [..] Check which models my subagents use. Where a cheaper one fits their work, set it in the agent file or skill that defines them. If they are built in, tell me what I can change."], ["P06", "12-04 18:25", false, "please continue."], ["P07", "12-04 19:05", false, "continue"], ["P08", "12-05 06:18", false, "please continue"], ["P09", "12-13 20:22", false, "can you finish this please?"], ["P10", "12-13 20:33", false, "continue pls"], ["P11", "12-13 20:36", true, "push when ready. must meet or exceet evaluator stuff."], ["P12", "12-13 20:52", false, "start iterative self improvement"], ["P13", "12-13 20:54", true, "do the [..] i told u about."], ["P14", "12-13 21:55", false, "what is this sealed bar? Also, how does clay work? whats the process if someone wants to use this ?"], ["P15", "12-13 21:57", false, "so was this able to achieve the score?"], ["P16", "12-13 22:00", false, "start making changes, make sure this also gets 90%+ fix the eval...."], ["P17", "12-13 22:04", true, "also, deep read all papers. then if any changes needs to be made, make them."], ["P18", "12-13 22:04", true, "with max"], ["P19", "12-13 22:07", true, "the github readme also needs to be written using what you learn from clay. so same words and stuff."], ["P20", "12-13 22:11", true, "do a full run with fable instead of opus."], ["P21", "12-13 22:15", true, "restructure the project... Clay one folder with all clay stuff... then papers you generate in seperate folder."], ["P22", "12-13 22:39", true, "higher priority for later papers if writing style changes"], ["P23", "12-14 01:21", false, "I need a 3rd module, where if i upload a pdf, it will go through and mark the parts that diviate from clay, ... it should generate a new pdf, marking the old pdf, and then suggesting new words/sentences/paragraphs/sections for that particular paper. including plots and stuff. finish previous task then work on this. also rewrite the readme of clay with clay, once its ready.also create an artifact that explains, illustrates the whole project (also make an html), using clay too."], ["P24", "12-14 01:28", true, "Also add a page to github/html/artifact about how ai was used to build this. [link to a page of another project] follow this project need something similar to this."], ["P25", "12-14 01:29", true, "write it using clay so i want it to sound like clay"], ["P26", "12-14 06:20", false, "can you continue? also try to save as much token as possible ... delegate easier task to cheaper models."], ["P27", "12-14", false, "continue"], ["P28", "12-14", false, "sorry allow all"], ["P29", "12-14", true, "i clocked no by mistake"], ["P30", "12-14 11:54", false, "was the paper regenerated?"], ["P31", "12-14 12:15", false, "why is the projet not done 100% ... f=finish"], ["P32", "12-14 17:57", false, "cont"]]/*END*/;
 
 /* ---------- helpers ---------- */
 const NS = "http://www.w3.org/2000/svg";

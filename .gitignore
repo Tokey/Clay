@@ -55,3 +55,8 @@ tests/sealed/T06_*
 # Deep-read synthesis working files (derived from the workflow journals; hold local paths); score reports of documents
 analysis/anatomy/_synth/
 *.eval.md
+
+# held-out models for the end-to-end rebuild test (local only; the result is summarized in validation/results/rebuild_heldout.json)
+evaluator/models/*_ho.joblib
+validation/results/*_ho.csv
+validation/results/metrics_*_ho.json

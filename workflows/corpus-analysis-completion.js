@@ -9,7 +9,7 @@ export const meta = {
 }
 
 const P = 'H:\\Project Clay\\Clay'
-const SCR = 'C:\\Users\\soulr\\AppData\\Local\\Temp\\claude\\s\\070763700361\\scratchpad'
+const SCR = '<scratchpad>'
 const ANATOMY = (docId, group, maxLines) => `You are analyzing ONE academic paper to help build an exhaustive "write exactly like these authors" skill
 (prose voice, structure, study-design reasoning, figures, statistics). The paper belongs to group "${group}"
 (tokey_first = the PhD student's own first-author paper; claypool_first = Prof. Mark Claypool first author; claypool_lab = Claypool's student first author, edited by Claypool).

@@ -152,6 +152,9 @@ def main(argv=None):
     ap.add_argument("--no-probe", action="store_true")
     ap.add_argument("--allow-missing-emb", action="store_true",
                     help="train without the embedding components when some documents have no cached embeddings")
+    ap.add_argument("--exclude-work", nargs="*", default=[], metavar="DOC_ID",
+                    help="hold out these works and their whole families (the papers, their other versions and the "
+                         "drafts generated from them), e.g. to rebuild a published paper with models that never saw it")
     a = ap.parse_args(argv)
     root = Path(a.root)
     sfx = f"_{a.tag}" if a.tag else ""
@@ -160,6 +163,15 @@ def main(argv=None):
     print(f"{len(chunks)} chunks loaded in {time.time() - t0:.0f}s:", dict(collections.Counter(c["group"] for c in chunks)))
     check_embeddings(chunks, a.allow_missing_emb)
     assign_families(root, chunks)
+    held_out = []
+    if a.exclude_work:
+        fams = {c["family"] for c in chunks
+                if any(c["doc_id"].startswith(x) or c["work_id"].startswith(x) for x in a.exclude_work)}
+        if not fams:
+            raise SystemExit(f"--exclude-work matched no document: {a.exclude_work}")
+        held_out = sorted({c["doc_id"] for c in chunks if c["family"] in fams})
+        chunks = [c for c in chunks if c["family"] not in fams]
+        print(f"held out {len(fams)} families, {len(held_out)} documents:", held_out)
     fam_by_group = collections.defaultdict(set)
     for c in chunks:
         fam_by_group[c["group"]].add(c["family"])
@@ -189,7 +201,8 @@ def main(argv=None):
     stacked = {p: np.full(len(chunks), np.nan) for p in profiles}
     metrics = {"components": comps, "n_chunks": len(chunks),
                "groups": dict(collections.Counter(c["group"] for c in chunks)),
-               "families": {g: len(v) for g, v in fam_by_group.items()}}
+               "families": {g: len(v) for g, v in fam_by_group.items()},
+               "held_out": held_out}
     for p in profiles:
         y = labels_for(chunks, PROFILE_GROUPS[p])
         for f in range(a.k):
@@ -269,7 +282,7 @@ def main(argv=None):
     M = fz.transform(chunks)
     final = {"featurizer": fz, "profiles": {}, "stackers": {}, "profile_groups": PROFILE_GROUPS,
              "components": comps, "created": time.strftime("%Y-%m-%d %H:%M"), "tag": a.tag,
-             "extra": a.extra}
+             "extra": a.extra, "held_out": held_out}
     for p in profiles:
         y = labels_for(chunks, PROFILE_GROUPS[p])
         lab = np.where(y >= 0)[0]

@@ -4,7 +4,8 @@ Run from the `marker` folder:  python tests/test_claymark.py
 A two-page PDF is built in memory; the tests check that sentences are found again
 (across line breaks, across a page break, and around a citation), that one rectangle
 per text line comes back, that a figure caption and its region are found, and that
-the annotation step writes highlights onto the page.
+the annotation step writes highlights onto the page, and that a ruled table
+above a plot ends at its bottom rule.
 """
 import sys
 import tempfile
@@ -68,6 +69,34 @@ def test_figures(doc, out):
     return f
 
 
+def test_ruled_table():
+    """A booktabs table in the body font above a plot: the table ends at its bottom rule (its rows are not
+    taken for body text), and the figure starts below the table, not at the table's caption."""
+    doc = fitz.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_textbox(fitz.Rect(72, 96, 540, 112), "Table 1: Scores by condition. Mean values with 95% confidence intervals.",
+                        fontsize=9, fontname="helv")
+    for y in (118, 134, 200):                                         # top, mid and bottom rules, all 400 pt wide
+        page.draw_line((100, y), (500, y), color=(0, 0, 0), width=0.6)
+    page.insert_textbox(fitz.Rect(100, 120, 500, 133), "Condition Frame rate Participants Mean score Median score", fontsize=9, fontname="helv")
+    rows = ("Aiming task at the lower frame rate with all participants who finished every block of rounds 41.2 39.5 "
+            "Aiming task at the higher frame rate with all participants who finished every block of rounds 30.8 29.9 "
+            "Tracking task at both frame rates with all participants who finished every block of rounds 35.1 34.6")
+    page.insert_textbox(fitz.Rect(100, 136, 500, 199), rows, fontsize=9, fontname="helv")
+    page.draw_line((150, 380), (450, 380), color=(0, 0, 0), width=1)   # the plot below: axis and a series
+    page.draw_line((150, 240), (150, 380), color=(0, 0, 0), width=1)
+    page.draw_line((160, 300), (440, 260), color=(0.8, 0, 0), width=1.5)
+    page.insert_text((140, 390), "0", fontsize=8)
+    page.insert_textbox(fitz.Rect(72, 400, 540, 430), "Figure 2: Score versus frame rate. Mean values with 95% confidence intervals.",
+                        fontsize=9, fontname="helv")
+    figs = {f["id"]: f for f in find_figures(doc)}
+    assert set(figs) == {"T1", "F2"}, figs
+    t, f = figs["T1"]["rect"], figs["F2"]["rect"]
+    assert 199 <= t[3] <= 203, t                                       # ends at the bottom rule
+    assert f[1] >= t[3] and f[3] > 375, f                              # the figure starts under the table
+    return t, f
+
+
 def test_annotate(doc):
     from claymark.render import annotate
     ws = WordStream(doc)
@@ -87,4 +116,5 @@ if __name__ == "__main__":
         f = test_figures(d, tmp)
         print("figures: ok,", {k: f[k] for k in ("id", "page", "rect")})
         print("annotate: ok,", test_annotate(d))
+        print("ruled table: ok,", test_ruled_table())
     print("all ClayMark smoke tests passed")
